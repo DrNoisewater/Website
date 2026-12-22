@@ -100,7 +100,8 @@
     "piano": [
       ["sh-sheet", "Read it, or follow the falling notes", "Real sheet music on top and the same notes falling onto the keys, so you learn to read while you play.", 7],
       ["sh-keys", "The song waits for you", "Turn on Wait for me and it stops until you find the right key.", 5],
-      ["sh-pianolib", "601 free pieces to learn from", "From first steps to Liszt. Listen before you pick one, or drop in your own files.", 12]
+      ["sh-pianosounds", "Pick the sound of your piano", "A recorded concert grand, electric piano, church organ, strings, choir, synths: 33 sounds for your own keys, and one of them is a cat. Turn the lows and highs up or down, and choose a light or heavy touch.", 5],
+      ["sh-pianolib", "601 free pieces to learn from", "From first steps to Liszt. Listen before you pick one, or drop in your own files.", 7]
     ],
     "noise": [
       ["sh-createtone", "Build a tone you can see", "281 pieces of gear, each a picture with knobs that turn. Wire up pedals, an amp and a cabinet, and play through it live.", 7],
