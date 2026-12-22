@@ -93,13 +93,14 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
 
   /* ---------- the pedal wall ---------- */
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];
-  $('#wall').innerHTML = pedals.map(p => { const n = p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1); return `<li><button type="button" data-p="${p}" aria-label="Stomp ${n}"><img src="img/lab/${p}.webp" alt="${n} pedal" loading="lazy"></button></li>`; }).join('');
-  C.beam($('#wall'), 'pedals', false);
-  /* every pedal has its own recording: a real guitar through the real pedal (song/pedals.mjs) */
-  { const wall = $('#wall'), sound = new Audio(); let live; const rest = () => { live?.classList.remove('live'); live = null; }; sound.onended = rest;
+  const known = { distortion: 'DS-1', vintagedistortion: 'RAT', buzzone: 'Big Muff', fuzzwashe: 'Fuzz Face', shredzone: 'Metal Zone', uswah: 'Cry Baby', phaser: 'Phase 90', analoguedelay: 'Carbon Copy' }; /* recorded under the names Stagehand gives them */
+  /* every pedal but Nothing has its own recording: a real guitar through the real pedal (song/pedals.mjs) */
+  const stomp = (wall, dir, list) => { wall.innerHTML = list.map(([p, n]) => `<li><button type="button" data-p="${p}" aria-label="Stomp ${n}"><img src="img/${dir}/${p}.webp" alt="${n} pedal" loading="lazy"></button></li>`).join(''); C.beam(wall, 'pedals', false);
+    const sound = new Audio(); let live; const rest = () => { live?.classList.remove('live'); live = null; }; sound.onended = rest;
     addEventListener('nw-sound', e => { if (e.detail !== wall) { sound.pause(); rest(); } });
-    wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
-      rest(); live = b; b.classList.add('live'); sound.src = `audio/pedals/${b.dataset.p}.mp3`; sound.play().catch(() => { if (live === b && sound.paused) rest(); }); }); }
+    wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.p === 'nothing') return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
+      rest(); live = b; b.classList.add('live'); sound.src = `audio/pedals/${b.dataset.p}.mp3`; sound.play().catch(() => { if (live === b && sound.paused) rest(); }); }); };
+  stomp($('#known'), 'gear', Object.entries(known)); stomp($('#wall'), 'lab', pedals.map(p => [p, p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1)]));
 
   /* ---------- particles: objects on stages, then pictures landing pixel by pixel ---------- */
   const specs = $$('.spec').map(el => { const a = APPS.find(x => x[0] === el.closest('section').id); return { el, id: el.dataset.g, o: { ca: rgb(a[5]), cb: rgb(a[6]), glow: a[7] } }; });

@@ -1,4 +1,4 @@
-// The thirty pedals on the page. Each one is Stagehand's own pedal (rig-dsp.wasm) with a short guitar line played through it,
+// The pedals you can hear on the page. Each one is Stagehand's own pedal (rig-dsp.wasm) with a short guitar line played through it,
 // then one of Stagehand's amps and a recorded speaker cabinet. The guitar is real: single notes from Emilyguitar (Karoryfer Samples, CC0).
 //   STAGEHAND=/path/to/Stagehand SAMPLES=/path/to/samples node pedals.mjs ../src/audio/pedals [only these...]
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
@@ -76,7 +76,14 @@ const P = {
   Glitchcraft: { bpm: 120, set: { Bits: 4, Rate: 80, Grit: 90, 'Crumble/Shatter': 1 }, play: [[0, .24, 64, 'f'], [.25, .24, 67, 'f'], [.5, .24, 71, 'f'], [.75, .24, 76, 'f'], [1, .45, 74, 'f'], [1.5, .45, 71, 'f'], [2, .24, 62, 'f'], [2.25, .24, 66, 'f'], [2.5, .24, 69, 'f'], [2.75, .24, 74, 'f'], [3, .45, 71, 'f'], [3.5, .45, 67, 'f'], [4, 2, 64, 'f']], tail: .3 },
   Selene: { bpm: 126, after: 1, set: { Depth: 100, Shape: 12, Rate: 2 }, play: [[0, 3.95, [45, 52, 57, 60, 64], 'f'], [4, 4, [41, 48, 53, 57, 60], 'f']], tail: .3 },
   Carousel: { bpm: 100, after: 1, set: { Rise: .5, Balance: 80 }, play: [[0, 1.95, [48, 55, 60, 64, 67], 'f'], [2, 1.95, [45, 52, 57, 60, 64], 'f'], [4, 2.8, [41, 53, 57, 60, 65], 'f']], foot: on(1.8, 99), tail: .4 },
-  /* does nothing: this is just the guitar and the amp */
-  Nothing: { bpm: 104, play: [[0, .45, 64, 'f'], [.5, .45, 67], [1, .45, 69, 'f'], [1.5, .22, 67], [1.75, .22, 64], [2, .45, 62], [2.5, .45, 59], [3, 2.6, [52, 59, 64, 67], 'f', { roll: .03 }]] }
+  /* the ones you know: DS-1, RAT, Big Muff, Fuzz Face, Metal Zone, Cry Baby, Phase 90, Carbon Copy, under the names Stagehand gives them */
+  Distortion: { bpm: 112, set: { Gain: 66, Tone: 55 }, play: [[0, .45, [40, 47, 52], 'f'], [.5, .2, 40, 'f', { mute: 1 }], [.75, .2, 40, 'f', { mute: 1 }], [1, .45, [43, 50, 55], 'f'], [1.5, .45, [45, 52, 57], 'f'], [2, .2, 40, 'f', { mute: 1 }], [2.25, .2, 40, 'f', { mute: 1 }], [2.5, .45, [48, 55, 60], 'f'], [3, .45, [45, 52, 57], 'f'], [3.5, 2, [40, 47, 52], 'f']], tail: .3 },
+  VintageDistortion: { bpm: 104, set: { Gain: 72, Tone: 58 }, play: [[0, .45, 52, 'f'], [.5, .45, 55, 'f'], [1, .7, 57, 'f', { bend: 1 }], [1.75, .22, 55, 'f'], [2, .45, 52, 'f'], [2.5, .45, 50, 'f'], [3, 2.6, 52, 'f', { vib: 1 }]], tail: .3 },
+  BuzzOne: { bpm: 84, set: { Gain: 82, Tone: 46 }, play: [[0, .95, [40, 47], 'f'], [1, .45, [43, 50], 'f'], [1.5, .45, [45, 52], 'f'], [2, .95, [38, 45], 'f'], [3, 2.2, [40, 47, 52], 'f']], tail: .4 },
+  FuzzWasHe: { bpm: 96, set: { Gain: 78, Tone: 52 }, play: [[0, .45, 57, 'f'], [.5, .45, 60, 'f'], [1, .95, 62, 'f', { bend: 2 }], [2, .45, 60, 'f'], [2.5, .45, 57, 'f'], [3, .45, 55, 'f'], [3.5, 2.2, 57, 'f', { vib: 1 }]], tail: .4 },
+  ShredZone: { bpm: 132, set: { Gain: 78, Bass: 4, Mid: -4, Treble: 3 }, play: [...[0, .25, .5, 1, 1.25, 1.5, 2, 2.25, 2.5].map(t => [t, .2, 40, 'f', { mute: 1 }]), [.75, .22, [46, 53], 'f'], [1.75, .22, [45, 52], 'f'], [2.75, .22, [43, 50], 'f'], [3, .45, [41, 48], 'f'], [3.5, .45, [43, 50], 'f'], [4, 2.4, [40, 47, 52], 'f']], tail: .3 },
+  USWah: { bpm: 100, set: { 'Auto-Mode': 1, Sensitivity: 82, Speed: 88 }, play: [[0, .2, [52, 59, 64], 'f'], [.5, .12, [52, 59, 64], 'f', { mute: 1 }], [.75, .2, [55, 62, 67], 'f'], [1.25, .2, [52, 59, 64], 'f'], [1.75, .12, [52, 59, 64], 'f', { mute: 1 }], [2, .2, [57, 64, 69], 'f'], [2.5, .2, [55, 62, 67], 'f'], [3, 1.4, [52, 59, 64], 'f']], tail: .4 },
+  Phaser: { bpm: 100, after: 1, set: { Rate: 24 }, play: [[0, 1.95, [45, 52, 57, 61, 64], 'f', { roll: .03 }], [2, 1.95, [50, 57, 62, 66], 'f', { roll: .03 }], [4, 2.8, [45, 52, 57, 61, 64], 'f', { roll: .03 }]], tail: .4 },
+  AnalogueDelay: { bpm: 100, after: 1, set: { Time: 450, Feedback: 48, Mix: 52 }, play: [[0, .25, 64, 'f'], [.5, .25, 67, 'f'], [1, .25, 71, 'f'], [2, .4, 69, 'f'], [3, .5, 64, 'f']], tail: 2 }
 };
 for (const [k, p] of Object.entries(P)) if (!only.length || only.includes(k.toLowerCase())) run(k, p);

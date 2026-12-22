@@ -6,7 +6,9 @@
 - **Thousands of songs from your favorite bands:** said right at the top of Stagehand, with a line-up from Metallica to Taylor Swift.
 - Hear and see the same chorus at Easy, Medium, Hard and Expert, and switch while it plays. Stagehand wrote all four.
 - The piano part of the demo song is now Stagehand's own arrangement, and its film shows the piano being played. The ghost shows up once, writing a part.
-- **Every pedal has its own sound now:** a real guitar through the real pedal, 30 of them. Before, they shared six stand-in effects.
+- **Every song brings its own tone:** Stagehand sets up the song's own amp, cabinet and pedals, with every knob where the song has it. Tap a DS-1, a RAT, a Big Muff and five more real-world pedals to hear them.
+- **Pick the sound of your piano:** 33 of them, from a concert grand to a cat.
+- **The pedals have their own sounds now:** a real guitar through each real pedal, 37 of them. Before, they shared six stand-in effects.
 - **The small tools are things to play with now.** Headsup leads: a little road with real queues, and the alert you would get. Also a PC to fix, sensors that heat up when a game starts, a launcher that slides out, a search that forgives typos, a file transfer you can unplug, and a desktop you can really record.
 - Thermals shows Fahrenheit.
 
