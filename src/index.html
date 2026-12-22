@@ -75,12 +75,16 @@ try{if(sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: r
       <h3>Thousands of songs from your favorite bands</h3>
       <p>Any band, any style. As long as there's a file for it, Stagehand plays it: on guitar or bass, as karaoke, or written out for your own piano.</p>
       <ul class="bill"><li><b>Queen</b><span>Rock</span></li><li><b>Metallica</b><span>Metal</span></li><li><b>Taylor Swift</b><span>Pop</span></li><li><b>Johnny Cash</b><span>Country</span></li><li><b>Nirvana</b><span>Grunge</span></li><li><b>Stevie Wonder</b><span>Soul</span></li><li><b>Daft Punk</b><span>Electronic</span></li><li><b>Bob Marley</b><span>Reggae</span></li><li><b>B.B. King</b><span>Blues</span></li><li><b>Green Day</b><span>Punk</span></li><li><b>Fleetwood Mac</b><span>Classic rock</span></li><li><b>OutKast</b><span>Hip-hop</span></li><li class="yours"><b>Your favorite band</b><span>Whatever they play</span></li></ul>
-      <div class="row" id="finder">
-        <figure class="mat" data-src="img/s/sh-search.webp"><img src="img/s/sh-search.webp" loading="lazy" alt="Stagehand's search: a misspelled song name, five results, two of them ticked, and a button that says Get these 2"></figure>
-        <div><h3>Don't know where to go?</h3><p>Stagehand has an entire search engine built in, to help you find the songs you want instantly.</p>
-          <ul><li>Type any band or song. Spelling doesn't matter</li><li>See every album, and which songs you don't have yet</li><li>Tick the ones you want, and it starts looking for them right away</li><li>What you download lands in your songs, ready to play</li></ul></div>
+      <div id="finder">
+        <h3>Don't know where to go?</h3><p>Stagehand has an entire search engine built in, to help you find the songs you want instantly.</p>
+        <figure class="mat"><picture><source media="(max-width:640px)" srcset="img/s/sh-search-phone.webp"><img src="img/s/sh-search.webp" loading="lazy" alt="Stagehand's search for the word black. It finds Black Sabbath, The Black Keys and The Black Crowes, and songs by AC/DC, The Rolling Stones, Metallica, Amy Winehouse, Johnny Cash, The Beatles, Michael Jackson and Santana, each with a Get it button"></picture></figure>
+        <ul class="trio">
+          <li><h4>Type any band or song</h4><p>Spelling doesn't matter. Open a band to see every album, and which songs you don't have yet.</p></li>
+          <li><h4>Tick the ones you want</h4><p>One song, three, or everything you're missing. Stagehand starts looking right away.</p></li>
+          <li><h4>Then just play</h4><p>What you download lands in your songs, ready to go.</p></li>
+        </ul>
       </div>
-      <small>You bring the songs. The search looks on CustomsForge, where players share the song files they make. Stagehand opens Rocksmith song files, and MIDI or MusicXML files for piano. The band names are examples, and none of the artists are connected with Stagehand.</small>
+      <small>You bring the songs. The search looks on CustomsForge, where players share the song files they make. Stagehand opens Rocksmith song files, and MIDI or MusicXML files for piano. The names and the search are examples, and none of the artists are connected with Stagehand.</small>
     </div>
     <div class="act">
       <h3>One song, three ways for you to play it</h3>
