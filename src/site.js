@@ -95,10 +95,10 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];
   $('#wall').innerHTML = pedals.map(p => { const n = p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1); return `<li><button type="button" data-p="${p}" aria-label="Stomp ${n}"><img src="img/lab/${p}.webp" alt="${n} pedal" loading="lazy"></button></li>`; }).join('');
   C.beam($('#wall'), 'pedals', false);
-  /* every pedal has its own recording: a real guitar through the real pedal (song/pedals.mjs) */
+  /* every pedal but Nothing has its own recording: a real guitar through the real pedal (song/pedals.mjs) */
   { const wall = $('#wall'), sound = new Audio(); let live; const rest = () => { live?.classList.remove('live'); live = null; }; sound.onended = rest;
     addEventListener('nw-sound', e => { if (e.detail !== wall) { sound.pause(); rest(); } });
-    wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
+    wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.p === 'nothing') return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
       rest(); live = b; b.classList.add('live'); sound.src = `audio/pedals/${b.dataset.p}.mp3`; sound.play().catch(() => { if (live === b && sound.paused) rest(); }); }); }
 
   /* ---------- particles: objects on stages, then pictures landing pixel by pixel ---------- */

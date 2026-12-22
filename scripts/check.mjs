@@ -8,7 +8,7 @@ const there = f => access(new URL(f, dist)).then(() => true, () => false);
 const files = new Set([...html.matchAll(/(?:src|poster)="([^"#:]+)"/g)].map(m => m[1])); for (const l of Object.values(w.REELS)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.FEATURES)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.SWITCH)) for (const p of l) for (const f of [p.picture, p.phone]) if (f) files.add(`img/s/${f}.webp`);
 for (const [, f] of html.matchAll(/data-src="([^"]+)"/g)) files.add(f);
 for (const k of Object.keys(w.STEMS.peaks)) files.add(`audio/stem-${k}.mp3`);
-for (const f of await readdir(new URL('img/lab/', dist))) files.add(`audio/pedals/${f.replace('.webp', '')}.mp3`); /* every pedal has a sound */
+for (const f of await readdir(new URL('img/lab/', dist))) if (f !== 'nothing.webp') files.add(`audio/pedals/${f.replace('.webp', '')}.mp3`); /* every pedal but Nothing has a sound */
 for (const f of files) if (!await there(f)) bad.push('missing file: ' + f);
 const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
 for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) bad.push('link to nowhere: #' + a);

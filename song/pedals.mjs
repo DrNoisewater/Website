@@ -1,4 +1,4 @@
-// The thirty pedals on the page. Each one is Stagehand's own pedal (rig-dsp.wasm) with a short guitar line played through it,
+// The pedals you can hear on the page. Each one is Stagehand's own pedal (rig-dsp.wasm) with a short guitar line played through it,
 // then one of Stagehand's amps and a recorded speaker cabinet. The guitar is real: single notes from Emilyguitar (Karoryfer Samples, CC0).
 //   STAGEHAND=/path/to/Stagehand SAMPLES=/path/to/samples node pedals.mjs ../src/audio/pedals [only these...]
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
@@ -75,8 +75,6 @@ const P = {
   Icarus: { bpm: 116, amp: 'loud', set: { Rate: .35, Depth: 95, Feedback: 88, Manual: 62 }, play: [...[0, .5, 1, 1.5, 2, 2.5, 3, 3.5].map((t, i) => [t, .45, i < 4 ? [45, 52, 57] : [43, 50, 55], 'f']), [4, 4, [45, 52, 57], 'f']], foot: on(4.2, 7), tail: .3 },
   Glitchcraft: { bpm: 120, set: { Bits: 4, Rate: 80, Grit: 90, 'Crumble/Shatter': 1 }, play: [[0, .24, 64, 'f'], [.25, .24, 67, 'f'], [.5, .24, 71, 'f'], [.75, .24, 76, 'f'], [1, .45, 74, 'f'], [1.5, .45, 71, 'f'], [2, .24, 62, 'f'], [2.25, .24, 66, 'f'], [2.5, .24, 69, 'f'], [2.75, .24, 74, 'f'], [3, .45, 71, 'f'], [3.5, .45, 67, 'f'], [4, 2, 64, 'f']], tail: .3 },
   Selene: { bpm: 126, after: 1, set: { Depth: 100, Shape: 12, Rate: 2 }, play: [[0, 3.95, [45, 52, 57, 60, 64], 'f'], [4, 4, [41, 48, 53, 57, 60], 'f']], tail: .3 },
-  Carousel: { bpm: 100, after: 1, set: { Rise: .5, Balance: 80 }, play: [[0, 1.95, [48, 55, 60, 64, 67], 'f'], [2, 1.95, [45, 52, 57, 60, 64], 'f'], [4, 2.8, [41, 53, 57, 60, 65], 'f']], foot: on(1.8, 99), tail: .4 },
-  /* does nothing: this is just the guitar and the amp */
-  Nothing: { bpm: 104, play: [[0, .45, 64, 'f'], [.5, .45, 67], [1, .45, 69, 'f'], [1.5, .22, 67], [1.75, .22, 64], [2, .45, 62], [2.5, .45, 59], [3, 2.6, [52, 59, 64, 67], 'f', { roll: .03 }]] }
+  Carousel: { bpm: 100, after: 1, set: { Rise: .5, Balance: 80 }, play: [[0, 1.95, [48, 55, 60, 64, 67], 'f'], [2, 1.95, [45, 52, 57, 60, 64], 'f'], [4, 2.8, [41, 53, 57, 60, 65], 'f']], foot: on(1.8, 99), tail: .4 }
 };
 for (const [k, p] of Object.entries(P)) if (!only.length || only.includes(k.toLowerCase())) run(k, p);
