@@ -3,7 +3,7 @@
 ## 1.2.0 (December 22, 2026)
 
 - **Piano comes first in Stagehand.** A film of the headset view, with the notes falling onto a real-size piano: in your own room, then up on stage. It plays the Expert part, the hardest one Stagehand writes.
-- **Thousands of songs from your favorite bands:** said right at the top of Stagehand, with a line-up from Metallica to Taylor Swift.
+- **Thousands of songs from your favorite bands:** said right at the top of Stagehand, with a line-up from Metallica to Taylor Swift. If you don't know where to find a song, the search engine built into Stagehand is shown right below.
 - Hear and see the same chorus at Easy, Medium, Hard and Expert, and switch while it plays. Stagehand wrote all four.
 - The piano part of the demo song is now Stagehand's own arrangement, and its film shows the piano being played. The ghost shows up once, writing a part.
 - **Every song brings its own tone:** Stagehand sets up the song's own amp, cabinet and pedals, with every knob where the song has it. Tap a DS-1, a RAT, a Big Muff and five more real-world pedals to hear them.
