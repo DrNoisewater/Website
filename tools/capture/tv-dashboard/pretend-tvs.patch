@@ -1,0 +1,25 @@
+diff --git a/test/mock-tvs.js b/test/mock-tvs.js
+index 78463dc..f329374 100644
+--- a/test/mock-tvs.js
++++ b/test/mock-tvs.js
+@@ -39,7 +39,7 @@ export const events = [];
+ 
+ export function startMocks() {
+   // ---------- LG ----------
+-  const lgState = { app: 'com.gamenight.tv', volume: 18, muted: false };
++  const lgState = { app: 'org.jellyfin.webos', volume: 18, muted: false };
+   const lg = http.createServer((req, res) => {
+     if (req.url.startsWith('/capture')) { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return res.end(fs.readFileSync('/home/claude/work/tvcap.jpg')); }
+     res.writeHead(404); res.end();
+@@ -66,9 +66,9 @@ export function startMocks() {
+         case 'ssap://audio/setVolume': lgState.volume = msg.payload.volume; return reply({});
+         case 'ssap://audio/setMute': lgState.muted = msg.payload.mute; return reply({});
+         case 'ssap://com.webos.applicationManager/listLaunchPoints': return reply({ launchPoints: [
+-          { id: 'youtube.leanback.v4', title: 'YouTube AdFree', icon: 'http://127.0.0.2:3000/icon.png' },
++          { id: 'youtube.leanback.v4', title: 'YouTube' },
+           { id: 'org.jellyfin.webos', title: 'Jellyfin' }, { id: 'com.disney.disneyplus-prod', title: 'Disney+' },
+-          { id: 'com.gamenight.tv', title: 'Game Night' }, { id: 'com.gathin.tvhome', title: 'CX Home' }, { id: 'netflix', title: 'Netflix' }, { id: 'spotify-beehive', title: 'Spotify' }, { id: 'amazon', title: 'Prime Video' }, { id: 'com.webos.app.browser', title: 'Web Browser' }] });
++          { id: 'moonlight', title: 'Moonlight' }, { id: 'com.gathin.tvhome', title: 'CX Home' }, { id: 'netflix', title: 'Netflix' }, { id: 'spotify-beehive', title: 'Spotify' }, { id: 'amazon', title: 'Prime Video' }, { id: 'com.webos.app.browser', title: 'Web Browser' }] });
+         case 'ssap://system.launcher/launch': lgState.app = msg.payload.id; return reply({ id: msg.payload.id });
+         case 'ssap://tv/getExternalInputList': return reply({ devices: [{ id: 'HDMI_1', label: 'PS5', connected: true }, { id: 'HDMI_2', label: 'HDMI 2' }] });
+         case 'ssap://com.webos.service.networkinput/getPointerInputSocket': return reply({ socketPath: 'ws://127.0.0.2:3000/pointer' });

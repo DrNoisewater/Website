@@ -1,0 +1,154 @@
+{
+ "_help": "The one file to edit. Numbers, dates and versions are filled in by scripts/collect.mjs. See README.md.",
+ "owner": "DrNoisewater",
+ "families": {
+  "first": "#f2b928",
+  "music": "#ff7a45",
+  "game": "#ff5f7a",
+  "map": "#8fb4ff",
+  "windows": "#1fc98a",
+  "home": "#b99bff",
+  "new": "#f1f1ec"
+ },
+ "hide": [
+  "Stagehand-Experimental",
+  "pizza-sim",
+  "GhostMotel",
+  "Website"
+ ],
+ "addNewReposToTable": true,
+ "gamesFrom": "GameNight",
+ "sameProject": {
+  "pizza-sim": "PizzaSim",
+  "Stagehand-Experimental": "Stagehand"
+ },
+ "projects": [
+  { "name": "Sudoku", "symbol": "Su", "repo": "Sudoku2", "family": "first", "made": "Unity", "line": "Where it all began.", "section": "sudoku" },
+  { "name": "Unity Wordle", "symbol": "Wd", "repo": "UnityWordle", "family": "first", "made": "Unity", "line": "Five letters, six tries.", "section": "unity-wordle" },
+  { "name": "Chess", "symbol": "Ch", "repo": "Chess", "family": "first", "made": "Unity", "line": "2D chess.", "section": "chess" },
+  { "name": "Game of Life", "symbol": "Gm", "repo": "GameOfLife", "family": "first", "made": "Unity", "line": "Conway's cells, born and buried by three rules.", "section": "game-of-life" },
+  { "name": "SandSim", "symbol": "Ss", "repo": "SandSim", "family": "first", "made": "Unity", "line": "A falling-sand toy.", "section": "sandsim" },
+  { "name": "Sorting", "symbol": "So", "repo": "Sorting", "family": "first", "made": "Unity", "line": "Six sorting algorithms you can watch think.", "section": "sorting" },
+  { "name": "Tetris", "symbol": "Tt", "repo": "Tetris", "family": "first", "made": "Unity", "line": "Falling blocks.", "section": "tetris" },
+  { "name": "MazeRunner", "symbol": "Mz", "repo": "MazeRunner", "family": "first", "made": "C# and WPF", "line": "Four maze generators against seven solvers.", "section": "mazerunner" },
+  { "name": "Deal Night", "symbol": "Dn", "repo": "DealNight-v1.0.0", "family": "game", "made": "Unity", "line": "A card game for Windows and Android. Unofficial fan project.", "section": "deal-night" },
+  { "name": "Remedy", "symbol": "Rm", "repo": "Remedy", "family": "windows", "made": "Python", "line": "Cleans, repairs and sets up Windows PCs.", "section": "remedy" },
+  { "name": "Pizza SIM", "symbol": "Pz", "repo": "PizzaSim", "family": "game", "made": "TypeScript", "line": "A 3D pizzeria tycoon game on its own engine.", "section": "pizzasim" },
+  { "name": "Thermals", "symbol": "Th", "repo": "Thermals", "family": "windows", "made": "C#", "line": "A light hardware monitor with a corner overlay.", "section": "thermals" },
+  { "name": "Nook", "symbol": "Nk", "repo": "Nook", "family": "windows", "made": "C#", "line": "A glass launcher in the edge of the screen.", "section": "nook" },
+  { "name": "Stagehand", "symbol": "Sh", "repo": "Stagehand", "family": "music", "made": "Electron and C", "line": "Learn guitar, bass, piano and singing by playing songs you love.", "section": "stagehand" },
+  { "name": "Undertone", "symbol": "Ut", "repo": "Undertone", "family": "windows", "made": "TypeScript", "line": "Voice typing that never leaves the PC.", "section": "undertone" },
+  { "name": "Glimpse", "symbol": "Gl", "repo": "Glimpse", "family": "windows", "made": "C++20", "line": "Records any part of the screen.", "section": "glimpse" },
+  { "name": "Courier", "symbol": "Co", "repo": "Courier", "family": "windows", "made": "Go", "line": "Encrypted file sending between friends.", "section": "courier" },
+  { "name": "Atlas", "symbol": "At", "repo": "Atlas", "family": "windows", "made": "Python", "line": "Search and backup cover for every drive.", "section": "atlas" },
+  { "name": "Uptime", "symbol": "Up", "repo": "Uptime-Game", "family": "game", "made": "Three.js", "line": "From a closet server to the cloud.", "section": "uptime" },
+  { "name": "Deepfield", "symbol": "Df", "repo": "Deepfield", "family": "map", "made": "Three.js", "line": "A map of the known universe that you can fly through.", "section": "deepfield" },
+  { "name": "Game Night", "symbol": "Gn", "repo": "GameNight", "family": "game", "made": "Node.js", "line": "{{games}} party games on the TV, with a phone in every hand.", "section": "gamenight" },
+  { "name": "Noisewater HQ", "symbol": "Hq", "repo": "Dashboard", "family": "home", "made": "One HTML file", "line": "The dashboard that keeps track of all of this.", "link": "https://drnoisewater.github.io/Dashboard/" },
+  { "name": "TV Dashboard", "symbol": "Tv", "repo": "tv-dashboard", "family": "home", "made": "Node.js", "line": "One remote on your phone for every TV in the house.", "section": "tv-dashboard" },
+  { "name": "Headsup", "symbol": "Hu", "repo": "Headsup", "family": "home", "made": "Python", "line": "Traffic alerts before you leave.", "section": "headsup" },
+  { "name": "FengShui", "symbol": "Fg", "repo": "FengShui", "family": "map", "made": "Three.js", "line": "Try room layouts, and even a new home, before you move a thing.", "section": "fengshui" },
+  { "name": "Magnitude", "symbol": "Mg", "repo": "Magnitude", "family": "map", "made": "JavaScript", "line": "The size of everything, universe to Planck length.", "section": "magnitude" }
+ ],
+ "pictures": {
+  "reel-gn": [
+      ["gn-air-hockey", "Air Hockey. Your phone is the mallet, and the puck does not wait."],
+      ["gn-spin-solve", "Spin & Solve. Spin the wheel, buy a vowel and guess the puzzle."],
+      ["gn-yacht", "Yacht. Hold the dice you like and roll the rest."],
+      ["gn-conquest", "Conquest. Raise armies, roll the dice and take the whole map."],
+      ["gn-word-tiles", "Word Tiles. Your letters stay on your phone until you play them."],
+      ["gn-sea-battle", "Sea Battle. Guess where the other fleet is hiding."],
+      ["gn-blackjack", "Blackjack. Everyone against the dealer."],
+      ["gn-quiz-board", "Quiz Board. Pick a subject, pick a price and buzz in."],
+      ["gn-chess", "Chess with the full rules, against each other or the computer."],
+      ["gn-lobby", "The lobby. Scan the code, pick a game. Any phone, keyboard or controller can join."]
+    ],
+  "reel-df": [
+   ["deepfield-saturn", "Saturn. The stars behind it are real ones, in their true places."],
+   ["deepfield-earth", "Earth. Keep zooming out and you end up at the edge of everything."],
+   ["deepfield-galaxy", "The Whirlpool Galaxy, photographed by Hubble. The particles above are made from this very picture."],
+   ["deepfield-system", "The Solar System on December 22, 2026, with the planets where they really are."],
+   ["deepfield-ui", "Tap anything to read about it, or just keep flying."]
+  ],
+  "reel-pz": [
+   ["pizza-rush", "Maple Street, open for dinner."],
+   ["pizza-close", "After dark: ovens lit, neon on, one more order in."],
+   ["pizza-staff", "Your crew. Schedule them, train them, keep them happy."],
+   ["pizza-stock", "Run out of dough balls and the evening is over early."]
+  ],
+  "reel-mg": [
+   ["magnitude-earth", "Earth, cut open. Tap any label to learn about that part."],
+   ["magnitude-dna", "DNA, with the ruler that comes along at every size."],
+   ["magnitude-universe", "Everything there is, on one screen."],
+   ["magnitude-whale", "A blue whale, and you."],
+   ["magnitude-atom", "A carbon atom. It is almost all empty space."]
+  ]
+ },
+ "features": {
+    "play": [
+      ["sh-scoring", "Every note you hit counts", "The notes come down the highway and you play them on your own guitar or bass. Hit them and your streak builds. Early or late, it tells you.", 7],
+      ["sh-scorecard", "Know what to work on", "Finish a song and see each part scored: your best one, and the one to practice next.", 5],
+      ["sh-songs", "All your songs, and your best on each", "Search, sort, keep favorites and make setlists. You always see the score to beat.", 5],
+      ["sh-karaoke", "You're the singer", "The words and the tune scroll by, and the blue line is your own voice. Your pitch is scored while you sing.", 7]
+    ],
+    "learn": [
+      ["sh-coach", "A coach plans today's practice", "A short session made for you: a warm-up, a technique, something to polish and something new.", 7],
+      ["sh-repeater", "Slow the hard part down", "Loop the bit that trips you up. It starts at 60% speed and adds 5% each time you play it clean.", 5],
+      ["sh-progress", "Watch yourself get better", "Levels, streaks, goals and your accuracy over time, with recordings of you to look back on.", 5],
+      ["sh-lessons", "Learn one move at a time", "Short lessons teach bends, slides, power chords, palm muting, slap and more, each at three speeds.", 7]
+    ],
+    "piano": [
+      ["sh-sheet", "Read it, or follow the falling notes", "Real sheet music on top and the same notes falling onto the keys, so you learn to read while you play.", 7],
+      ["sh-keys", "The song waits for you", "Turn on Wait for me and it stops until you find the right key.", 5],
+      ["sh-pianolib", "601 free pieces to learn from", "From first steps to Liszt. Listen before you pick one, or drop in your own files.", 12]
+    ],
+    "noise": [
+      ["sh-createtone", "Build a tone you can see", "281 pieces of gear, each a picture with knobs that turn. Wire up pedals, an amp and a cabinet, and play through it live.", 7],
+      ["sh-jam", "Just plug in and jam", "No song needed. Twenty sounds on your keys, drums in 17 styles, a looper that stays in time and a tuner.", 5]
+    ]
+  },
+  "tabs": {
+  "gamenight": [
+   { "tab": "Pool", "picture": "gn-pool", "phone": "gnp-pool", "caption": "Aim on your phone, pull back for power and add spin." },
+   { "tab": "Doodle Dash", "picture": "gn-doodle", "phone": "gnp-doodle", "caption": "One person draws on their phone while everyone else guesses." },
+   { "tab": "Texas Hold'em", "picture": "gn-poker", "phone": "gnp-poker", "caption": "Your two cards stay in your hand, where nobody can peek." },
+   { "tab": "Darts", "picture": "gn-darts", "phone": "gnp-darts", "caption": "Line it up, then flick your phone screen to throw." },
+   { "tab": "Landlords", "picture": "gn-landlords", "phone": "gnp-landlords", "caption": "Buy up Marlow Bay, collect rent and bankrupt your friends." },
+   { "tab": "Tumble Tower", "picture": "gn-tumble", "phone": "gnp-tumble", "caption": "Ease a block out, slowly. The TV tells you how wobbly it is." },
+   { "tab": "Mahjong", "picture": "gn-mahjong", "phone": "gnp-mahjong", "caption": "Hong Kong style, with your tiles laid out on your phone." }
+  ],
+  "uptime": [
+   { "tab": "Closet", "picture": "uptime-closet", "caption": "Day one: a Raspberry Pi, a laundry basket and a dream." },
+   { "tab": "Garage", "picture": "uptime-garage", "caption": "The garage. The car had to scoot over." },
+   { "tab": "Data center", "picture": "uptime-datacenter", "caption": "Your own data center, with more racks to come." },
+   { "tab": "Tech tree", "picture": "uptime-tree", "caption": "The tech tree is a circuit board. Research lights up the traces." }
+  ]
+ },
+ "captions": {
+  "flight": "Ten seconds in Deepfield, from Earth out past the Milky Way.",
+  "shop": "The shop at full tilt, after a lot of upgrades."
+ },
+ "song": {
+  "guitar": "You play the notes on your own guitar as they reach you. Stagehand hears it through the cable and scores every one. The guitar in this demo is a real recorded one, played through Stagehand's amps.",
+  "sing": "You're the singer. The words and the tune scroll by, and your pitch is scored as you go. The voices in this demo are computer ones, holding your place.",
+  "piano": "You play this on your own piano. The ghost hands are here to show you how it goes. When you're ready, it's your turn."
+ },
+ "ladder": [
+  ["The observable universe", 27, "Everything we can see, ever. Light from the edge has been flying toward us for almost 14 billion years."],
+  ["The Milky Way", 21, "Our home galaxy: a giant spinning pinwheel of hundreds of billions of stars. Our Sun is just one of them."],
+  ["The Solar System", 13, "The Sun and its family of 8 planets. Most of it is empty space."],
+  ["The Sun", 9, "A giant ball of glowing hot gas. 109 Earths could line up across its face."],
+  ["Earth", 7, "Home! If Earth shrank to the size of a marble, Mount Everest would be smaller than a speck of dust."],
+  ["Mount Everest", 4, "Climbing it is like stacking 5,000 people on top of each other."],
+  ["Blue whale", 1, "The biggest animal that has ever lived. As long as about 18 people lying head to toe."],
+  ["You", 0, "This is you! Next to some things in the lab you look tiny, next to others you are a giant."],
+  ["An ant", -2, "To an ant, you are as tall as a mountain is to you. You are about 340 ants tall!"],
+  ["Width of a hair", -4, "Funny fact: in powers of ten, this is about halfway between the whole universe and the tiniest things."],
+  ["Red blood cells", -5, "You have about 25 trillion of them, and your body makes 2 million new ones every second."],
+  ["A virus", -7, "So small that light waves are too big to show it: you need an electron microscope."],
+  ["DNA", -9, "Each cell's DNA, if you unrolled it, would be about 2 metres long!"],
+  ["An atom", -10, "Mostly empty! If an atom were as big as a football stadium, its middle would be a pea."],
+  ["A proton", -15, "Inside are three even tinier things called quarks, held together by gluons. The name comes from glue!"],
+  ["The Planck length", -35, "The tiniest length that physics can talk about. Smaller than this, \"size\" may stop meaning anything."]
+ ]
+}

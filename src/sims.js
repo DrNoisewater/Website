@@ -1,0 +1,81 @@
+/* Sims: eight small live sketches of the first experiments. Each gets a canvas, draws only while on screen. */
+window.Sims = (() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ri = n => Math.floor(Math.random() * n);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const kinds = {
+    /* Conway's rules on a wrapped grid */
+    life(c) { const n = 44; let g, age; const reset = () => { g = Array.from({ length: n * n }, () => Math.random() < .3 ? 1 : 0); age = 0; };
+      const put = (x, y) => { [[0, 0], [1, 0], [2, 0], [2, -1], [1, -2], [-1, 1], [0, 2]].forEach(([a, b]) => g[((y + b + n) % n) * n + (x + a + n) % n] = 1); };
+      return { hz: 11, reset, tap: (x, y) => put((x * n) | 0, (y * n) | 0), step() { const o = new Array(n * n); let live = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (i || j) s += g[((y + j + n) % n) * n + (x + i + n) % n] > 0; const w = g[y * n + x]; o[y * n + x] = s === 3 || (w > 0 && s === 2) ? Math.min(9, w + 1) || 1 : 0; live += o[y * n + x] > 0; } g = o; if (++age > 420 || live < 30) reset(); },
+        draw(x, S) { x.fillStyle = '#f3c63f'; x.fillRect(0, 0, S, S); const k = S / n; for (let i = 0; i < n * n; i++) if (g[i]) { x.fillStyle = g[i] < 2 ? '#c2410c' : '#1b1407'; x.fillRect((i % n) * k + .5, ((i / n) | 0) * k + .5, k - 1, k - 1); } } }; },
+
+    /* sand and water; drag to pour */
+    sand(c) { const n = 72; let g, t, hold; const cols = ['', '#ffd98a', '#ff8f5a', '#f25f8b', '#8fe3d0', '#3b82f6']; const reset = () => { g = new Uint8Array(n * n); t = 0; for (let i = 0; i < 26; i++) { g[(48 * n) + 6 + i] = 9; g[(34 * n) + 40 + i] = 9; } };
+      const pour = (x, y, m, r = 2) => { for (let i = 0; i < 9; i++) { const a = x + ri(r * 2 + 1) - r, b = y + ri(r * 2 + 1) - r; if (a >= 0 && a < n && b >= 0 && b < n && !g[b * n + a]) g[b * n + a] = m; } };
+      return { hz: 45, reset, drag: (x, y) => { hold = [(x * n) | 0, (y * n) | 0]; }, up: () => { hold = null; }, step() { t++; if (hold) pour(hold[0], hold[1], 1 + ((t / 50) | 0) % 5, 3); else if (t < 900) { pour(18 + Math.round(8 * Math.sin(t / 40)), 3, 1 + ((t / 110) | 0) % 4, 1); if (t % 3 === 0) pour(54, 3, 5, 1); } else if (t > 1300) reset();
+          for (let y = n - 2; y >= 0; y--) { const l = Math.random() < .5; for (let i = 0; i < n; i++) { const x = l ? i : n - 1 - i, q = y * n + x, m = g[q]; if (!m || m === 9) continue; const free = p => !g[p] || (m < 5 && g[p] === 5), mv = p => { g[q] = g[p]; g[p] = m; }; if (free(q + n)) { mv(q + n); continue; } const d = Math.random() < .5 ? 1 : -1; if (x + d >= 0 && x + d < n && free(q + n + d)) { mv(q + n + d); continue; } if (x - d >= 0 && x - d < n && free(q + n - d)) { mv(q + n - d); continue; } if (m === 5) { if (x + d >= 0 && x + d < n && !g[q + d]) mv(q + d); else if (x - d >= 0 && x - d < n && !g[q - d]) mv(q - d); } } } },
+        draw(x, S) { x.fillStyle = '#241046'; x.fillRect(0, 0, S, S); const k = S / n; for (let i = 0; i < n * n; i++) if (g[i]) { x.fillStyle = g[i] === 9 ? '#5b3a94' : cols[g[i]]; x.fillRect((i % n) * k, ((i / n) | 0) * k, k + .5, k + .5); } } }; },
+
+    /* the algorithms in the original: bubble, selection, insertion, merge, quick, heap */
+    sort(c) { const n = 46; let a, it, hot, name, k = -1; const algs = {
+        Quick: function* (lo = 0, hi = n - 1) { if (lo >= hi) return; let p = a[hi], i = lo; for (let j = lo; j < hi; j++) { yield [j, hi]; if (a[j] < p) { [a[i], a[j]] = [a[j], a[i]]; i++; } } [a[i], a[hi]] = [a[hi], a[i]]; yield [i, hi]; yield* algs.Quick(lo, i - 1); yield* algs.Quick(i + 1, hi); },
+        Heap: function* () { function* down(i, m) { for (;;) { let b = i, l = 2 * i + 1; if (l < m && a[l] > a[b]) b = l; if (l + 1 < m && a[l + 1] > a[b]) b = l + 1; if (b === i) return; [a[i], a[b]] = [a[b], a[i]]; yield [i, b]; i = b; } } for (let i = n >> 1; i >= 0; i--) yield* down(i, n); for (let e = n - 1; e > 0; e--) { [a[0], a[e]] = [a[e], a[0]]; yield [0, e]; yield* down(0, e); } },
+        Merge: function* (lo = 0, hi = n) { if (hi - lo < 2) return; const m = (lo + hi) >> 1; yield* algs.Merge(lo, m); yield* algs.Merge(m, hi); const o = a.slice(lo, hi); let i = 0, j = m - lo; for (let q = lo; q < hi; q++) { a[q] = j >= hi - lo || (i < m - lo && o[i] <= o[j]) ? o[i++] : o[j++]; yield [q, q]; } },
+        Insertion: function* () { for (let i = 1; i < n; i++) for (let j = i; j > 0 && a[j - 1] > a[j]; j--) { [a[j - 1], a[j]] = [a[j], a[j - 1]]; yield [j, j - 1]; } },
+        Selection: function* () { for (let i = 0; i < n; i++) { let b = i; for (let j = i + 1; j < n; j++) { if (a[j] < a[b]) b = j; if (j % 2) yield [j, b]; } [a[i], a[b]] = [a[b], a[i]]; yield [i, b]; } },
+        Bubble: function* () { for (let e = n - 1; e > 0; e--) for (let j = 0; j < e; j++) { if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]]; if (j % 2) yield [j, j + 1]; } } };
+      let rest = 0; const reset = () => { a = shuffle(Array.from({ length: n }, (_, i) => i + 1)); const ks = Object.keys(algs); name = ks[k = (k + 1) % ks.length]; it = algs[name](); hot = []; rest = 0; };
+      return { hz: 60, reset, tap: reset, label: () => name, step() { const r = it.next(); if (r.done) { hot = []; if (++rest > 90) reset(); } else hot = r.value; },
+        draw(x, S) { x.fillStyle = '#0f7d68'; x.fillRect(0, 0, S, S); const w = S / n; a.forEach((v, i) => { const h = v / n * S * .86; x.fillStyle = hot.includes(i) ? '#ffe45c' : '#e9fff6'; x.fillRect(i * w + .5, S - h, w - 1, h); }); } }; },
+
+    /* dig a maze, then flood it with A* and draw the route */
+    maze(c) { const n = 25; let w, dig, open, seen, path, ph, wait; const id = (x, y) => y * n + x;
+      const reset = () => { w = new Uint8Array(n * n).fill(1); w[id(1, 1)] = 0; dig = [[1, 1]]; ph = 0; path = []; seen = new Map(); wait = 0; };
+      return { hz: 60, reset, tap: reset, label: () => ['Digging', 'A* searching', 'Solved'][ph], step() {
+          if (ph === 0) { for (let z = 0; z < 2; z++) { if (!dig.length) { ph = 1; open = [[1, 1, 0]]; seen.set(id(1, 1), -1); return; } const [x, y] = dig[dig.length - 1], o = shuffle([[2, 0], [-2, 0], [0, 2], [0, -2]]).find(([a, b]) => x + a > 0 && x + a < n && y + b > 0 && y + b < n && w[id(x + a, y + b)]); if (!o) { dig.pop(); continue; } w[id(x + o[0] / 2, y + o[1] / 2)] = 0; w[id(x + o[0], y + o[1])] = 0; dig.push([x + o[0], y + o[1]]); } }
+          else if (ph === 1) { open.sort((a, b) => (a[2] + 2 * n - a[0] - a[1]) - (b[2] + 2 * n - b[0] - b[1])); const q = open.shift(); if (!q) return reset(); const [x, y, g] = q; if (x === n - 2 && y === n - 2) { let p = id(x, y); while (p !== -1) { path.push(p); p = seen.get(p); } ph = 2; return; } [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const p = id(x + a, y + b); if (!w[p] && !seen.has(p)) { seen.set(p, id(x, y)); open.push([x + a, y + b, g + 1]); } }); }
+          else if (++wait > 150) reset(); },
+        draw(x, S) { x.fillStyle = '#123b8c'; x.fillRect(0, 0, S, S); const k = S / n; for (let i = 0; i < n * n; i++) { x.fillStyle = w[i] ? '#123b8c' : seen.has(i) ? '#7ea6ff' : '#f4f7ff'; x.fillRect((i % n) * k, ((i / n) | 0) * k, k + .5, k + .5); } x.fillStyle = '#ff4d3d'; path.slice(ph === 2 ? Math.max(0, path.length - wait * 3 - 1) : 0).forEach(i => x.fillRect((i % n) * k, ((i / n) | 0) * k, k + .5, k + .5)); } }; },
+
+    /* plays through Morphy's Opera Game, Paris 1858 */
+    chess(c) { const mv = 'e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8'.split(' ');
+      const G = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }; let b, i, hot; const reset = () => { b = [...'rnbqkbnrpppppppp' + '.'.repeat(32) + 'PPPPPPPPRNBQKBNR']; i = 0; hot = []; }, sq = s => (8 - s[1]) * 8 + s.charCodeAt(0) - 97;
+      return { hz: 1.1, reset, tap: reset, label: () => i ? `Move ${Math.ceil(i / 2)}${i === mv.length ? ', mate' : ''}` : 'Opera Game, 1858', step() { if (i >= mv.length) { if (++i > mv.length + 4) reset(); else i = Math.min(i, mv.length + 4); return; } const m = mv[i++], f = sq(m.slice(0, 2)), t = sq(m.slice(2)); if (m === 'e1c1' && b[f] === 'K') { b[59] = 'R'; b[56] = '.'; } b[t] = b[f]; b[f] = '.'; hot = [f, t]; },
+        draw(x, S) { const k = S / 8; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${k * .82}px "Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif`; for (let q = 0; q < 64; q++) { const X = q % 8, Y = q >> 3; x.fillStyle = hot.includes(q) ? '#f5b83d' : (X + Y) % 2 ? '#8b3a2a' : '#f2d9b8'; x.fillRect(X * k, Y * k, k + .5, k + .5); const p = b[q]; if (p !== '.') { const w = p !== p.toLowerCase(); x.lineWidth = k * .05; x.strokeStyle = w ? '#3a1710' : '#f2d9b8'; x.fillStyle = w ? '#fffaf0' : '#1d0f0b'; const g = G[p.toLowerCase()] + '\uFE0E'; x.strokeText(g, X * k + k / 2, Y * k + k * .54); x.fillText(g, X * k + k / 2, Y * k + k * .54); } } } }; },
+
+    /* backtracking, one guess at a time */
+    sudoku(c) { const P = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'; let g, fix, pos, wait; const reset = () => { const m = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]); g = [...P].map(v => +v ? m[v - 1] : 0); fix = g.map(v => v > 0); pos = []; g.forEach((v, i) => v || pos.push(i)); pos.i = 0; wait = 0; };
+      const ok = (i, v) => { const r = (i / 9) | 0, q = i % 9; for (let k = 0; k < 9; k++) if (g[r * 9 + k] === v || g[k * 9 + q] === v || g[(r - r % 3 + ((k / 3) | 0)) * 9 + q - q % 3 + k % 3] === v) return false; return true; };
+      return { hz: 60, reset, tap: reset, label: () => pos.i >= pos.length ? 'Solved' : 'Backtracking', step() { if (pos.i >= pos.length) { if (++wait > 170) reset(); return; } const i = pos[pos.i]; let v = g[i] + 1; g[i] = 0; while (v < 10 && !ok(i, v)) v++; if (v < 10) { g[i] = v; pos.i++; } else pos.i = Math.max(0, pos.i - 1); },
+        draw(x, S) { x.fillStyle = '#fbf6ea'; x.fillRect(0, 0, S, S); const k = S / 9; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 0; i < 81; i++) { const X = i % 9, Y = (i / 9) | 0; if (fix[i]) { x.fillStyle = '#f0e2c4'; x.fillRect(X * k, Y * k, k, k); } if (i === pos[pos.i]) { x.fillStyle = '#ff7f6b'; x.fillRect(X * k, Y * k, k, k); } if (g[i]) { x.fillStyle = fix[i] ? '#241a10' : '#b3261e'; x.font = `${fix[i] ? 800 : 500} ${k * .56}px Hanken,sans-serif`; x.fillText(g[i], X * k + k / 2, Y * k + k * .55); } } for (let i = 1; i < 9; i++) { x.fillStyle = i % 3 ? 'rgba(36,26,16,.2)' : '#241a10'; const t = i % 3 ? 1 : 2.5; x.fillRect(i * k - t / 2, 0, t, S); x.fillRect(0, i * k - t / 2, S, t); } } }; },
+
+    /* two five-letter words were waiting for this */
+    word(c) { const sets = [["ATOMS", "SMASH", "FLASK"], ["PIZZA", "ROBOT", "CHESS"], ["SOUND", "FLASK", "GLASS"]]; let s, k = -1, t; const reset = () => { s = sets[k = (k + 1) % sets.length]; t = 0; };
+      const mark = (w, a) => { const o = Array(5).fill(0), r = [...a]; [...w].forEach((ch, i) => { if (ch === a[i]) { o[i] = 2; r[i] = 0; } }); [...w].forEach((ch, i) => { const j = r.indexOf(ch); if (!o[i] && j > -1) { o[i] = 1; r[j] = 0; } }); return o; };
+      return { hz: 6, reset, tap: reset, step() { if (++t > 58) reset(); }, draw(x, S) { x.fillStyle = '#17130f'; x.fillRect(0, 0, S, S); const k = S / 5.6, m = (S - k * 5) / 2; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) { const T = t - r * 13, X = m + i * k, Y = S / 2 + (r - 1.5) * k, on = T > i, done = T > 6 + i; const q = mark(s[r], s[2])[i]; x.fillStyle = done ? ['#5b544c', '#d9a514', '#2f9e5b'][q] : '#2b241d'; x.fillRect(X + 3, Y + 3, k - 6, k - 6); if (on) { x.fillStyle = '#fff8ea'; x.font = `800 ${k * .52}px Lexend,sans-serif`; x.fillText(s[r][i], X + k / 2, Y + k * .54); } } } }; },
+
+    /* seven falling shapes and a patient little player */
+    blocks(c) { const w = 10, h = 16, SH = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 1, 0], [0, 1, 1]], [[0, 1, 1], [1, 1, 0]], [[1, 0, 0], [1, 1, 1]], [[0, 0, 1], [1, 1, 1]]], C = ['', '#48c7e8', '#ffd23f', '#b16cea', '#ff5d5d', '#5fd068', '#4b7bec', '#ff9f43'];
+      const rot = m => m[0].map((_, i) => m.map(r => r[i]).reverse()); let g, p, lines; const hit = (m, x, y) => m.some((r, j) => r.some((v, i) => v && (x + i < 0 || x + i >= w || y + j >= h || (y + j >= 0 && g[y + j][x + i]))));
+      const spawn = () => { const k = ri(7); let best = [-1e9]; for (let q = 0, m = SH[k]; q < 4; q++, m = rot(m)) for (let x = 0; x <= w - m[0].length; x++) { let y = -m.length; while (!hit(m, x, y + 1)) y++; if (y < 0) continue; const t = g.map(r => [...r]); m.forEach((r, j) => r.forEach((v, i) => { if (v) t[y + j][x + i] = 1; })); const full = t.filter(r => r.every(Boolean)).length, u = t.filter(r => !r.every(Boolean)); let hs = [], ho = 0; for (let i = 0; i < w; i++) { let top = u.findIndex(r => r[i]); hs.push(top < 0 ? 0 : u.length - top); if (top >= 0) for (let j = top; j < u.length; j++) ho += !u[j][i]; } const bump = hs.reduce((s, v, i) => i ? s + Math.abs(v - hs[i - 1]) : 0, 0), sc = full * 7.6 - ho * 3.6 - bump * 1.85 - hs.reduce((a, b) => a + b) * .51; if (sc > best[0]) best = [sc, m, x]; } if (!best[1]) return reset(); p = { m: best[1], x: best[2], y: -2, k: k + 1 }; };
+      const reset = () => { g = Array.from({ length: h }, () => Array(w).fill(0)); lines = 0; spawn(); };
+      return { hz: 14, reset, tap: () => { while (!hit(p.m, p.x, p.y + 1)) p.y++; }, label: () => lines + (lines === 1 ? ' line' : ' lines'), step() { if (!hit(p.m, p.x, p.y + 1)) { p.y++; return; } p.m.forEach((r, j) => r.forEach((v, i) => { if (v && p.y + j >= 0) g[p.y + j][p.x + i] = p.k; })); const b = g.length; g = g.filter(r => !r.every(Boolean)); lines += b - g.length; while (g.length < h) g.unshift(Array(w).fill(0)); spawn(); },
+        draw(x, S) { x.fillStyle = '#b3123f'; x.fillRect(0, 0, S, S); const k = S / h, m = (S - k * w) / 2; x.fillStyle = '#2a0412'; x.fillRect(m, 0, k * w, S); const cell = (X, Y, v) => { if (Y < 0) return; x.fillStyle = C[v]; x.fillRect(m + X * k + .5, Y * k + .5, k - 1, k - 1); x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(m + X * k + .5, Y * k + .5, k - 1, k * .16); }; g.forEach((r, Y) => r.forEach((v, X) => v && cell(X, Y, v))); p.m.forEach((r, j) => r.forEach((v, i) => v && cell(p.x + i, p.y + j, p.k))); } }; },
+  };
+
+  const mount = (el, kind) => {
+    const cv = el.querySelector('canvas'), x = cv.getContext('2d'), lab = el.querySelector('[data-label]'), s = kinds[kind](cv); let S, on = false, raf, last = 0, acc = 0, txt = '';
+    const fit = () => { const w = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); if (!w) return; S = Math.round(w * d); cv.width = cv.height = S; paint(); };
+    const paint = () => { s.draw(x, S); const t = s.label?.() ?? ''; if (lab && t !== txt) lab.textContent = txt = t; };
+    const loop = n => { if (!on) return; raf = requestAnimationFrame(loop); const dt = Math.min(.1, (n - last) / 1000); last = n; acc += dt * s.hz; if (acc < 1) return; for (let k = 0; acc >= 1 && k < 4; k++, acc--) s.step(); acc %= 1; paint(); };
+    s.reset(); for (let i = 0; i < ({ life: 70, sand: 260, sort: 120, maze: 190, chess: 9, sudoku: 90, word: 30, blocks: 330 })[kind]; i++) s.step();
+    fit(); new ResizeObserver(fit).observe(cv);
+    new IntersectionObserver(([e]) => { const v = e.isIntersecting && !still; if (v && !on) { on = true; last = performance.now(); raf = requestAnimationFrame(loop); } else if (!v) { on = false; cancelAnimationFrame(raf); } }, { rootMargin: '40px' }).observe(cv);
+    const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    if (s.drag) { cv.style.touchAction = 'pan-y'; let d = false; cv.addEventListener('pointerdown', e => { d = true; s.drag(...at(e)); }); cv.addEventListener('pointermove', e => { if (d || e.pointerType === 'mouse') s.drag(...at(e)); }); for (const v of ['pointerup', 'pointercancel', 'pointerleave']) cv.addEventListener(v, () => { d = false; s.up(); }); }
+    else cv.addEventListener('click', e => { s.tap?.(...at(e)); paint(); });
+  };
+  return { mount };
+})();

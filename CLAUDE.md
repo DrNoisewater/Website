@@ -1,0 +1,56 @@
+# Noisewater Labs website: notes for Claude
+
+Keep replies short and in plain words, with no code talk. Read `README.md` first.
+
+## The idea (keep it)
+
+A particle lab. At the top, the badge stands inside a particle accelerator, with every main app one tap away below it. **The page is for browsing; the smash is only a toy.** Hold its button, let go, and the crash builds a random project out of particles (`src/grains.js`). Nothing may ever be reachable only by smashing. The smash belongs to that button, and in small to a tap on an object. **Between everything else the page stays calm:** an object drifts apart into dust and the next one gathers, and pictures settle in grain by grain. The owner found smashes everywhere too strong, so don't bring them back.
+
+The name is not a theme. Don't bring back water, waves, sound patterns or noise jokes; the owner asked for them to go.
+
+Each app gets a **stage** (full screen, its own flat colour, its object, one sentence, a short equation of what goes in and what comes out) and then **paper** (calm, light, near-black 18 px text). Readability comes first: particles fly over stages and pictures, never behind text for more than a moment. Fonts: Lexend for names, Atkinson Hyperlegible Next for reading. Slate and gold belong to the lab itself.
+
+**Stagehand is about you, the visitor:** you play, you sing, you practise, you learn a new instrument, and any song becomes a piano arrangement you can really play. Say what the person does, not what the app has. It is the owner's best work, so its features lead (`features` in `projects.json`) and the pedals come last and small.
+
+**Controls (`src/ctl.js`, `src/ctl.css`).** One rule: round things are for pressing and moving, square things are for looking at. Every control is a small accelerator: press it and a bead of light laps its rim. Use the ready-made parts and never a bare arrow or an outlined box: `Ctl.beam(ul)` for anything that slides sideways, `Ctl.rail(box, attribute)` for a row of choices, `Ctl.orb(direction, label)` for a round arrow, and a plain `<a>` inside `.go` for a button (its icon is added for you). On phones a dock at the bottom steps from app to app.
+
+**TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
+
+## Where things stand (December 22, 2026)
+
+Version 1.1.0 is finished, on `main` and live at https://drnoisewater.github.io/Website/. **Next job: make the GitHub release.** Tag `v1.1.0` on `main`, title "Noisewater Labs 1.1.0", and use the 1.1.0 part of `CHANGELOG.md` as the notes. There is nothing to attach. Every push to `main` puts the site live by itself, so the release is only a marker.
+
+Not yet tried on a real phone, and nobody has listened to the sound since the last change.
+
+## Everyday jobs
+
+- **A repo needs a proper line:** edit its entry in `content/projects.json`: `name`, `symbol` (unique, two letters), `repo` (exact), `family`, `made`, `line` (one short sentence), and `section` (the id of its own spot on the page, down to its own card, such as `tv-dashboard`; never just the group) or `link`.
+- **Numbers in text:** never type a version or a count into `index.html`. Use `{{count}}`, `{{games}}`, `{{commits}}`, `{{lines}}`, `{{asOf}}`, `{{Repo.version}}`, `{{Repo.weeks}}`, `{{Repo.lines}}`. They work in `projects.json` too.
+- **Pictures:** PNG in `shots/`, `npm run pictures`, then `["name", "caption"]` under `pictures`, or `{tab, picture, phone, caption}` under `tabs`. Only real screenshots of the running app. No home addresses, street names, IPs, tokens or real people's names in them.
+- **What an app can do:** `features` in `projects.json`, as `["picture", "heading", "sentence", width]` (width out of 12), shown by `<ul class="feats" data-f="name">`. Side by side on a big screen, a row to swipe on a phone.
+- **Which version of a repo:** always look at `main`. GitHub's default branch for some repos has been an old side branch; that once made this page say Game Night had eleven games.
+- **A new version:** change it in `package.json` and `package-lock.json`, and add a part to `CHANGELOG.md`.
+- **New app pictures:** how the last ones were staged is in `tools/capture/`.
+- Finish with `npm run update` and look at `look/phone.png` and `look/desktop.png`.
+
+## A new full section
+
+1. `src/index.html`: copy an existing `<section>` with its `.stage` and `.paper`. Give it an id, and `data-el` (its symbol) and `data-g` (its shape).
+2. `src/site.css`: a line with its `--bg`, `--ink` and `--paper`. The colour should come from the project and not match its neighbours.
+3. `src/grains.js`: a maker in `make` (push grains with `C.add(x, y, z, r, g, b, alpha, tag)`, inside about ±1) and a line in `set` (`solid: 1` hides the far side, `px` is grain size, `s` is size). From a cut-out picture, `relief('img/x.webp', { w, size, depth })` is enough.
+4. `src/site.js`: a line in `APPS`, and in `own` so the collider can build it.
+5. `content/projects.json`: point the project's `section` at the new id.
+6. See it without waiting, in the browser console: `Grains.debug('shape', document.querySelector('#id .spec'))`.
+
+A picture that should land out of particles goes in `<div class="mat" data-src="img/s/x.webp">`.
+
+## Rules
+
+- Facts come from the repo's README or code. No invented reviews, numbers or quotes.
+- **Never show the owner's home.** FengShui's own house, floor plan and layouts stay off the page, and so do links to its live site and code. The sample room is made up; only the furniture models come from the app.
+- No commercial songs, not even a few seconds. The demo song is traditional ("Drunken Sailor"). It has to sound like a real band: real recorded instruments and natural voices, never generated tones or a robot singer. See `song/README.md`.
+- Private repos stay off the page unless the owner says otherwise.
+- Deal Night is an unofficial fan project: say so, and don't offer a download.
+- Undertone grew out of OpenWhisp (MIT): keep that credit. In its demo, the spoken side has no punctuation, spoken or written. Keep the credits in the footer.
+- No emoji icons, no slogans, no build tools or frameworks. AVIF doesn't work everywhere the page is shown: use WebP.
+- It must work at 360 px wide without sideways scrolling, with reduced motion, and without WebGL (`.nogl`).

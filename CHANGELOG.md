@@ -1,0 +1,15 @@
+# Changes
+
+## 1.1.0 (December 22, 2026)
+
+- **Stagehand** leads with what you can do in it: 13 pictures of scoring, singing, the coach, the riff repeater, lessons, piano, tones and jamming. The pedals are one small row near the end.
+- **Game Night** shows Air Hockey, Spin & Solve, Yacht, Conquest, Word Tiles, Sea Battle, Blackjack, Quiz Board and Chess right under Pool.
+- **TV Dashboard** has a card of its own: what's on the TV, live on your phone, above a full remote, with your own apps and your own look.
+- **FengShui's** sample room can move into a second, made-up home, and the score follows.
+- **New controls everywhere:** round arrows, sliding tabs, buttons with icons, a color menu, and a dock on phones that steps from app to app.
+- Links from the project table and the collider land on the exact project.
+- Every song comes apart: a mixer with five real parts to listen to or play over.
+
+## 1.0.0 (December 22, 2026)
+
+- The first version: a particle lab, one stage per app, a song you can hear three ways, and a table of every project that keeps itself up to date.

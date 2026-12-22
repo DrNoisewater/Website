@@ -1,0 +1,92 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 10 * * *'      # every morning: fresh numbers, new repos in the table
+  workflow_dispatch:            # the "Run workflow" button on the Actions tab
+    inputs:
+      shoot:
+        description: 'Also retake the screenshots of the apps that run in a browser'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Collect numbers from GitHub
+        run: npm run collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Retake screenshots
+        if: inputs.shoot
+        run: npm run shoot
+        timeout-minutes: 25
+
+      - name: Make web pictures from shots/
+        run: npm run pictures
+
+      - name: Build
+        run: npm run build
+
+      - name: Check it opens and nothing is missing
+        run: npm run check
+
+      - name: Keep pictures of the check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: look
+          path: look/
+          if-no-files-found: ignore
+
+      - name: Save new numbers and pictures
+        run: |
+          git add content/live.json content/pictures.json content/sizes.json shots src/img/s
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update numbers and pictures"
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
+          echo "::warning::Could not save the new numbers. The site still goes out with them."
+
+      - name: Is GitHub Pages switched on?
+        id: pages
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo "on=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice title=One switch left::Settings > Pages > Source: GitHub Actions. Then run this again and the site goes live."; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.on
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.on
+        with:
+          path: dist
+      - name: Publish
+        id: deploy
+        if: steps.pages.outputs.on
+        uses: actions/deploy-pages@v4

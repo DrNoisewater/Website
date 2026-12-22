@@ -1,0 +1,17 @@
+{
+  "name": "noisewater-site",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Noisewater Labs website",
+  "scripts": {
+    "update": "node scripts/collect.mjs && npm run pictures && npm run build && npm run check",
+    "collect": "node scripts/collect.mjs",
+    "pictures": "node scripts/pictures.mjs",
+    "shoot": "node scripts/shoot.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs --look",
+    "start": "npx --yes serve dist"
+  },
+  "dependencies": { "playwright-core": "^1.56.0", "sharp": "^0.34.4" }
+}
