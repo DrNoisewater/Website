@@ -36,7 +36,7 @@
   { "name": "Pizza SIM", "symbol": "Pz", "repo": "PizzaSim", "family": "game", "made": "TypeScript", "line": "A 3D pizzeria tycoon game on its own engine.", "section": "pizzasim" },
   { "name": "Thermals", "symbol": "Th", "repo": "Thermals", "family": "windows", "made": "C#", "line": "A light hardware monitor with a corner overlay.", "section": "thermals" },
   { "name": "Nook", "symbol": "Nk", "repo": "Nook", "family": "windows", "made": "C#", "line": "A glass launcher in the edge of the screen.", "section": "nook" },
-  { "name": "Stagehand", "symbol": "Sh", "repo": "Stagehand", "family": "music", "made": "Electron and C", "line": "Learn guitar, bass, piano and singing by playing songs you love.", "section": "stagehand" },
+  { "name": "Stagehand", "symbol": "Sh", "repo": "Stagehand", "family": "music", "made": "Electron and C", "line": "Learn guitar, bass, piano and singing with songs from your favorite bands.", "section": "stagehand" },
   { "name": "Undertone", "symbol": "Ut", "repo": "Undertone", "family": "windows", "made": "TypeScript", "line": "Voice typing that never leaves the PC.", "section": "undertone" },
   { "name": "Glimpse", "symbol": "Gl", "repo": "Glimpse", "family": "windows", "made": "C++20", "line": "Records any part of the screen.", "section": "glimpse" },
   { "name": "Courier", "symbol": "Co", "repo": "Courier", "family": "windows", "made": "Go", "line": "Encrypted file sending between friends.", "section": "courier" },

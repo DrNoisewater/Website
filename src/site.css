@@ -152,6 +152,9 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 .song.on .playit span{opacity:0}.song.on .playit:focus-visible span{opacity:.92}@media(hover:hover){.song.on .playit:hover span{opacity:.92}}
 .line{height:8px;border-radius:4px;background:#ffffff24;margin-top:14px;overflow:hidden}.line i{display:block;height:100%;background:#f4591f;transform-origin:left;transform:scaleX(0)}
 .song p{font-size:17px;line-height:1.5;margin-top:12px;padding-inline:4px}.song .sets{margin-bottom:clamp(8px,1vw,14px)}
+/* the line-up: any song, from any band */
+.bill{list-style:none;padding:0;margin:clamp(22px,2.600vw,34px) 0;display:flex;flex-wrap:wrap;gap:clamp(13px,1.700vw,22px) clamp(18px,3vw,44px)}.bill b{display:block;font:800 clamp(25px,4vw,54px)/1 var(--show);letter-spacing:-.055em}.bill span{display:block;margin-top:5px;font-size:17px;opacity:.8}.bill .yours b{color:#c23c0a}#bands small{display:block;font-size:16px;line-height:1.5;max-width:46em;opacity:.85}
+.lede b{font-weight:700}.rx .who-by{display:inline-grid}.who-by i{grid-area:1/1;font:inherit;opacity:0;transition:opacity .15s}.who-by i.on{opacity:1;transition:opacity .4s .18s}
 .trio{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);margin-top:clamp(24px,2.600vw,36px)}.trio h4{font:800 clamp(22px,1.900vw,27px)/1.12 var(--show);letter-spacing:-.04em}.trio p{font-size:18px;line-height:1.5}@media(max-width:820px){.trio{grid-template-columns:minmax(0,1fr)}}
 .act>.feats~.row{margin-top:clamp(56px,6.500vw,96px)}
 /* pedals */
