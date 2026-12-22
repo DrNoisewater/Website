@@ -20,7 +20,9 @@ Each app gets a **stage** (full screen, its own flat colour, its object, one sen
 
 ## Where things stand (December 22, 2026)
 
-Version 1.2.0 (piano first) is merged and live at https://drnoisewater.github.io/Website/, but **not released yet**: the owner wants the piano films to play the **Expert** part (the hardest one Stagehand writes), not Medium. That, the 30 pedal recordings, Fahrenheit on the Thermals card and the playable small tools are on the branch `claude/optimistic-turing-es282c`. Once the owner has seen it and it is merged, make the release: tag `v1.2.0` on `main`, title "Noisewater Labs 1.2.0", the 1.1.0 and 1.2.0 parts of `CHANGELOG.md` as the notes, nothing to attach. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Version 1.2.0 (piano first, 30 real pedal sounds, playable small tools) is live at https://drnoisewater.github.io/Website/ and released. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+
+For the next release: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
