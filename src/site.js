@@ -89,7 +89,7 @@
 old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (on) start(); }); });
     for (const v of Object.values(vids)) { v.addEventListener('ended', () => { if (v !== vids[way]) return; on = false; v.currentTime = 0; paint(); }); v.addEventListener('timeupdate', () => { if (v === vids[way]) line.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); }
     new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) { on = false; vids[way].pause(); paint(); } }).observe(box); paint(); };
-  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'medium'); C.rail($('#levels .sets'), 'aria-selected');
+  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'expert'); C.rail($('#levels .sets'), 'aria-selected');
 
   /* ---------- the pedal wall ---------- */
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];

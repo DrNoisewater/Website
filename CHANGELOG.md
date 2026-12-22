@@ -2,7 +2,7 @@
 
 ## 1.2.0 (December 22, 2026)
 
-- **Piano comes first in Stagehand.** A film of the headset view, with the notes falling onto a real-size piano: in your own room, then up on stage.
+- **Piano comes first in Stagehand.** A film of the headset view, with the notes falling onto a real-size piano: in your own room, then up on stage. It plays the Expert part, the hardest one Stagehand writes.
 - Hear and see the same chorus at Easy, Medium, Hard and Expert, and switch while it plays. Stagehand wrote all four.
 - The piano part of the demo song is now Stagehand's own arrangement, and its film shows the piano being played. The ghost shows up once, writing a part.
 
