@@ -6,6 +6,7 @@
 - Hear and see the same chorus at Easy, Medium, Hard and Expert, and switch while it plays. Stagehand wrote all four.
 - The piano part of the demo song is now Stagehand's own arrangement, and its film shows the piano being played. The ghost shows up once, writing a part.
 - **Every pedal has its own sound now:** a real guitar through the real pedal, 30 of them. Before, they shared six stand-in effects.
+- **The small tools are things to play with now.** Headsup leads: a little road with real queues, and the alert you would get. Also a PC to fix, sensors that heat up when a game starts, a launcher that slides out, a search that forgives typos, a file transfer you can unplug, and a desktop you can really record.
 - Thermals shows Fahrenheit.
 
 ## 1.1.0 (December 22, 2026)

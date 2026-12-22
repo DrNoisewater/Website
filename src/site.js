@@ -194,11 +194,6 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
   /* ---------- the sample room ---------- */
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); window.Room?.mount($('#room'), 'img/room/'); } }, { rootMargin: '900px' }).observe($('#room'));
 
-  /* ---------- thermals: a sample reading that wanders ---------- */
-  { const temps = [['CPU', 54, '#ffb24a'], ['GPU', 61, '#ff8a4a'], ['SSD', 41, '#ffd98a'], ['Board', 36, '#ffd98a']], box = $('#temps');
-    box.innerHTML = temps.map(([n]) => `<div><span>${n}</span><i></i><span></span></div>`).join('') + '<small>Sample readings</small>';
-    const heat = () => temps.forEach((t, i) => { const v = Math.round(t[1] + 5 * Math.sin(Date.now() / 2300 + i * 2) + 2 * Math.sin(Date.now() / 900 + i)), d = box.children[i]; d.style.setProperty('--v', v / 90); d.style.setProperty('--h', t[2]); d.lastChild.textContent = Math.round(v * 1.8 + 32) + '°F'; }); heat(); if (!still) setInterval(heat, 1100); }
-
   /* ---------- first experiments ---------- */
   document.fonts.ready.then(() => $$('#mosaic figure').forEach(f => Sims.mount(f, f.dataset.k)));
 

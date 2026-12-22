@@ -5,7 +5,7 @@
 button,a{-webkit-tap-highlight-color:transparent}
 
 /* the bead that runs round the rim */
-.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,#menu a::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
+.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,.tools .tap::after,#menu a::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
   background:conic-gradient(from var(--turnto),#0000 0 55%,color-mix(in srgb,var(--bead,#f2b928) 40%,#0000) 72%,var(--bead,#f2b928) 92%,var(--spark,#fff) 99%,#0000);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .lap::after,.playit.lap span::after{animation:lap .85s cubic-bezier(.3,.1,.25,1)}

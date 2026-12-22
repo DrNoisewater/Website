@@ -14,11 +14,13 @@ Each app gets a **stage** (full screen, its own flat colour, its object, one sen
 
 **Controls (`src/ctl.js`, `src/ctl.css`).** One rule: round things are for pressing and moving, square things are for looking at. Every control is a small accelerator: press it and a bead of light laps its rim. Use the ready-made parts and never a bare arrow or an outlined box: `Ctl.beam(ul)` for anything that slides sideways, `Ctl.rail(box, attribute)` for a row of choices, `Ctl.orb(direction, label)` for a round arrow, and a plain `<a>` inside `.go` for a button (its icon is added for you). On phones a dock at the bottom steps from app to app.
 
+**Small tools (`src/tools.js`).** Each one is a toy that behaves like its app, on made-up data and labeled as a sample. Headsup leads, and its alerts use the app's own wording (`cards.py`). They move only while on screen, and stop showing themselves off once somebody touches them. The owner likes the TV Dashboard card as it is: leave it alone.
+
 **TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
 
 ## Where things stand (December 22, 2026)
 
-Version 1.2.0 (piano first) is merged and live at https://drnoisewater.github.io/Website/, but **not released yet**: the owner wants the piano films to play the **Expert** part (the hardest one Stagehand writes), not Medium. That, the 30 pedal recordings and Fahrenheit on the Thermals card are on the branch `claude/optimistic-turing-es282c`. Once the owner has seen it and it is merged, make the release: tag `v1.2.0` on `main`, title "Noisewater Labs 1.2.0", the 1.1.0 and 1.2.0 parts of `CHANGELOG.md` as the notes, nothing to attach. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Version 1.2.0 (piano first) is merged and live at https://drnoisewater.github.io/Website/, but **not released yet**: the owner wants the piano films to play the **Expert** part (the hardest one Stagehand writes), not Medium. That, the 30 pedal recordings, Fahrenheit on the Thermals card and the playable small tools are on the branch `claude/optimistic-turing-es282c`. Once the owner has seen it and it is merged, make the release: tag `v1.2.0` on `main`, title "Noisewater Labs 1.2.0", the 1.1.0 and 1.2.0 parts of `CHANGELOG.md` as the notes, nothing to attach. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
