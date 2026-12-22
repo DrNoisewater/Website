@@ -61,6 +61,7 @@ The site is then at https://drnoisewater.github.io/Website/
 | `tools/capture/` | How the app pictures were staged |
 | `CHANGELOG.md` | What changed in each version |
 | `src/sims.js` | The eight small live sketches |
+| `src/tools.js` | The small tools, each one something to play with |
 | `song/` | The demo song: the tune, and how the sound and the films were made |
 | `src/audio/`, `content/stems.json` | The song's separate parts for the mixer, made by `song/stems.py` |
 | `scripts/` | collect, shoot, pictures, build, check |

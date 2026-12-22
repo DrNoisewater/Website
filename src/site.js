@@ -89,23 +89,17 @@
 old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (on) start(); }); });
     for (const v of Object.values(vids)) { v.addEventListener('ended', () => { if (v !== vids[way]) return; on = false; v.currentTime = 0; paint(); }); v.addEventListener('timeupdate', () => { if (v === vids[way]) line.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); }
     new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) { on = false; vids[way].pause(); paint(); } }).observe(box); paint(); };
-  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'medium'); C.rail($('#levels .sets'), 'aria-selected');
+  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'expert'); C.rail($('#levels .sets'), 'aria-selected');
 
   /* ---------- the pedal wall ---------- */
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];
   $('#wall').innerHTML = pedals.map(p => { const n = p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1); return `<li><button type="button" data-p="${p}" aria-label="Stomp ${n}"><img src="img/lab/${p}.webp" alt="${n} pedal" loading="lazy"></button></li>`; }).join('');
   C.beam($('#wall'), 'pedals', false);
-  /* a real guitar lick, sent through a different kind of effect for each pedal */
-  let ac, lick; const pluck = async i => { const p = pedals[i]; if (p === 'nothing') return; ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); try { lick ||= await ac.decodeAudioData(await (await fetch('audio/lick.mp3')).arrayBuffer()); } catch { return; }
-    const n = ac.currentTime, s = ac.createBufferSource(), v = ac.createGain(), osc = (hz, to, amt) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = hz; g.gain.value = amt; o.connect(g); g.connect(to); o.start(n); o.stop(n + 3); }; s.buffer = lick; v.gain.value = .8; let e = s; const add = x => { e.connect(x); e = x; return x; }, kind = i % 6;
-    if (kind === 0) { const f = add(ac.createBiquadFilter()); f.type = 'bandpass'; f.Q.value = 5; f.frequency.setValueAtTime(350, n); for (let k = 0; k < 6; k++) { f.frequency.linearRampToValueAtTime(2300, n + .13 + k * .27); f.frequency.linearRampToValueAtTime(380, n + .27 + k * .27); } v.gain.value = 1.6; }
-    else if (kind === 1) { const r = add(ac.createGain()); r.gain.value = .15; osc(92 + i * 9, r.gain, .85); }
-    else if (kind === 2) { s.playbackRate.value = .5; const f = add(ac.createBiquadFilter()); f.type = 'lowpass'; f.frequency.value = 1500; }
-    else if (kind === 3) { const d = ac.createDelay(1), g = ac.createGain(); d.delayTime.value = .19; g.gain.value = .55; s.connect(d); d.connect(g); g.connect(d); g.connect(v); }
-    else if (kind === 4) { const r = add(ac.createGain()); r.gain.value = .5; osc(9, r.gain, .5); s.detune && osc(5.5, s.detune, 70); }
-    else { s.playbackRate.value = 2; const t = ac.createBufferSource(), g = ac.createGain(); t.buffer = lick; g.gain.value = .6; t.connect(g); g.connect(v); t.start(n); }
-    e.connect(v); v.connect(ac.destination); s.start(n); };
-  $('#wall').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); pluck(pedals.indexOf(b.dataset.p)); });
+  /* every pedal has its own recording: a real guitar through the real pedal (song/pedals.mjs) */
+  { const wall = $('#wall'), sound = new Audio(); let live; const rest = () => { live?.classList.remove('live'); live = null; }; sound.onended = rest;
+    addEventListener('nw-sound', e => { if (e.detail !== wall) { sound.pause(); rest(); } });
+    wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
+      rest(); live = b; b.classList.add('live'); sound.src = `audio/pedals/${b.dataset.p}.mp3`; sound.play().catch(() => { if (live === b && sound.paused) rest(); }); }); }
 
   /* ---------- particles: objects on stages, then pictures landing pixel by pixel ---------- */
   const specs = $$('.spec').map(el => { const a = APPS.find(x => x[0] === el.closest('section').id); return { el, id: el.dataset.g, o: { ca: rgb(a[5]), cb: rgb(a[6]), glow: a[7] } }; });
@@ -199,11 +193,6 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
 
   /* ---------- the sample room ---------- */
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); window.Room?.mount($('#room'), 'img/room/'); } }, { rootMargin: '900px' }).observe($('#room'));
-
-  /* ---------- thermals: a sample reading that wanders ---------- */
-  { const temps = [['CPU', 54, '#ffb24a'], ['GPU', 61, '#ff8a4a'], ['SSD', 41, '#ffd98a'], ['Board', 36, '#ffd98a']], box = $('#temps');
-    box.innerHTML = temps.map(([n]) => `<div><span>${n}</span><i></i><span></span></div>`).join('') + '<small>Sample readings</small>';
-    const heat = () => temps.forEach((t, i) => { const v = Math.round(t[1] + 5 * Math.sin(Date.now() / 2300 + i * 2) + 2 * Math.sin(Date.now() / 900 + i)), d = box.children[i]; d.style.setProperty('--v', v / 90); d.style.setProperty('--h', t[2]); d.lastChild.textContent = v + '°C'; }); heat(); if (!still) setInterval(heat, 1100); }
 
   /* ---------- first experiments ---------- */
   document.fonts.ready.then(() => $$('#mosaic figure').forEach(f => Sims.mount(f, f.dataset.k)));

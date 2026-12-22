@@ -19,7 +19,8 @@ node amp.mjs               # through the amps
 python3 crew.py            # the singers
 python3 drums-piano.py     # the piano (its drums are not used)
 python3 mix.py             # mix-guitar.wav, mix-sing.wav, mix-piano.wav
-python3 stems.py ../src/audio ../content/stems.json   # the parts for the mixer, and the pedal lick
+python3 stems.py ../src/audio ../content/stems.json   # the parts for the mixer
+node pedals.mjs ../src/audio/pedals   # the thirty pedals: Emilyguitar through each real pedal
 ```
 
 It needs numpy, scipy, soundfile, praat-parselmouth, pocketsphinx, sherpa-onnx, playwright and ffmpeg. The films are Stagehand itself playing `song.json`, recorded without sound and then joined with the mixes. Easiest is to ask Claude.

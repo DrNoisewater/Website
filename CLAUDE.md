@@ -10,15 +10,19 @@ The name is not a theme. Don't bring back water, waves, sound patterns or noise 
 
 Each app gets a **stage** (full screen, its own flat colour, its object, one sentence, a short equation of what goes in and what comes out) and then **paper** (calm, light, near-black 18 px text). Readability comes first: particles fly over stages and pictures, never behind text for more than a moment. Fonts: Lexend for names, Atkinson Hyperlegible Next for reading. Slate and gold belong to the lab itself.
 
-**Stagehand is about you, the visitor:** you play, you sing, you practise, you learn a new instrument, and any song becomes a piano arrangement you can really play. Say what the person does, not what the app has. It is the owner's best work, so its features lead (`features` in `projects.json`) and the pedals come last and small. **Piano leads all of them** (any song arranged for your own piano, on screen or in VR), right under the song. Show the real piano being played. The ghost hands are only for the moment a part is being written: one picture, once. No made-up guitar beside the piano.
+**Stagehand is about you, the visitor:** you play, you sing, you practise, you learn a new instrument, and any song becomes a piano arrangement you can really play. Say what the person does, not what the app has. It is the owner's best work, so its features lead (`features` in `projects.json`) and the pedals come last and small. Each pedal on the page has its own recording, a real guitar through Stagehand's real pedal (`song/pedals.mjs`); never go back to shared stand-in effects. Films of somebody playing always use the **Expert** part, to show how far it goes. **Piano leads all of them** (any song arranged for your own piano, on screen or in VR), right under the song. Show the real piano being played. The ghost hands are only for the moment a part is being written: one picture, once. No made-up guitar beside the piano.
 
 **Controls (`src/ctl.js`, `src/ctl.css`).** One rule: round things are for pressing and moving, square things are for looking at. Every control is a small accelerator: press it and a bead of light laps its rim. Use the ready-made parts and never a bare arrow or an outlined box: `Ctl.beam(ul)` for anything that slides sideways, `Ctl.rail(box, attribute)` for a row of choices, `Ctl.orb(direction, label)` for a round arrow, and a plain `<a>` inside `.go` for a button (its icon is added for you). On phones a dock at the bottom steps from app to app.
+
+**Small tools (`src/tools.js`).** Each one is a toy that behaves like its app, on made-up data and labeled as a sample. Headsup leads, and its alerts use the app's own wording (`cards.py`). They move only while on screen, and stop showing themselves off once somebody touches them. The owner likes the TV Dashboard card as it is: leave it alone.
 
 **TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
 
 ## Where things stand (December 22, 2026)
 
-Version 1.2.0 (piano first) is merged and released (tag `v1.2.0`, whose notes also cover 1.1.0, which never got a release of its own). The site is live at https://drnoisewater.github.io/Website/. Every push to `main` puts it live by itself, so a release is only a marker: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Version 1.2.0 (piano first, 30 real pedal sounds, playable small tools) is live at https://drnoisewater.github.io/Website/ and released. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+
+For the next release: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
