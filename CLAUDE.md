@@ -18,7 +18,7 @@ Each app gets a **stage** (full screen, its own flat colour, its object, one sen
 
 ## Where things stand (December 22, 2026)
 
-Version 1.1.0 is live at https://drnoisewater.github.io/Website/. Version 1.2.0 (piano first) is on the branch `claude/optimistic-turing-es282c`, waiting for the owner to try it and merge. **After that: make the GitHub release.** Tag `v1.2.0` on `main`, title "Noisewater Labs 1.2.0", and use the 1.1.0 and 1.2.0 parts of `CHANGELOG.md` as the notes (1.1.0 never got a release). There is nothing to attach. Every push to `main` puts the site live by itself, so the release is only a marker.
+Version 1.2.0 (piano first) is merged and released (tag `v1.2.0`, whose notes also cover 1.1.0, which never got a release of its own). The site is live at https://drnoisewater.github.io/Website/. Every push to `main` puts it live by itself, so a release is only a marker: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
