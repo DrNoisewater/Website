@@ -17,7 +17,7 @@ Numbers always come from a repo's `main` branch when it has one.
 | Write up a new repo, or fix a line in the table | Edit `content/projects.json` |
 | Hide a repo | Add its name to `hide` in `content/projects.json` |
 | Swap or add a picture | Put a PNG in `shots/`, then list it under `pictures` or `tabs` in `content/projects.json` |
-| Change the words under the song or the films | `song` and `captions` in `content/projects.json` |
+| Change the words under the song, the piano films or the silent films | `song` and `captions` in `content/projects.json` |
 | Retake pictures of the browser apps | Actions → **Site** → Run workflow → tick the box |
 | Give a project its own full section | Ask Claude (below) |
 

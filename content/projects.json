@@ -131,7 +131,12 @@
  "song": {
   "guitar": "You play the notes on your own guitar as they reach you. Stagehand hears it through the cable and scores every one. The guitar in this demo is a real recorded one, played through Stagehand's amps.",
   "sing": "You're the singer. The words and the tune scroll by, and your pitch is scored as you go. The voices in this demo are computer ones, holding your place.",
-  "piano": "You play this on your own piano. The ghost hands are here to show you how it goes. When you're ready, it's your turn."
+  "piano": "You play this on your own piano. Hit a note and its key lights up; the score keeps count. Nobody wrote this part by hand: Stagehand arranged it from the song.",
+  "vr": "This is what you see in the headset: your own room for the verse, then the stage for the chorus. We filmed it in a made-up room, so the only thing missing is your hands.",
+  "easy": "Easy: the tune with one hand, and a low note now and then with the other. 88 notes in the whole song.",
+  "medium": "Medium: chords start to fill in under the tune, over a steady bass. 182 notes.",
+  "hard": "Hard: fuller chords in the right hand, octaves in the left. 265 notes.",
+  "expert": "Expert: both hands busy the whole way through. 380 notes."
  },
  "ladder": [
   ["The observable universe", 27, "Everything we can see, ever. Light from the edge has been flying toward us for almost 14 billion years."],

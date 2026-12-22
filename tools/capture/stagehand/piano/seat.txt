@@ -1,0 +1,1 @@
+window.__seatAt=t=>{const s=(a,b)=>{const u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*(3-2*u)};const up=s(16,16.9)*(1-s(19,21.5));return{x:.012*Math.sin(t*.83)+.02*Math.sin(t*.31),y:1.24+.006*Math.sin(t*1.7)+.03*up,z:.69-.02*s(1,6)+.04*s(15,17),yaw:.03*Math.sin(t*.37+.6),pitch:-.40+.02*Math.sin(t*.53)+.085*up+.035*s(16,17)}}

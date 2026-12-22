@@ -4,7 +4,7 @@ These scripts started each app with made-up data and took its picture. They are 
 
 | Folder | What it does |
 | --- | --- |
-| `stagehand/` | `shots-pages.js` and `shots-steps.js` go in Stagehand's `test/e2e` folder and open each screen with traditional songs. `crop.py` cuts them to size for the page. |
+| `stagehand/` | `shots-pages.js` and `shots-steps.js` go in Stagehand's `test/e2e` folder and open each screen with traditional songs. `crop.py` cuts them to size for the page. `piano/` makes the piano films. |
 | `gamenight/` | Fills a table with four made-up players and plays each game to a good moment. |
 | `tv-dashboard/` | `pretend-tvs.patch` changes the app's own pretend TVs, `run-mock.mjs` starts the app with them, `fake-ssh.sh` (put it on the PATH as `ssh`) and `tiles/` stand in for the TV's home screen, and `shoot.py` takes the pictures. |
 | `others/` | Atlas, Courier, the lab dashboard and Headsup. |

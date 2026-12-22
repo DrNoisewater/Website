@@ -73,10 +73,12 @@
   $$('video.loop').forEach(v => films.observe(v));
 
   /* ---------- one song, three ways: three films of the same song, kept on the same second ---------- */
-  { const box = $('#song'), vids = Object.fromEntries($$('video', box).map(v => [v.dataset.v, v])), play = $('#play'), label = $('em', play), line = $('#line'), film = $('.film', box); let way = 'guitar', on = false;
-    const words = window.SONG;
+  /* a film with sound: one button, one line of words, and tabs if there's more than one way to see it */
+  const player = (box, words, way) => { const film = $('.film', box), vids = Object.fromEntries($$('video', box).map(v => [v.dataset.v, v])); let on = false;
+    film.insertAdjacentHTML('beforeend', '<button type="button" class="playit"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d=""/></svg><em style="font-style:normal"></em></span></button>'); film.insertAdjacentHTML('afterend', '<div class="line"><i></i></div><p class="say"></p>');
+    const play = $('.playit', box), label = $('em', play), line = $('.line i', box), say = $('.say', box);
     const icon = d => { $('path', play).setAttribute('d', d); };
-    const paint = () => { $$('[role=tab]', box).forEach(t => { const y = t.dataset.v === way; t.setAttribute('aria-selected', y); $('small', t).textContent = y ? (on ? 'Playing now' : 'Selected') : 'Tap to switch'; }); for (const [k, v] of Object.entries(vids)) v.classList.toggle('on', k === way); $('#songsay').textContent = words[way]; box.classList.toggle('on', on); label.textContent = on ? 'Pause' : 'Play with sound'; icon(on ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M5 3l16 9-16 9z'); play.setAttribute('aria-label', on ? 'Pause the song' : 'Play the song'); };
+    const paint = () => { $$('[role=tab]', box).forEach(t => { const y = t.dataset.v === way; t.setAttribute('aria-selected', y); const m = $('small', t); if (m) m.textContent = y ? (on ? 'Playing now' : 'Selected') : 'Tap to switch'; }); for (const [k, v] of Object.entries(vids)) v.classList.toggle('on', k === way); say.textContent = words[way]; box.classList.toggle('on', on); label.textContent = on ? 'Pause' : 'Play with sound'; icon(on ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M5 3l16 9-16 9z'); play.setAttribute('aria-label', on ? 'Pause the song' : 'Play the song'); };
     /* some hosts can't jump inside a film, so there the whole file is fetched first */
     const meta = v => v.readyState ? Promise.resolve() : new Promise(z => { v.addEventListener('loadedmetadata', z, { once: true }); v.addEventListener('error', z, { once: true }); v.preload = 'auto'; v.load(); });
     const seek = async (v, t) => { await meta(v); if (t > .2 && !(v.seekable.length && v.seekable.end(v.seekable.length - 1) > t) && !v.src.startsWith('blob:')) { try { const b = await (await fetch(v.src)).blob(); v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); await meta(v); } catch { } } try { v.currentTime = Math.min(t, (v.duration || 99) - .1); } catch { } };
@@ -86,7 +88,8 @@
     box.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (!t || t.dataset.v === way) return; const old = vids[way], v = vids[way = t.dataset.v], at = old.currentTime;
 old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (on) start(); }); });
     for (const v of Object.values(vids)) { v.addEventListener('ended', () => { if (v !== vids[way]) return; on = false; v.currentTime = 0; paint(); }); v.addEventListener('timeupdate', () => { if (v === vids[way]) line.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); }
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) { on = false; vids[way].pause(); paint(); } }).observe(box); paint(); }
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) { on = false; vids[way].pause(); paint(); } }).observe(box); paint(); };
+  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'medium'); C.rail($('#levels .sets'), 'aria-selected');
 
   /* ---------- the pedal wall ---------- */
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];
