@@ -194,6 +194,11 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
   /* ---------- the sample room ---------- */
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); window.Room?.mount($('#room'), 'img/room/'); } }, { rootMargin: '900px' }).observe($('#room'));
 
+  /* ---------- "a song by ..." takes turns with the names in the line-up below it ---------- */
+  { const box = $('#anyband'), names = [box.textContent, ...[...document.querySelectorAll('.bill li:not(.yours) b')].map(b => b.textContent)]; let n = 0, on = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { box.innerHTML = names.map((t, i) => `<i${i ? ' aria-hidden="true"' : ' class="on"'}>${t}</i>`).join(''); new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(box);
+      setInterval(() => { if (!on || document.hidden) return; box.children[n].classList.remove('on'); n = (n + 1) % names.length; box.children[n].classList.add('on'); }, 2200); } }
+
   /* ---------- first experiments ---------- */
   document.fonts.ready.then(() => $$('#mosaic figure').forEach(f => Sims.mount(f, f.dataset.k)));
 
