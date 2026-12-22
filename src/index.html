@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Noisewater Labs</title>
-<meta name="claude:search" content="Showcase website for Noisewater Labs, an independent software lab. Pick one of eight apps at the top or scroll through them all: Stagehand for learning guitar, piano and singing, with a song you can hear three ways and a mixer for its separate parts, {{games}} party games for the TV, a map of the universe, a pizza shop game, a feng shui sample room. Particles form each app's object. Links jump to any of {{count}} projects. Portfolio, studio site.">
+<meta name="claude:search" content="Showcase website for Noisewater Labs, an independent software lab. Pick one of eight apps at the top or scroll through them all: Stagehand for learning guitar, piano and singing, with a song you can hear three ways, a film of any song falling onto your own piano in VR, the same chorus at four piano levels, and a mixer for its separate parts, {{games}} party games for the TV, a map of the universe, a pizza shop game, a feng shui sample room. Particles form each app's object. Links jump to any of {{count}} projects. Portfolio, studio site.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Music gear, games, maps of everything and small Windows tools. {{count}} projects from Noisewater Labs.">
 <meta name="theme-color" content="#0c0e11">
@@ -64,7 +64,7 @@ try{if(sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: r
     <div>
       <div class="who"><b class="tile" data-el="Sh"></b><span>Learn guitar, bass, piano and singing</span></div>
       <h2>Stagehand</h2>
-      <p class="lede">You play it and you sing it. Plug in a real guitar, bass or piano, or just use your voice, and learn with songs you already love. Stagehand listens, scores every note and helps you get better.</p>
+      <p class="lede">You play it and you sing it. Plug in a real guitar, bass or piano, or just use your voice, and learn with songs you already love. Stagehand scores every note, and turns any song into a piano part that falls onto your own keys.</p>
       <p class="rx"><b>You</b><i>+</i><b>any song</b><span><i>→</i><b>a new skill</b></span></p>
       <div class="go"><a href="https://github.com/DrNoisewater/Stagehand/releases/latest">Get it for Windows</a><a href="https://github.com/DrNoisewater/Stagehand">Code</a></div>
     </div>
@@ -78,10 +78,35 @@ try{if(sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: r
         <div class="ways" role="tablist" aria-label="Way to play"><button type="button" role="tab" data-v="guitar"><img src="img/s/way-guitar.webp" width="480" height="300" alt=""><b>Play guitar</b><small>Tap to switch</small></button><button type="button" role="tab" data-v="sing"><img src="img/s/way-sing.webp" width="480" height="300" alt=""><b>Sing it</b><small>Tap to switch</small></button><button type="button" role="tab" data-v="piano"><img src="img/s/way-piano.webp" width="480" height="300" alt=""><b>Play piano</b><small>Tap to switch</small></button></div>
         <div class="film mat" data-src="img/s/song-guitar.webp">
           <video data-v="guitar" playsinline preload="none" poster="img/s/song-guitar.webp" src="img/song-guitar.mp4"></video><video data-v="sing" playsinline preload="none" poster="img/s/song-sing.webp" src="img/song-sing.mp4"></video><video data-v="piano" playsinline preload="none" poster="img/s/song-piano.webp" src="img/song-piano.mp4"></video>
-          <button type="button" id="play" aria-label="Play the song"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg><em style="font-style:normal">Play with sound</em></span></button>
         </div>
-        <div class="line"><i id="line"></i></div>
-        <p id="songsay"></p>
+      </div>
+    </div>
+    <div class="act" id="piano">
+      <h3>Any song, on your own piano</h3>
+      <p>Pick a song, even one that never had a piano in it. Stagehand writes a real arrangement for your two hands. Put on a Meta Quest and the notes fall onto your own keys, in your own room or up on stage.</p>
+      <div class="song" id="vr">
+        <div class="film mat" data-src="img/s/piano-vr-stage.webp"><video data-v="vr" playsinline preload="none" poster="img/s/piano-vr-stage.webp" src="img/piano-vr.mp4"></video></div>
+      </div>
+      <ul class="trio">
+        <li><h4>It finds your keys</h4><p>Play a few notes, low and high. The falling notes settle onto your real piano and stay there.</p></li>
+        <li><h4>You see your own hands</h4><p>Play in your own room, or let the crowd in. Your piano and your hands stay in view.</p></li>
+        <li><h4>Every key counts</h4><p>Plug your piano into the PC by USB and each note is scored as you play it. No headset? It all works on the screen too.</p></li>
+      </ul>
+    </div>
+    <div class="act">
+      <h3>Start easy, build up to expert</h3>
+      <p>It's the same chorus each time. The tune never goes away, and there's more to play under it at every step. Switch while it plays.</p>
+      <div class="song" id="levels">
+        <div class="sets" role="tablist" aria-label="How hard"><button type="button" role="tab" data-v="easy">Easy</button><button type="button" role="tab" data-v="medium">Medium</button><button type="button" role="tab" data-v="hard">Hard</button><button type="button" role="tab" data-v="expert">Expert</button></div>
+        <div class="film mat" data-src="img/s/level-medium.webp">
+          <video data-v="easy" playsinline loop preload="none" poster="img/s/level-easy.webp" src="img/level-easy.mp4"></video><video data-v="medium" playsinline loop preload="none" poster="img/s/level-medium.webp" src="img/level-medium.mp4"></video><video data-v="hard" playsinline loop preload="none" poster="img/s/level-hard.webp" src="img/level-hard.mp4"></video><video data-v="expert" playsinline loop preload="none" poster="img/s/level-expert.webp" src="img/level-expert.mp4"></video>
+        </div>
+      </div>
+      <ul class="feats" data-f="piano"></ul>
+      <div class="row">
+        <figure class="mat" data-src="img/s/piano-writing.webp"><img src="img/s/piano-writing.webp" loading="lazy" alt="A brass and wood machine with a ghost's hands on its keys, listening to a song and writing the piano part"></figure>
+        <div><h3>A ghost writes your part</h3><p>This is what you see while a new song is being arranged. When it's done, the ghost leaves and the piano is yours.</p>
+          <ul><li>It listens to the singer and gives your right hand the tune</li><li>It works out the song's own chords and bass line</li><li>It keeps everything where two hands can reach</li><li>Each part is saved, so next time the song is ready almost at once</li></ul></div>
       </div>
     </div>
     <div class="act">
@@ -91,14 +116,6 @@ try{if(sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: r
     <div class="act">
       <div class="lead flip"><img src="img/beast.webp" loading="lazy" alt="Shaggy beast raising a bass guitar"><div><h3>Practice that makes you better</h3><p>Pick up something new, or finally nail that solo. Stagehand hears what you play, finds what trips you up and works on it with you.</p></div></div>
       <ul class="feats" data-f="learn"></ul>
-    </div>
-    <div class="act">
-      <div class="row">
-        <figure class="mat" data-src="img/s/stagehand-ghost.webp"><img src="img/s/stagehand-ghost.webp" width="1600" height="1000" loading="lazy" alt="Stagehand's piano screen with notes falling onto the keys"></figure>
-        <div><h3>Any song becomes a piano arrangement you can play</h3><p>It doesn't matter if the song never had a piano in it. Stagehand writes a real part for your two hands: the singer's tune over full chords, with the song's own bass line.</p>
-          <ul><li>Easy to expert, so you start where you are</li><li>Written for two hands, so you can really play it</li><li>Plug in your piano by USB and every note you play is scored</li></ul></div>
-      </div>
-      <ul class="feats" data-f="piano"></ul>
     </div>
     <div class="stems">
       <div class="lead"><img src="img/kraken.webp" loading="lazy" alt="Purple kraken roadie tangled in guitar cables"><div><h3>Every song comes apart</h3>
@@ -116,7 +133,7 @@ try{if(sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: r
       <p class="also">And 58 very strange pedals you can't buy anywhere. Every one works on a live guitar. Tap a few.</p>
       <ul class="wall" id="wall"></ul>
     </div>
-    <div class="lead"><img src="img/reaper.webp" loading="lazy" alt="Skeleton in a purple cape playing a flying V guitar"><div><h3>Then step on stage</h3><p>Put on a Meta Quest and the notes float in front of you, with the crowd all around. On piano, they fall right onto your real keys. Record your best take, and show it backstage to everyone else with Stagehand.</p></div></div>
+    <div class="lead"><img src="img/reaper.webp" loading="lazy" alt="Skeleton in a purple cape playing a flying V guitar"><div><h3>Then step on stage</h3><p>Guitar and bass work in the headset too: the notes float in front of you, with the crowd all around. Record your best take, and show it backstage to everyone else with Stagehand.</p></div></div>
   </div></div>
 </section>
 

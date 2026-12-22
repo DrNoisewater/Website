@@ -7,7 +7,7 @@ Everything you hear is a real recording or a natural voice:
 - **Guitar, bass, drums:** single notes that people really played, from Karoryfer Samples (CC0): [Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar), [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums)
 - **Amps and speakers:** Stagehand's own
 - **Singers:** Kokoro voices (Apache 2.0), stretched to the beat and moved onto the tune
-- **Piano:** the Salamander Grand inside Stagehand
+- **Piano:** the Salamander Grand inside Stagehand. In the films it plays the part Stagehand arranged (`tools/capture/stagehand/piano/`); the mixer on the page still has the part written in `song.py`
 
 To make it again, put the four sample folders in one place and run:
 

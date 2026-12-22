@@ -15,7 +15,7 @@ window.Ctl = (() => {
 
   /* the bead: once round the rim for every press */
   const lap = b => { if (still || !b) return; b.classList.remove('lap'); void b.offsetWidth; b.classList.add('lap'); clearTimeout(b._lap); b._lap = setTimeout(() => b.classList.remove('lap'), 900); };
-  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, #play, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .tools h4 a';
+  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, .playit, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .tools h4 a';
   addEventListener('pointerdown', e => lap(e.target.closest?.(ROUND)), { passive: true });
   addEventListener('click', e => { if (!e.detail) lap(e.target.closest?.(ROUND)); });
   addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.orb, .go a, #found a, .tools h4 a, #open'); if (b && !b.contains(e.relatedTarget)) lap(b); }, { passive: true });

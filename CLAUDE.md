@@ -10,7 +10,7 @@ The name is not a theme. Don't bring back water, waves, sound patterns or noise 
 
 Each app gets a **stage** (full screen, its own flat colour, its object, one sentence, a short equation of what goes in and what comes out) and then **paper** (calm, light, near-black 18 px text). Readability comes first: particles fly over stages and pictures, never behind text for more than a moment. Fonts: Lexend for names, Atkinson Hyperlegible Next for reading. Slate and gold belong to the lab itself.
 
-**Stagehand is about you, the visitor:** you play, you sing, you practise, you learn a new instrument, and any song becomes a piano arrangement you can really play. Say what the person does, not what the app has. It is the owner's best work, so its features lead (`features` in `projects.json`) and the pedals come last and small.
+**Stagehand is about you, the visitor:** you play, you sing, you practise, you learn a new instrument, and any song becomes a piano arrangement you can really play. Say what the person does, not what the app has. It is the owner's best work, so its features lead (`features` in `projects.json`) and the pedals come last and small. **Piano leads all of them** (any song arranged for your own piano, on screen or in VR), right under the song. Show the real piano being played. The ghost hands are only for the moment a part is being written: one picture, once. No made-up guitar beside the piano.
 
 **Controls (`src/ctl.js`, `src/ctl.css`).** One rule: round things are for pressing and moving, square things are for looking at. Every control is a small accelerator: press it and a bead of light laps its rim. Use the ready-made parts and never a bare arrow or an outlined box: `Ctl.beam(ul)` for anything that slides sideways, `Ctl.rail(box, attribute)` for a row of choices, `Ctl.orb(direction, label)` for a round arrow, and a plain `<a>` inside `.go` for a button (its icon is added for you). On phones a dock at the bottom steps from app to app.
 
@@ -18,7 +18,7 @@ Each app gets a **stage** (full screen, its own flat colour, its object, one sen
 
 ## Where things stand (December 22, 2026)
 
-Version 1.1.0 is finished, on `main` and live at https://drnoisewater.github.io/Website/. **Next job: make the GitHub release.** Tag `v1.1.0` on `main`, title "Noisewater Labs 1.1.0", and use the 1.1.0 part of `CHANGELOG.md` as the notes. There is nothing to attach. Every push to `main` puts the site live by itself, so the release is only a marker.
+Version 1.2.0 (piano first) is merged and released (tag `v1.2.0`, whose notes also cover 1.1.0, which never got a release of its own). The site is live at https://drnoisewater.github.io/Website/. Every push to `main` puts it live by itself, so a release is only a marker: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
@@ -30,7 +30,7 @@ Not yet tried on a real phone, and nobody has listened to the sound since the la
 - **What an app can do:** `features` in `projects.json`, as `["picture", "heading", "sentence", width]` (width out of 12), shown by `<ul class="feats" data-f="name">`. Side by side on a big screen, a row to swipe on a phone.
 - **Which version of a repo:** always look at `main`. GitHub's default branch for some repos has been an old side branch; that once made this page say Game Night had eleven games.
 - **A new version:** change it in `package.json` and `package-lock.json`, and add a part to `CHANGELOG.md`.
-- **New app pictures:** how the last ones were staged is in `tools/capture/`.
+- **New app pictures:** how the last ones were staged is in `tools/capture/`; the piano films are in `tools/capture/stagehand/piano/`.
 - Finish with `npm run update` and look at `look/phone.png` and `look/desktop.png`.
 
 ## A new full section

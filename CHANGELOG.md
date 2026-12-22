@@ -1,5 +1,11 @@
 # Changes
 
+## 1.2.0 (December 22, 2026)
+
+- **Piano comes first in Stagehand.** A film of the headset view, with the notes falling onto a real-size piano: in your own room, then up on stage.
+- Hear and see the same chorus at Easy, Medium, Hard and Expert, and switch while it plays. Stagehand wrote all four.
+- The piano part of the demo song is now Stagehand's own arrangement, and its film shows the piano being played. The ghost shows up once, writing a part.
+
 ## 1.1.0 (December 22, 2026)
 
 - **Stagehand** leads with what you can do in it: 13 pictures of scoring, singing, the coach, the riff repeater, lessons, piano, tones and jamming. The pedals are one small row near the end.
