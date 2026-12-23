@@ -3,7 +3,7 @@
 ## 2.0.0 (December 23, 2026)
 
 - **Every app has a page of its own.** The site was one page about 50 screens long, and Stagehand was a third of it. Now the front page is a short look at everything, and you tap through to what you want.
-- **Stagehand is its own area** with five parts: Overview, Piano, Songs, Practice and Sound. A bar with all five stays at the top, and each has its own colour and its own object made of particles.
+- **Stagehand is its own area** with five parts: Overview, Piano, Songs, Practice and Sound. A bar with all five stays at the top, and each has its own color and its own object made of particles.
 - **A new front page:** every app as a big card with a real picture or film, Stagehand first.
 - Tap a card and its color swells up into the page you're going to (in Chrome, Edge and Safari).
 - Every page ends with a big way on to the next app. On phones, the dock at the bottom steps from app to app, or from chapter to chapter.

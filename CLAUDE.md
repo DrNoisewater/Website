@@ -22,9 +22,9 @@ Each app's page has a **stage** (full screen, its own flat colour, its object, o
 
 ## Where things stand (December 23, 2026)
 
-Version 2.0.0 (a page for every app) is on the branch `claude/pensive-pasteur-j95jxb`, waiting for the owner's look. Version 1.2.0 is what's live at https://drnoisewater.github.io/Website/. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Version 2.0.0 (a page for every app) is what's live at https://drnoisewater.github.io/Website/; the owner said yes to it on December 23. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
-**Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. As of December 22, 1.2.0 was waiting for that press (with the 1.1.0 part in its notes too, as 1.1.0 was never released).
+**Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. As of December 23 nothing has been released on GitHub yet: 2.0.0 is waiting for that press, and 1.1.0 and 1.2.0 were never released.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
