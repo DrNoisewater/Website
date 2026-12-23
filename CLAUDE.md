@@ -18,7 +18,7 @@ Each app's page has a **stage** (full screen, its own flat colour, its object, o
 
 **Small tools (`src/tools.js`).** Each one is a toy that behaves like its app, on made-up data and labeled as a sample. Headsup leads, and its alerts use the app's own wording (`cards.py`). They move only while on screen, and stop showing themselves off once somebody touches them. The owner likes the TV Dashboard card as it is: leave it alone.
 
-**3D Sand (`sand.html`) shows then and now side by side:** January's SandSim, playable (`src/sandsim.js`, the old rules from its `Assets/SandSim.cs` in a smaller box), next to a film of the new one. The owner asked for exactly this. The new one was filmed from the owner's own copy, because the 3DSand repo was still empty on December 23; so its page has no play or code link, and it is missing from the table until GitHub's collected numbers include it. Once the repo has code, add the links.
+**3D Sand (`sand.html`) shows then and now side by side:** January's SandSim, playable (`src/sandsim.js`, the old rules from its `Assets/SandSim.cs` in a smaller box), next to a film of the new one. The owner asked for exactly this. The new one was filmed from the owner's "Falling sand" copy, just before it moved into the 3DSand repo as a Windows app; the look is the same.
 
 **TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
 
