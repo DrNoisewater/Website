@@ -53,7 +53,7 @@ Not yet tried on a real phone, and nobody has listened to the sound since the la
 6. `src/pages/index.html`: a card in the showcase.
 7. See it without waiting, in the browser console: `Grains.debug('shape', document.querySelector('.spec'))`.
 
-A new chapter for Stagehand: a page `stagehand-NAME.html` and a line under `chapters`.
+A new chapter for Stagehand: a page `stagehand-NAME.html` and a line under `chapters`. Each chapter has a colour and an object of its own (Piano violet with keys, Songs amber with the kraken, Practice teal with the beast, Sound near-black with a pedal). The colour stands in three places that must match, or the card changes colour as it grows: `chapters` in `projects.json`, `stagehand.css` and the doors in `home.css`.
 
 A picture that should land out of particles goes in `<div class="mat" data-src="img/s/x.webp">`.
 

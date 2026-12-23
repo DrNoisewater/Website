@@ -22,10 +22,10 @@
 .door h4{font-size:clamp(26px,2.5vw,36px);line-height:1;letter-spacing:-.045em}
 .door p{margin-top:7px;font-size:17px;line-height:1.35}
 #show .door .disc{top:auto;bottom:var(--pad)}
-.door.piano{--c:#1a0a04;--t:#fff4ea}.piano .art img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.door.songs{--c:#ffd9c4;--t:#1a0a04}.songs .art img{height:108%;width:auto;max-width:none;left:50%;translate:-50% 0;top:4%}
-.door.practice{--c:#f2b928;--t:#1a0a04}.practice .art img{height:122%;width:auto;max-width:none;left:50%;translate:-50% 0;top:7%}
-.door.sound{--c:#fff4ea;--t:#1a0a04}.sound .art img{width:56%;filter:drop-shadow(0 6px 8px #0004)}
+.door.piano{--c:#22123f;--t:#fdf3e2}.piano .art img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.door.songs{--c:#ffb52e;--t:#1f1003}.songs .art img{height:108%;width:auto;max-width:none;left:50%;translate:-50% 0;top:4%}
+.door.practice{--c:#0d4650;--t:#fff4e2}.practice .art img{height:122%;width:auto;max-width:none;left:50%;translate:-50% 0;top:7%}
+.door.sound{--c:#17100d;--t:#ff8a4f}.sound .art img{width:56%;filter:drop-shadow(0 6px 8px #0004)}
 .sound .art img:nth-child(1){left:3%;top:9%;rotate:-9deg}.sound .art img:nth-child(2){right:3%;top:17%;rotate:8deg}.sound .art img:nth-child(3){left:21%;top:40%;rotate:-2deg}
 
 /* ---------- the seven ---------- */

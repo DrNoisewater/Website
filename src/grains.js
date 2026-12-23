@@ -204,7 +204,7 @@ window.Grains = (() => {
     room: { m: 0, solid: 1, px: 1.8, s: .98, rot: t => [.4, .1 + Math.sin(t * .4) * .55, 0] },
     voice: { m: 1, px: 1.5, glow: .4, s: .8, rot: t => [.05, Math.sin(t * .4) * .3, 0] },
     tile: { m: 0, px: 1.25, s: .92, rot: t => [-.04, Math.sin(t * .8) * .5, 0] },
-    keys: { m: 0, solid: 1, px: 1.8, s: 1.08, rot: t => [.64, -.22 + Math.sin(t * .45) * .16, 0] },
+    keys: { m: 0, solid: 1, px: 2.4, s: 1.08, rot: t => [.64, -.22 + Math.sin(t * .45) * .16, 0] },
     kraken: { m: 0, px: 1.2, s: .94, rot: t => [Math.sin(t * 1.7) * .03, Math.sin(t * .6) * .42, Math.sin(t * 1.1) * .04] },
     beast: { m: 0, px: 1.2, s: .95, rot: t => [0, Math.sin(t * .7) * .4, Math.sin(t * 1.4) * .03] },
     pedal: { m: 0, px: 1.3, s: .86, rot: t => [-.06, Math.sin(t * .55) * .45, Math.sin(t * .9) * .03 - .05] },

@@ -10,10 +10,9 @@
 .sh:not(#stagehand) .stage{min-height:min(66svh,640px);padding-block:12px 24px}
 .sh:not(#stagehand) .floor{height:min(100%,66svh,640px)}
 .sh:not(#stagehand) .spec{height:min(60svh,560px)}
-.sh:not(#stagehand) .stage h2{font-size:clamp(64px,10.5vw,156px)}
+.sh:not(#stagehand) .stage :is(h1,h2){font-size:clamp(64px,10.5vw,156px)}
 .sh:not(#stagehand) .lede{font-size:clamp(20px,2vw,26px);max-width:18em}
 
-.sh .paper{position:relative}
 .sh .paper>.in{--pad:clamp(44px,5.5vw,76px);grid-template-columns:minmax(0,1fr);padding-block:var(--pad);gap:var(--pad)}
 .sh .feats{margin-top:clamp(24px,3vw,36px)}
 
