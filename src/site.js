@@ -56,7 +56,7 @@
   on('#games', box => { box.innerHTML = window.GAMES.map(g => `<div><h4>${esc(g.name)}<span>${g.list.length}</span></h4><ul>${g.list.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join(''); });
 
   /* ---------- silent films play only while you can see them ---------- */
-  const films = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); } else v.pause(); if (still) v.controls = true; }), { rootMargin: '10% 0px' });
+  const films = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => { v.controls = !v.closest('a'); }); } else v.pause(); if (still) v.controls = !v.closest('a'); /* never controls inside a link */ }), { rootMargin: '10% 0px' });
   $$('video.loop').forEach(v => films.observe(v));
 
   /* ---------- one song, three ways: three films of the same song, kept on the same second ---------- */
