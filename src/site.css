@@ -27,7 +27,7 @@ h1,h2,h3,h4,p,figure,ul,dl,dd{margin:0;padding:0}
 #bar .home{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--show);letter-spacing:-.01em;text-decoration:none;margin-right:auto;min-height:44px;white-space:nowrap}
 #bar .home img{width:36px;height:36px}
 #open{display:none!important}
-@media(max-width:1180px){#bar nav{display:none!important}#open{display:flex!important}}
+@media(max-width:1250px){#bar nav{display:none!important}#open{display:flex!important}}
 
 /* ---------- pages ---------- */
 body:not([data-page=index]){padding-top:var(--bar)}
@@ -149,17 +149,19 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 #top h1{font:800 clamp(38px,5.6vw,80px)/.98 var(--show);letter-spacing:-.06em;margin-left:-.04em}
 #top .lede{margin-top:12px;max-width:27em}
 .start{font:700 18px/1.3 var(--show);letter-spacing:-.015em;margin-bottom:12px}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.apps a{display:flex;flex-direction:column;gap:7px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.15;text-align:center;border-radius:12px}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 9px}
+.apps a{display:flex;flex-direction:column;gap:7px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.15;text-align:center;border-radius:12px}
 .apps b{height:56px;border-radius:12px;background:var(--c);color:#0c0e11;display:grid;place-items:center;font:800 23px/1 var(--show);letter-spacing:-.03em;transition:transform .15s}
 .apps a:hover{text-decoration:underline;text-underline-offset:4px}.apps a:hover b{transform:translateY(-3px)}
-@media(max-width:820px){.hello{grid-template-columns:minmax(0,1fr);gap:12px}#top .in{padding-bottom:18px;gap:8px}#top h1{font-size:clamp(34px,11vw,72px);white-space:nowrap}#top .lede{font-size:17px;line-height:1.4;margin-top:8px}.start{font-size:17px;margin-bottom:8px}.apps{gap:8px}#ready small{font-size:15px}#ring{min-height:200px}.apps a{font-size:14px;gap:5px}.apps b{height:50px}#found{width:100%}#found .tile{display:none}#found strong{flex:1}}
+@media(max-width:820px){.hello{grid-template-columns:minmax(0,1fr);gap:12px}#top .in{padding-bottom:18px;gap:8px}#top h1{font-size:clamp(34px,11vw,72px);white-space:nowrap}#top .lede{font-size:17px;line-height:1.4;margin-top:8px}.start{font-size:17px;margin-bottom:8px}.apps{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}#ready small{font-size:15px}#ring{min-height:200px}.apps a{font-size:14px;gap:5px}.apps b{height:50px}#found{width:100%}#found .tile{display:none}#found strong{flex:1}}
 
 /* ---------- each app ---------- */
 .sh{--bg:#f4591f;--ink:#1a0a04;--paper:#fff8f2}
 #deepfield{--bg:#05070f;--ink:#eef2ff;--paper:#0d1325;--type:#eef2ff}
 #gamenight{--bg:#0f5a42;--ink:#fff6e2;--paper:#fffdf6}
 #pizzasim{--bg:#cf2f1d;--ink:#fff6e4;--paper:#fff9ee}
+#rubeworks{--bg:#1f3fa8;--ink:#fff3dc;--paper:#f7f6ff}
+#sand{--bg:#e8b56a;--ink:#23170b;--paper:#fffaf1}
 #uptime{--bg:#1b1a5c;--ink:#eef1ff;--paper:#f4f5ff}
 #magnitude{--bg:#f2efe4;--ink:#14182b;--paper:#fff}
 #undertone{--bg:#3b1147;--ink:#ffeee2;--paper:#fff9f6}

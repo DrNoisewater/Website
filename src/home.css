@@ -44,7 +44,13 @@
 .gamenight .art .ph{right:var(--pad);bottom:-34px;height:108%;width:auto;border:5px solid #07120e;border-radius:20px;rotate:5deg}
 #show .pizzasim{--c:#cf2f1d;--t:#fff6e4;grid-column:span 5}
 .pizzasim .art{margin:18px 0 0 var(--pad);overflow:hidden;border-radius:18px 0 0 0}.pizzasim .art img{width:158%;height:158%;max-width:none;object-fit:cover;left:-29%;top:-24%}
-#show .uptime{--c:#1b1a5c;--t:#eef1ff;grid-column:span 7}
+#show .rubeworks{--c:#1f3fa8;--t:#fff3dc;grid-column:span 7}
+.rubeworks .art{overflow:hidden;margin-left:var(--pad);border-radius:18px 0 0 0}.rubeworks .art img{inset:0;width:100%;height:100%;object-fit:cover}
+#show .sand{--c:#e8b56a;--t:#23170b;grid-column:span 7}
+.sand .art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px);padding:0 var(--pad) var(--pad)}
+.sand figure{position:relative;overflow:hidden;border-radius:14px;background:#0c0e11}.sand .art img{inset:0;width:100%;height:100%;object-fit:cover}.sand .old img{image-rendering:pixelated}
+.sand figcaption{position:absolute;left:10px;bottom:10px;padding:7px 11px 8px;border-radius:8px;background:#23170be0;color:#fff3dc;font:700 16px/1 var(--show)}
+#show .uptime{--c:#1b1a5c;--t:#eef1ff;grid-column:span 5}
 .uptime .art{margin-top:6px;overflow:hidden}.uptime .art img{width:150%;max-width:none;height:auto;left:-25%;top:50%;translate:0 -52%;mix-blend-mode:lighten;clip-path:inset(21% 0 0 0)}
 #show .magnitude{--c:#f2efe4;--t:#14182b}
 .magnitude .art{margin-left:var(--pad);overflow:hidden;border-radius:18px 0 0 0;background:#050a1c}.magnitude .art img{height:172%;width:auto;max-width:none;left:50%;top:50%;translate:-43.5% -50%}

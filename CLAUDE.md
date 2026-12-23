@@ -18,11 +18,13 @@ Each app's page has a **stage** (full screen, its own flat colour, its object, o
 
 **Small tools (`src/tools.js`).** Each one is a toy that behaves like its app, on made-up data and labeled as a sample. Headsup leads, and its alerts use the app's own wording (`cards.py`). They move only while on screen, and stop showing themselves off once somebody touches them. The owner likes the TV Dashboard card as it is: leave it alone.
 
+**3D Sand (`sand.html`) shows then and now side by side:** January's SandSim, playable (`src/sandsim.js`, the old rules from its `Assets/SandSim.cs` in a smaller box), next to a film of the new one. The owner asked for exactly this. The new one was filmed from the owner's "Falling sand" copy, just before it moved into the 3DSand repo as a Windows app; the look is the same.
+
 **TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
 
 ## Where things stand (December 23, 2026)
 
-Version 2.0.0 (a page for every app) is what's live at https://drnoisewater.github.io/Website/; the owner said yes to it on December 23. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Whatever is on `main` is live at https://drnoisewater.github.io/Website/. 2.0.0 gave every app a page; 2.1.0 adds pages for 3D Sand and Rube Works, and four more panels each for Headsup and TV Dashboard on the Tools page. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
 **Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. As of December 23 nothing has been released on GitHub yet: 2.0.0 is waiting for that press, and 1.1.0 and 1.2.0 were never released.
 
@@ -34,7 +36,7 @@ Not yet tried on a real phone, and nobody has listened to the sound since the la
 - **Numbers in text:** never type a version or a count into a page. Use `{{count}}`, `{{games}}`, `{{commits}}`, `{{lines}}`, `{{asOf}}`, `{{Repo.version}}`, `{{Repo.weeks}}`, `{{Repo.lines}}`. They work in `projects.json` too.
 - **Pictures:** PNG in `shots/`, `npm run pictures`, then `["name", "caption"]` under `pictures`, or `{tab, picture, phone, caption}` under `tabs`. Only real screenshots of the running app. No home addresses, street names, IPs, tokens or real people's names in them.
 - **What an app can do:** `features` in `projects.json`, as `["picture", "heading", "sentence", width]` (width out of 12), shown by `<ul class="feats" data-f="name">`. Side by side on a big screen, a row to swipe on a phone.
-- **Which version of a repo:** always look at `main`. GitHub's default branch for some repos has been an old side branch; that once made this page say Game Night had eleven games.
+- **Which version of a repo:** always look at `main`, and clone with `--branch main`. GitHub's default branch for some repos has been an old side branch (TV Dashboard's still was on December 23); that once made this page say Game Night had eleven games.
 - **A new version:** change it in `package.json` and `package-lock.json`, and add a part to `CHANGELOG.md`.
 - **New app pictures:** how the last ones were staged is in `tools/capture/`; the piano films are in `tools/capture/stagehand/piano/`.
 - Finish with `npm run update` and look at the pictures of the pages you touched in `look/` (`deepfield-phone.png`, `deepfield-desktop.png`). It opens every page at three sizes.
