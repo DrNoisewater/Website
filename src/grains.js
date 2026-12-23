@@ -141,6 +141,8 @@ window.Grains = (() => {
         if (sl === cut && !tag) { const m = TAU / S * .5 - .4, str = R() < .05 && pick > .3; const k = str ? R() : 1; x += Math.cos(m) * .34 * k; z += Math.sin(m) * .34 * k; y += .34 * k * (str ? k : 1); if (str) c = [255, 226, 140]; }
         C.add(x, y, z, c[0], c[1], c[2], al, tag); }
       return C.done(); },
+    marble: () => make.dice(),
+    sand: () => make.dice(),
     racks: () => { const C = cloud(), n = 5; while (!C.full()) { const i = (R() * n) | 0, an = (i - (n - 1) / 2) * .27, W = .24, H = .92, D = .3, f = R(); let x, y, z, c, tag = 0; const u = R() * 2 - 1, v = R() * 2 - 1;
         if (f < .62) { x = u * W; y = v * H; z = D; const row = (v * .5 + .5) * 16, fr = row % 1, un = row | 0, kind = (un * 7 + i * 3) % 5;
           if (fr < .12 || Math.abs(u) > .93) c = [30, 34, 60]; else if (kind < 3) { const gr = Math.sin(u * 60) > 0; c = gr ? [86, 96, 150] : [52, 58, 100]; } else { const ho = Math.sin(u * 44) * Math.sin(row * 26) > .1; c = ho ? [34, 38, 70] : [110, 120, 178]; } }
@@ -201,6 +203,8 @@ window.Grains = (() => {
     pizza: { m: 3, solid: 1, px: 1.6, s: .82, rot: t => [.78, t * .16, 0] },
     racks: { m: 2, solid: 1, px: 1.45, s: .76, rot: t => [.1, Math.sin(t * .35) * .5, 0] },
     orbital: { m: 4, px: .9, s: .84, rot: t => [.22, t * .22, .3] },
+    marble: { m: 0, solid: 1, px: 2, s: .86, rot: t => [.2, Math.sin(t * .4) * .45, 0] },
+    sand: { m: 0, solid: 1, px: 1.9, s: .9, rot: t => [.5, .5 + Math.sin(t * .35) * .4, 0] },
     room: { m: 0, solid: 1, px: 1.8, s: .98, rot: t => [.4, .1 + Math.sin(t * .4) * .55, 0] },
     voice: { m: 1, px: 1.5, glow: .4, s: .8, rot: t => [.05, Math.sin(t * .4) * .3, 0] },
     tile: { m: 0, px: 1.25, s: .92, rot: t => [-.04, Math.sin(t * .8) * .5, 0] },

@@ -5,7 +5,7 @@
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
   /* ---------- the apps: who they are is in projects.json; here are the two track colours and the glow of their particles ---------- */
-  const LOOK = { stagehand: ['#ffe9c4', '#2a0f05', 0], deepfield: ['#8fb4ff', '#ffe3b0', .7], gamenight: ['#ffe9b8', '#f1b94a', 0], pizzasim: ['#ffd257', '#fff1d6', 0], uptime: ['#6ff0c2', '#a9b4ff', .4], magnitude: ['#d63a25', '#1d4db0', 0], undertone: ['#f09a5c', '#c47bff', .5], fengshui: ['#a63c22', '#4d6b4f', 0] };
+  const LOOK = { stagehand: ['#ffe9c4', '#2a0f05', 0], deepfield: ['#8fb4ff', '#ffe3b0', .7], gamenight: ['#ffe9b8', '#f1b94a', 0], pizzasim: ['#ffd257', '#fff1d6', 0], uptime: ['#6ff0c2', '#a9b4ff', .4], rubeworks: ['#ffd257', '#ff6a4d', .2], sand: ['#7a2f1c', '#3d2a4a', 0], magnitude: ['#d63a25', '#1d4db0', 0], undertone: ['#f09a5c', '#c47bff', .5], fengshui: ['#a63c22', '#4d6b4f', 0] };
   const APPS = window.APPS, me = document.body.dataset, mine = APPS.find(a => a.id === me.app), on = (q, f) => { const el = $(q); if (el) f(el); };
   $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = `<small>${i + 1}</small>${b.dataset.el}`; b.setAttribute('aria-hidden', 'true'); });
 
@@ -123,7 +123,7 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
 
   /* ---------- the collider: a toy, never the only way to see something ---------- */
   const lab = { now: null };
-  if (ring) { const btn = $('#smash'), ready = $('#ready'), card = $('#found'), top = $('#top'), own = { Sh: 'skull', Df: 'galaxy', Gn: 'dice', Pz: 'pizza', Up: 'racks', Mg: 'orbital', Ut: 'voice', Fg: 'room' }; let bag = [];
+  if (ring) { const btn = $('#smash'), ready = $('#ready'), card = $('#found'), top = $('#top'), own = { Sh: 'skull', Df: 'galaxy', Gn: 'dice', Pz: 'pizza', Up: 'racks', Mg: 'orbital', Ut: 'voice', Fg: 'room', Rw: 'marble', Sd: 'sand' }; let bag = [];
     const draw = () => { if (!bag.length) { bag = T.map(e => [Math.random() - (own[e.s] ? .35 : 0), e]).sort((a, b) => b[0] - a[0]).map(x => x[1]); if (!draw.once) { draw.once = 1; bag.push(bag.splice(bag.findIndex(e => e.s === 'Sh'), 1)[0]); } } return bag.pop(); };
     const tell = e => { card.style.setProperty('--c', tint[e.c]); $('.tile', card).innerHTML = `<small>${T.indexOf(e) + 1}</small>${esc(e.s)}`; $('strong', card).textContent = e.n; const a = $('a', card); a.href = e.h || e.u || GH + e.r; a.textContent = e.h ? 'See it' : 'Open it'; C.dress(card); ready.hidden = true; card.hidden = false; top.classList.remove('boom'); };
     let e = null, state = 'idle', level = 0, held = false, target;

@@ -27,7 +27,7 @@ h1,h2,h3,h4,p,figure,ul,dl,dd{margin:0;padding:0}
 #bar .home{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--show);letter-spacing:-.01em;text-decoration:none;margin-right:auto;min-height:44px;white-space:nowrap}
 #bar .home img{width:36px;height:36px}
 #open{display:none!important}
-@media(max-width:1180px){#bar nav{display:none!important}#open{display:flex!important}}
+@media(max-width:1250px){#bar nav{display:none!important}#open{display:flex!important}}
 
 /* ---------- pages ---------- */
 body:not([data-page=index]){padding-top:var(--bar)}
@@ -160,6 +160,8 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 #deepfield{--bg:#05070f;--ink:#eef2ff;--paper:#0d1325;--type:#eef2ff}
 #gamenight{--bg:#0f5a42;--ink:#fff6e2;--paper:#fffdf6}
 #pizzasim{--bg:#cf2f1d;--ink:#fff6e4;--paper:#fff9ee}
+#rubeworks{--bg:#1f3fa8;--ink:#fff3dc;--paper:#f7f6ff}
+#sand{--bg:#e8b56a;--ink:#23170b;--paper:#fffaf1}
 #uptime{--bg:#1b1a5c;--ink:#eef1ff;--paper:#f4f5ff}
 #magnitude{--bg:#f2efe4;--ink:#14182b;--paper:#fff}
 #undertone{--bg:#3b1147;--ink:#ffeee2;--paper:#fff9f6}
