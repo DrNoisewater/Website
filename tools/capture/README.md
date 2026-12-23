@@ -9,5 +9,6 @@ These scripts started each app with made-up data and took its picture. They are 
 | `tv-dashboard/` | `pretend-tvs.patch` changes the app's own pretend TVs, `run-mock.mjs` starts the app with them, `fake-ssh.sh` (put it on the PATH as `ssh`) and `tiles/` stand in for the TV's home screen, and `shoot.py` takes the pictures. |
 | `others/` | Atlas, Courier, the lab dashboard and Headsup. |
 | `tools-page/` | The extra Headsup and TV Dashboard pictures on the Tools page: `headsup_server.py` + `headsup_shoot.cjs`, and `tv_mock.mjs` + `tv_shoot.cjs`. Run them on copies of the apps. |
+| `stage/` | The films on the front page's stage. |
 
 Finished pictures go in `shots/`, then `npm run pictures`.

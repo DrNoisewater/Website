@@ -5,10 +5,10 @@
 button,a{-webkit-tap-highlight-color:transparent}
 
 /* the bead that runs round the rim */
-.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,.tools .tap::after,#menu a::after,.next .disc::after,.card .disc::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
+.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,.tools .tap::after,#menu a::after,.next .disc::after,.slab .disc::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
   background:conic-gradient(from var(--turnto),#0000 0 55%,color-mix(in srgb,var(--bead,#f2b928) 40%,#0000) 72%,var(--bead,#f2b928) 92%,var(--spark,#fff) 99%,#0000);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.lap::after,.playit.lap span::after,.next.lap .disc::after,.card.lap .disc::after{animation:lap .85s cubic-bezier(.3,.1,.25,1)}
+.lap::after,.playit.lap span::after,.next.lap .disc::after,.slab>.lap .disc::after{animation:lap .85s cubic-bezier(.3,.1,.25,1)}
 @keyframes lap{0%{--turnto:0deg;opacity:1}75%{opacity:1}100%{--turnto:400deg;opacity:0}}
 .paper{--bead:var(--bg);--spark:var(--gold)}#deepfield .paper,.mixer,.song{--bead:#ff8a4f;--spark:#fff}#deepfield .paper{--bead:#8fb4ff}#magnitude .paper{--bead:#d63a25}#fengshui .paper{--bead:#a63c22}
 .stage{--bead:var(--ink);--spark:var(--ink)}
@@ -72,28 +72,32 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.playit{place-items:start center;padding-top:12px}.playit span{padding:6px 20px 6px 6px;gap:10px;font-size:17px}.playit svg{width:44px;height:44px;padding:12px}#levels .sets button{padding:0 12px;font-size:16px}#levels .sets{padding-inline:15px}}
 .solo{position:relative;border-radius:99px;border:0;background:#fff4ea1f}.lane{border-radius:20px}.lane .sw{padding-left:8px}
 
-/* top bar: where you are on the page, as a bead on a beam */
-#bar nav{gap:0;margin-right:4px;overflow:visible;-webkit-mask-image:none;mask-image:none}#bar nav .track{display:none}#bar nav .puck{top:2px;bottom:2px;background:var(--c,var(--gold));transition:transform .55s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.2,.4,1),background .5s}
-#bar nav a{padding:0 12px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:16px;font-weight:500;white-space:nowrap}@media(max-width:1480px){#bar nav a{padding:0 9px;font-size:15px}}#bar nav a:hover:not([aria-current]){background:#ffffff18}#bar nav a[aria-current]{color:#14120a}
-#path{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#ffffff14;pointer-events:none}
-#path s{position:absolute;inset:0;background:linear-gradient(90deg,#f2b92800,#f2b928);transform-origin:left;transform:scaleX(0)}
-#path i{position:absolute;left:-9px;top:-7.500px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,#ffd463 26%,#f2b92870 42%,#f2b92800 70%)}
-#open{position:relative;min-height:46px;border:0;border-radius:99px;background:#ffffff14;padding:0 18px 0 14px;align-items:center;gap:11px;font:700 16px/1 var(--show);letter-spacing:-.01em;color:inherit}
+/* the menu button */
+#open{position:relative;display:flex;min-height:48px;border:0;border-radius:99px;background:var(--slate);padding:0 18px 0 14px;align-items:center;gap:11px;font:700 16px/1 var(--show);letter-spacing:-.01em;color:inherit}
 #open i{position:relative;width:20px;height:20px;transition:rotate .5s cubic-bezier(.3,1.5,.4,1)}#open i b{position:absolute;width:8.500px;height:8.500px;border-radius:2.500px;background:var(--gold);transition:.45s cubic-bezier(.3,1.4,.4,1)}
 #open i b:nth-child(1){left:0;top:0}#open i b:nth-child(2){right:0;top:0;background:#1fc98a}#open i b:nth-child(3){left:0;bottom:0;background:#f4591f}#open i b:nth-child(4){right:0;bottom:0;background:#f4f3ee}
 #open[aria-expanded=true] i{rotate:45deg}#open[aria-expanded=true] i b{border-radius:1px;background:var(--gold)}#open[aria-expanded=true] i b:nth-child(1){left:8px;top:-2px;width:4px;height:12px}#open[aria-expanded=true] i b:nth-child(2){right:-2px;top:8px;width:12px;height:4px}#open[aria-expanded=true] i b:nth-child(3){left:-2px;bottom:8px;width:12px;height:4px}#open[aria-expanded=true] i b:nth-child(4){right:8px;bottom:-2px;width:4px;height:12px}
 
-/* the menu: every app as a bar of its own colour, shot in from the left */
-#menu{position:fixed;inset:0;z-index:9;background:#0c0e11;color:var(--bone);padding:calc(var(--bar) + 10px) 10px max(10px,env(safe-area-inset-bottom));overflow:auto;display:grid;gap:6px;grid-auto-rows:minmax(58px,1fr)}
-#menu[hidden]{display:none}
-#menu a{--bead:#fff;position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 52px;align-items:center;border-radius:16px;background:var(--c);color:#0c0e11;text-decoration:none;padding:0 6px 0 0;animation:shoot .5s cubic-bezier(.2,.85,.2,1) calc(var(--i)*26ms) both}
+/* the menu: every app by name. Point at one and its row fills with its colour, and its picture comes up beside it */
+#menu{position:fixed;inset:0;z-index:9;background:var(--slate);color:var(--bone);padding:calc(var(--bar) + 6px) 12px max(12px,env(safe-area-inset-bottom));overflow:auto}
+#menu[hidden]{display:none}#menu nav{display:grid;min-height:100%;grid-auto-rows:minmax(56px,auto);align-content:space-between}
+#menu a{--bead:#fff;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:0 14px;align-items:center;border-radius:14px;color:inherit;text-decoration:none;padding:0 10px;animation:shoot .45s cubic-bezier(.2,.85,.2,1) calc(var(--i)*22ms) both}
+@keyframes shoot{from{opacity:0;transform:translateY(26px)}}
 #menu a::after{inset:2px}
-@keyframes shoot{from{clip-path:inset(0 100% 0 0 round 16px);transform:translateX(-40px)}to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
-#menu a>b{font:800 25px/1 var(--show);letter-spacing:-.05em;text-align:center}
-#menu strong{display:block;font:800 21px/1.1 var(--show);letter-spacing:-.035em}#menu span span{display:block;font-size:15px;line-height:1.2;margin-top:2px;font-weight:500}
-#menu .disc{width:40px;height:40px;padding:9px;background:#0c0e11;color:var(--c);justify-self:end;margin-right:4px}
-#menu a[data-here] .disc{background:#0c0e11}#menu a[data-here] .disc .ic{display:none}#menu a[data-here] .disc::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--c) 60%);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 35%,#0000)}
-@media(min-width:700px){#menu{grid-template-columns:1fr 1fr;padding-inline:var(--gut)}}
+#menu a>b{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#0c0e11;font:800 19px/1 var(--show);letter-spacing:-.05em}
+#menu strong{display:block;font:800 23px/1.05 var(--show);letter-spacing:-.045em}#menu span span{display:block;font-size:16px;line-height:1.2;margin-top:2px;color:#c4c8d0}
+#menu .disc{width:38px;height:38px;padding:8px;justify-self:end;color:var(--c)}
+#menu a[data-here]{background:#ffffff14}#menu a[data-here] .disc .ic{display:none}#menu a[data-here] .disc::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+#menu .peep{display:none}
+@media(min-width:1000px){
+  #menu{padding:calc(var(--bar) + 6px) 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px)}
+  #menu a{grid-template-columns:46px auto minmax(0,1fr) 40px;gap:0 18px;padding:0 14px}#menu a>span{display:contents}#menu strong{font-size:clamp(28px,4.5svh,46px);letter-spacing:-.055em;white-space:nowrap}#menu span span{margin:.5em 0 0;font-size:17px}
+  #menu .peep{display:block;border-radius:20px;overflow:hidden;position:relative;background:#1a1e25 center/cover;transition:background-color .3s}
+  #menu .peep i{position:absolute;inset:0;background:center/cover;animation:peep .5s cubic-bezier(.6,0,.12,1) both}@keyframes peep{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+  #menu .peep i b{position:absolute;left:28px;bottom:14px;font:800 clamp(90px,15vw,240px)/1 var(--show);letter-spacing:-.07em;color:#0c0e11}
+}
+@media(min-width:1000px) and (max-width:1300px){#menu span span{display:none}}
+@media(hover:hover){#menu a:hover{background:var(--c);color:#0c0e11}#menu a:hover>b{background:#0c0e11;color:var(--c)}#menu a:hover span span{color:#0c0e11}#menu a:hover .disc{color:#0c0e11}}
 
 /* the dock: on phones, the page you're on, with the one before and the one after either side */
 #dock{position:fixed;z-index:8;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),440px);height:72px;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:0 5px;border-radius:99px;background:#0c0e11;color:var(--bone);box-shadow:0 0 0 1.500px #ffffff24,0 14px 34px -10px #000c;transition:transform .5s cubic-bezier(.25,1.2,.4,1),visibility 0s}
@@ -105,7 +109,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 #dock .nm{align-self:end;overflow:hidden;font:700 18px/1.2 var(--show);letter-spacing:-.03em;white-space:nowrap}#dock .nm span{display:block}
 #dock .nm.up span{animation:rollu .4s cubic-bezier(.2,.9,.3,1)}#dock .nm.dn span{animation:rolld .4s cubic-bezier(.2,.9,.3,1)}@keyframes rollu{from{transform:translateY(100%)}}@keyframes rolld{from{transform:translateY(-100%)}}
 #dock .way{align-self:start;position:relative;height:4px;margin:7px 8px 0 0;border-radius:2px;background:#ffffff26}#dock .way i{position:absolute;inset:0;border-radius:2px;background:var(--c);transform-origin:left;transform:scaleX(0);transition:background .4s}
-@media(min-width:1181px){#dock{display:none}}
+
 
 /* the little corner arrow on a tool's name */
 .tools h4 a{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important}.tools h4 .disc{width:36px;height:36px;padding:8px;background:color-mix(in srgb,currentColor 18%,#0000);transition:.25s}@media(hover:hover){.tools h4 a:hover .disc{background:currentColor}.tools h4 a:hover .ic{color:var(--b)}}
