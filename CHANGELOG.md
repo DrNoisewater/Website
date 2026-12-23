@@ -3,8 +3,10 @@
 ## 2.2.0 (December 23, 2026)
 
 - **Every app runs on the front page.** Scroll, and each one takes over the whole screen while you watch it work: Deepfield flies out from Earth to the edge of the universe, Undertone writes down a tricky sentence, Headsup spots a crash and tells you when to leave.
-- **The other small tools are running too,** in little windows of their own.
-- **A new look:** names as big as the screen, films from edge to edge, and one flat color per app that rises up as you scroll.
+- **The names are spelled in elements:** real ones from the periodic table, with their real numbers. "Noisewater Labs" works out completely.
+- **The other small tools are running too.** TV Dashboard shows its live preview, your own apps and messages to the TV.
+- **A new look:** sharp, wide films from edge to edge, and one flat color per app that rises up as you scroll.
+- **Stagehand's song list** shows real bands and songs.
 - **A new menu:** every app by name. On a big screen, point at one to see it.
 - The logo, the menu button and Stagehand's chapters float over the page instead of sitting in a bar across the top.
 - Every app's page ends with a look at the next one.

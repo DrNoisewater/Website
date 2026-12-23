@@ -314,31 +314,147 @@
     return api;
   }
 
-  /* ================= TV Dashboard ================= */
+  /* ================= TV Dashboard: the phone app beside the TV it runs ================= */
+  /* wording and layout follow the app (public/app.js, style.css, tv.html); rooms, app names and pictures are made up */
   function tvdashboard(el) {
-    const src = el.dataset.img || 'img/s/tv-launch.webp', LOOP = 9;
-    /* what the phone presses, and when */
-    const PRESS = [[1, 'up'], [1.8, 'up'], [3.2, 'off'], [5.4, 'off'], [6.7, 'mute'], [8.1, 'mute']];
-    let card, keys, shot, black, osd, vol, num, tap;
-    const api = run(el, 'tvdash', 'TV Dashboard: buttons pressed on a phone change the TV beside it, such as volume, mute and picture off',
-      `<div class="pk-set"><div class="pk-tele"><div class="pk-screen"><img src="${src}" alt=""><div class="pk-black">Sound on, picture off</div><div class="pk-osd"><span>Volume</span><i><u></u></i><b></b></div></div></div><div class="pk-fone"><div class="pk-live"><img src="${src}" alt=""></div><span class="pk-key" data-k="down">Vol −</span><span class="pk-key" data-k="up">Vol +</span><span class="pk-key wide" data-k="mute">Mute</span><span class="pk-key wide" data-k="off">Picture off</span><i class="pk-tap"></i></div></div>`,
-      { start: 2, rest: 2, draw(t) {
-        const u = t % LOOP, pressed = PRESS.filter(p => u >= p[0]);
-        const level = 12 + pressed.filter(p => p[1] === 'up').length * 3 - 6 * soft(ramp(u, LOOP - .4, .4)), muted = pressed.filter(p => p[1] === 'mute').length % 2 === 1, off = pressed.filter(p => p[1] === 'off').length % 2 === 1;
-        const shownVol = muted ? 0 : level;
-        const last = pressed.at(-1), seen = last && u - last[0] < 1.25 && last[1] !== 'off';
-        css(osd, { opacity: String(still ? 1 : seen ? Math.min(1, ramp(u, last[0], .15), 1 - ramp(u, last[0] + 1, .25)) || (last[0] === 1.8 ? 1 - ramp(u, 2.8, .25) : 0) : 0) });
-        css(vol, { width: clamp(shownVol / 30) * 100 + '%' }); text(num, muted ? 'Muted' : String(Math.round(level)));
-        const dim = soft(off ? ramp(u, 3.2, .35) : u >= 5.4 ? 1 - ramp(u, 5.4, .35) : 0); css(black, { opacity: String(dim) });
-        css(shot, { transform: `scale(${1.02 + .05 * Math.sin(t * .35)}) translateY(${Math.sin(t * .6) * .8}%)` });
-        keys.forEach(k => { const hit = pressed.some(p => p[1] === k.dataset.k && u - p[0] < .3), on = k.dataset.k === 'off' && off || k.dataset.k === 'mute' && muted; css(k, { transform: hit ? 'scale(.9)' : 'none' }); k.classList.toggle('on', hit || on); });
-        /* a fingertip travels to the next button */
-        const next = PRESS.find(p => p[0] > u - .25) || PRESS[0], prev = PRESS[PRESS.indexOf(next) - 1] || PRESS.at(-1), of = k => keys.find(q => q.dataset.k === k);
-        const a = of(prev[1]), b = of(next[1]), m = soft(ramp(u, next[0] - .55, .45));
-        const cx = q => q.offsetLeft + q.offsetWidth * (q.classList.contains('wide') ? .86 : .66), cy = q => q.offsetTop + q.offsetHeight * .6;
-        css(tap, { left: mix(cx(a), cx(b), m) + 'px', top: mix(cy(a), cy(b), m) + 'px', transform: `translate(-50%,-50%) scale(${1 - .3 * Math.max(0, 1 - Math.abs(u - next[0] - .08) / .16)})`, opacity: still ? '0' : '1' });
-      } });
-    card = $(el, '.pk-set'); keys = $$(el, '.pk-key'); shot = $(el, '.pk-screen img'); black = $(el, '.pk-black'); osd = $(el, '.pk-osd'); vol = $(el, 'u'); num = $(el, '.pk-osd b'); tap = $(el, '.pk-tap');
+    const src = el.dataset.img || 'img/s/tv-launch.webp', LOOP = 17.6;
+    const svg = (d, c = '') => `<svg viewBox="0 0 24 24" class="${c}">${d}</svg>`;
+    const ICON = {
+      movies: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" class="f"/>'),
+      photos: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M5 17l5-6 4 4 2-2 3 4"/><circle cx="16" cy="9" r="1.4" class="f"/>'),
+      weather: svg('<circle cx="12" cy="12" r="4.5" class="f"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.8 1.8M17.200 17.200L19 19M19 5l-1.800 1.8M6.800 17.200L5 19"/>'),
+      music: svg('<path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17" r="2.7" class="f"/><circle cx="16.5" cy="15" r="2.7" class="f"/>'),
+      radio: svg('<rect x="3" y="9" width="18" height="11" rx="2.500"/><path d="M6 9l11-6"/><circle cx="8.500" cy="14.500" r="2.500"/><path d="M14 13h4M14 16h4"/>'),
+      recipes: svg('<path d="M5 11h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M9 7c-1-2 1-2 0-4M14 7c-1-2 1-2 0-4"/>'),
+      fire: svg('<path class="f" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 1-3-1-6 1-9z"/>') };
+    const APP = { movies: ['Movies', '#7a3cff', '#3b1c9e'], photos: ['Photos', '#12a9a0', '#0a5f6b'], weather: ['Weather', '#ffa326', '#d9630b'], music: ['Music', '#ff4f7e', '#a81c55'], radio: ['Radio', '#2f7dff', '#1b3fae'], recipes: ['Recipes', '#35b35a', '#146a38'], fire: ['Fireplace', '#ff6a32', '#8c1f12'] };
+    const bg = k => `linear-gradient(140deg,${APP[k][1]},${APP[k][2]})`;
+    const GEAR = svg('<circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/><circle cx="12" cy="12" r="6.500"/>');
+    const FULL = svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'), PWR = svg('<path d="M12 3v8M7 6.500a7.500 7.500 0 1 0 10 0"/>'), MUTE = svg('<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5"/>'), MSG = svg('<path d="M4 5h16v11H10l-5 4v-4H4z"/>');
+
+    /* ---- what's on the TV; the same scene is drawn on the TV and in the phone's preview ---- */
+    const scene = () => `<div class="tvd-scene">
+      <div class="s-launch"><img src="${src}" alt=""><i class="s-lamp"></i><span class="s-count"></span></div>
+      <div class="s-home"><div class="s-head"><b>Living Room</b><span>7:24 PM</span></div><div class="s-row">${['movies', 'photos', 'weather', 'music', 'fire'].map(k => `<div class="s-tile" data-a="${k}" style="background:${bg(k)}">${ICON[k]}<span>${APP[k][0]}</span></div>`).join('')}</div><p>Arrows to move · OK to open</p></div>
+      <div class="s-fire"><svg viewBox="0 0 384 216" preserveAspectRatio="none"><rect width="384" height="216" fill="#1b0f0d"/><g fill="#3a1d17">${Array.from({ length: 70 }, (_, i) => `<rect x="${(i % 10) * 42 - (i / 10 | 0) % 2 * 21}" y="${(i / 10 | 0) * 24}" width="38" height="20" rx="2"/>`).join('')}</g><path d="M62 200V74q0-20 20-20h156q20 0 20 20v126z" fill="#090504"/><rect x="46" y="38" width="228" height="18" rx="3" fill="#8a5a3c"/><rect x="34" y="196" width="252" height="20" fill="#5c4438"/><g class="s-flames"><path fill="#d8431b"/><path fill="#ff8a1f"/><path fill="#ffd257"/></g><g stroke="#6b3b22" stroke-width="13" stroke-linecap="round"><path d="M110 188l100-12M112 177l98 13"/></g><g class="s-sparks" fill="#ffcf6b">${'<circle r="1.7"/>'.repeat(9)}</g></svg></div>
+      <div class="s-msg">Dinner is ready!</div>
+      <div class="s-vol">${svg('<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15 9q3 3 0 6"/>')}<i><u></u></i><b></b></div></div>`;
+
+    const tile = (k, name = APP[k][0]) => `<div class="a-app" data-a="${k}" data-t="app-${k}"><span class="a-ic" style="background:${bg(k)}">${ICON[k]}</span><b class="a-name">${name}</b><em class="a-star" data-t="star-${k}">★</em></div>`;
+    const item = (k, extra) => `<div class="a-item" data-a="${k}"><span class="a-mini" style="background:${bg(k)}">${ICON[k]}</span><b class="a-name">${APP[k][0]}</b>${extra}</div>`;
+    const phone = `<div class="tvd-phone"><div class="a-screen">
+      <div class="a-page">
+        <div class="a-top"><div class="a-preview">${scene()}<span class="a-pill">↻ Snapshot</span><span class="a-pill on">■ Stop live</span></div>
+          <div class="a-status"><i class="dot"></i><span class="a-now"></span></div>
+          <div class="a-quick"><span class="a-btn pwr">${PWR}<small>Power</small></span><span class="a-btn hdmi">HDMI 1<small>Input</small></span><span class="a-btn" data-t="voldown">−</span><span class="a-btn">${MUTE}</span><span class="a-btn" data-t="volup">+</span></div></div>
+        <div class="a-tabs">${['Remote', 'Apps', 'Customize', 'Settings'].map(n => `<span data-t="tab-${n}">${n}</span>`).join('')}</div>
+        <div class="a-bodies">
+          <div class="a-body remote"><div class="a-keys"><span class="a-btn">↩ Back</span><span class="a-btn" data-t="home">⌂ Home</span><span class="a-btn">☰ Menu</span></div>
+            <div class="a-pad"><i class="u">▲</i><i class="l">◀</i><b>OK</b><i class="r">▶</i><i class="d">▼</i></div>
+            <h5>Keyboard</h5><div class="a-field"><span class="a-input"><em>Type into the search box on the TV</em></span><span class="a-btn primary">Send</span></div>
+            <h5 class="a-mh">On-screen message</h5><div class="a-field"><span class="a-input" data-t="msg"><em>e.g. Dinner is ready!</em></span><span class="a-btn" data-t="show">Show</span></div></div>
+          <div class="a-body a-apps"><p class="a-hint">Tap to open · ★ to pin to the TV home page</p><div class="a-grid">${['fire', 'movies', 'music', 'photos', 'radio', 'recipes', 'weather'].map(k => tile(k, k === 'fire' ? 'Cozy Fire' : undefined)).join('')}</div></div>
+          <div class="a-body custom"><div class="a-row"><h5>Tiles (<span class="a-n">4</span>)</h5><span class="a-btn primary">Reopen CX Home on TV</span></div>
+            <div class="a-list">${['movies', 'photos', 'weather', 'music', 'fire'].map(k => item(k, `<span class="a-btn" data-t="ren-${k}">Rename</span><span class="a-btn danger">✕</span>`)).join('')}</div>
+            <h5 class="a-add">Add an installed app</h5><div class="a-field"><span class="a-input sel" data-t="sel"></span><span class="a-btn primary" data-t="add">Add tile</span></div>
+            <h5 class="a-th">TV home page (pinned apps, in order)</h5><div class="a-order">${['movies', 'photos', 'weather', 'music', 'fire'].map(k => item(k, `<span class="a-btn" data-t="up-${k}">↑</span><span class="a-btn">↓</span>`)).join('')}</div></div>
+        </div>
+      </div>
+        <div class="a-others"><div class="a-row"><h5>Other TVs</h5><span class="a-find">Find TVs</span></div><div class="a-row"><span class="a-btn">${MSG} Message</span><span class="a-btn danger">${PWR} All off</span></div>
+        <div class="a-row"><div class="a-tv"><b>Bedroom</b><span><i class="dot"></i>Now: Movies</span></div><div class="a-tv"><b>Spare Room</b><span><i class="dot off"></i>Off</span></div></div></div>
+      <div class="a-head">${GEAR}<b>Living Room</b>${FULL}</div>
+      <div class="a-sheet"><div><b>Tile name</b><span class="a-input typing"></span><span class="a-btn primary" data-t="ok">OK</span></div></div>
+      <div class="a-toast"></div>
+    </div></div>`;
+    const CAPS = [['Live preview', 'See what’s on the TV, on your phone'], ['Your own apps', 'Pin them, name them, put them in order'], ['Open it on the TV', 'Tap a tile. The preview follows'], ['Type with your phone', 'Your message pops up on the TV']];
+
+    /* ---- the story: when the finger taps what ---- */
+    const TAPS = [[1.1, 'volup'], [1.6, 'volup'], [2.5, 'home'], [3.3, 'tab-Apps'], [4.3, 'star-music'], [5.1, 'tab-Customize'], [6, 'sel'], [6.6, 'add'], [7.3, 'ren-fire'], [8.6, 'ok'],
+      [9.6, 'up-fire'], [9.95, 'up-fire'], [10.3, 'up-fire'], [10.65, 'up-fire'], [11.4, 'tab-Apps'], [12.3, 'app-fire'], [13.6, 'tab-Remote'], [14.5, 'msg'], [15.7, 'show']];
+
+    let root, box, fone, scr, page, head, tabs, bodies, others, sheet, toast, finger, cap, L = null, scale = 1;
+    const q = s => $(root, s), all = s => $$(root, s);
+    const LAYOUT = {
+      sq: { w: 620, h: 620, tv: [0, 92, 424], ph: [342, 4, 278, 608], cap: [4, 398, 316] },
+      wide: { w: 700, h: 480, tv: [0, 22, 472], ph: [422, 2, 278, 474], cap: [4, 334, 396] },
+      narrow: { w: 390, h: 440, tv: [0, 52, 188], ph: [142, 2, 248, 432], cap: [2, 200, 132] } };
+    const size = () => {
+      if (!box) return; const W = el.clientWidth, H = el.clientHeight; const mini = W <= 235 || H < 172;
+      root.classList.toggle('mini', mini);
+      const name = mini ? 'mini' : W < 480 ? 'narrow' : W / H > 1.25 ? 'wide' : 'sq';
+      root.dataset.layout = name;
+      if (mini) { L = { w: W, h: H, tv: [0, H * .12, W * .7], ph: [W * .54, H * .04, W * .46, H * .9], cap: [0, 0, 0] }; scale = 1; } else { L = LAYOUT[name]; scale = Math.min(W / L.w, H / L.h); }
+      css(box, { width: L.w + 'px', height: L.h + 'px', transform: `translate(${(W - L.w * scale) / 2}px,${(H - L.h * scale) / 2}px) scale(${scale})` });
+      const tv = q('.tvd-tv'); css(tv, { left: L.tv[0] + 'px', top: L.tv[1] + 'px', width: L.tv[2] + 'px' });
+      css(fone, { left: L.ph[0] + 'px', top: L.ph[1] + 'px', width: L.ph[2] + 'px', height: L.ph[3] + 'px' });
+      css(cap, { left: L.cap[0] + 'px', top: L.cap[1] + 'px', width: L.cap[2] + 'px' });
+      all('.tvd-screen,.a-preview').forEach(s => { css($(s, '.tvd-scene'), { transform: `scale(${s.clientWidth / 384})` }); }); };
+
+    const flame = (t, x0, wide, high, seed) => { let d = `M${x0 - wide} 188`; const n = 5; for (let i = 0; i < n; i++) { const a = x0 - wide + 2 * wide * i / n, b = x0 - wide + 2 * wide * (i + 1) / n, m = (a + b) / 2, k = 1 - Math.abs(i - 2) / 3.2, hh = high * k * (.78 + .22 * Math.sin(t * (5.3 + i) + seed + i * 2.1)), sw = 7 * Math.sin(t * 3.1 + i + seed); d += `C${a} ${188 - hh * .5} ${m + sw} ${188 - hh * .6} ${m + sw} ${188 - hh}C${m + sw + 3} ${188 - hh * .55} ${b} ${188 - hh * .45} ${b} ${188 - hh * .18}`; } return d + `L${x0 + wide} 188Z`; };
+
+    const paintScene = (s, t, u) => {
+      const home = soft(ramp(u, 2.55, .4)) * (1 - soft(ramp(u, 12.4, .4))), fire = soft(ramp(u, 12.4, .4)) * (1 - soft(ramp(u, LOOP - .45, .45))), launch = u < 2.95 ? 1 : soft(ramp(u, LOOP - .45, .45));
+      css($(s, '.s-launch'), { opacity: String(launch) }); css($(s, '.s-home'), { opacity: String(home), transform: `scale(${1.04 - .04 * home})` }); css($(s, '.s-fire'), { opacity: String(fire) });
+      if (launch > 0) { css($(s, '.s-launch img'), { transform: `scale(${1.04 + .035 * Math.sin(t * .5)}) translateY(${Math.sin(t * .8) * .9}%)` }); css($(s, '.s-lamp'), { opacity: String(.55 + .45 * Math.sin(t * 6)) }); text($(s, '.s-count'), 'T − 00:00:' + String(19 - Math.floor(t % LOOP % 17)).padStart(2, '0')); }
+      if (fire > 0) { $$(s, '.s-flames path').forEach((p, i) => p.setAttribute('d', flame(t, 160, [66, 50, 30][i], [128, 98, 62][i], i * 1.7))); $$(s, '.s-sparks circle').forEach((c, i) => { const k = (t * (.35 + i % 3 * .12) + i * .137) % 1; c.setAttribute('cx', 160 + Math.sin(i * 2.7 + t * 2) * (14 + i * 4)); c.setAttribute('cy', 172 - k * 108); c.setAttribute('opacity', 1 - k); }); }
+      /* the home row: pinned apps in order, and the new tile moving to the front */
+      const ups = [9.6, 9.95, 10.3, 10.65].reduce((a, at) => a + soft(ramp(u, at + .05, .25)), 0), slot = { movies: 0, photos: 1, weather: 2, music: 3, fire: 4 - ups };
+      const shift = ups; $$(s, '.s-tile').forEach(e => { const k = e.dataset.a; let p = slot[k]; if (k !== 'fire') p += clamp(shift - (3 - slot[k])); const shown = k === 'music' ? spring(ramp(u, 4.35, .7)) : k === 'fire' ? spring(ramp(u, 6.65, .7)) : 1; const focus = k === 'fire' ? u > 6.65 : k === 'movies' && u <= 6.65; css(e, { transform: `translateX(${p * 57}px) scale(${shown * (focus ? 1.08 : 1)})`, opacity: String(clamp(shown)) }); e.classList.toggle('focus', focus); if (k === 'fire') text($(e, 'span'), u >= 8.65 ? 'Cozy Fire' : 'Fireplace'); });
+      const msg = spring(ramp(u, 15.8, .7)) * (1 - ramp(u, LOOP - .4, .3)); css($(s, '.s-msg'), { opacity: String(clamp(msg)), transform: `translateY(${(1 - msg) * -18}px)` });
+      const vol = Math.min(ramp(u, 1.12, .2), 1 - ramp(u, 2.3, .25)); css($(s, '.s-vol'), { opacity: String(vol) }); const level = 12 + (u >= 1.12) + (u >= 1.62); css($(s, '.s-vol u'), { width: level * 3.3 + '%' }); text($(s, '.s-vol b'), String(level));
+    };
+
+    const draw = t => {
+      if (!L) return; const u = t % LOOP;
+      all('.tvd-scene').forEach(s => paintScene(s, t, u));
+      /* which tab, sliding like the app */
+      const PANES = [[0, 0], [3.35, 1], [5.15, 2], [11.45, 1], [13.65, 0]]; let pane = 0, from = 0, at = -9;
+      for (const [when, p] of PANES) if (u >= when) { from = pane; pane = p; at = when; }
+      const slide = out(ramp(u, at, .45));
+      bodies.forEach((b, i) => { const on = i === pane, off = i === from && from !== pane && slide < 1, dir = pane > from ? 1 : -1; css(b, { visibility: on || off ? 'visible' : 'hidden', transform: on ? `translateX(${(1 - slide) * dir * 104}%)` : off ? `translateX(${-slide * dir * 104}%)` : 'none' }); });
+      all('.a-tabs span').forEach((s, i) => s.classList.toggle('active', i === pane));
+      /* scroll: the header and tab bar stick, like the real page */
+      const H = scr.clientHeight, hh = head.offsetHeight, stick = tabs.offsetTop - hh - 4, b = bodies;
+      const vis = H - hh - tabs.offsetHeight - 10, endOf = e => Math.max(0, stick + Math.max(0, e - vis + 12));
+      const custom = b[2], at1 = q('.a-add').offsetTop + q('.a-add + .a-field').offsetHeight + 30, at2 = q('.a-th').offsetTop;
+      const keys = [[0, 0], [3.4, Math.min(stick, endOf(q('.a-grid').offsetTop + q('.a-app').offsetHeight * 2 + 10))], [5.3, stick + Math.max(0, at1 - vis)], [8.95, stick + Math.max(0, at2 - 8 - Math.max(0, vis - q('.a-order').offsetHeight - 30))], [11.45, 0], [13.75, endOf(q('.a-mh').offsetTop + 66)], [LOOP - .5, 0]];
+      let sc = 0, prev = 0; for (const [when, v] of keys) { sc = mix(sc, v, soft(ramp(u, when, .55))); }
+      css(page, { transform: `translateY(${-sc}px)` }); css(tabs, { transform: `translateY(${Math.max(0, sc - stick)}px)` });
+      css(others, { transform: `translateY(${(u > LOOP - .45 ? 1 - ramp(u, LOOP - .45, .45) : soft(ramp(u, 3.05, .35))) * 103}%)` });
+      /* what the app says */
+      const app = u >= 12.4 && u < LOOP - .4 ? 'Cozy Fire' : u >= 2.55 && u < LOOP - .4 ? 'Home' : 'Movies'; text(q('.a-now'), 'Now: ' + app);
+      const pinned = u >= 4.33, added = u >= 6.65, named = u >= 8.65;
+      all('.a-app').forEach(a => { const k = a.dataset.a, on = k === 'movies' || k === 'photos' || k === 'weather' || k === 'music' && pinned || k === 'fire'; a.classList.toggle('pinned', on); a.classList.toggle('current', k === 'fire' && u >= 12.35 && u < LOOP - .4 || k === 'movies' && app === 'Movies'); if (k === 'fire') text($(a, '.a-name'), named ? 'Cozy Fire' : 'Fireplace'); });
+      text(q('.a-n'), added ? '5' : '4');
+      all('.a-list .a-item').forEach(i => { const k = i.dataset.a; if (k === 'fire') { css(i, { display: added ? '' : 'none', opacity: String(ramp(u, 6.65, .3)) }); text($(i, '.a-name'), named ? 'Cozy Fire' : 'Fireplace'); } });
+      const sel = q('.a-input.sel'); html(sel, u >= 6.05 && !added ? 'Fireplace' : '<em>Choose (3 available)</em>');
+      const rows = all('.a-order .a-item'), rh = rows[0].offsetHeight + 6, ups = [9.6, 9.95, 10.3, 10.65].reduce((a, w) => a + soft(ramp(u, w + .05, .25)), 0);
+      rows.forEach((r, i) => { const fire = r.dataset.a === 'fire'; let p = fire ? 4 - ups : i + clamp(ups - (3 - i)); css(r, { transform: `translateY(${(p - i) * rh}px)`, zIndex: fire ? '2' : '1' }); r.classList.toggle('new', fire && u > 9.3); if (fire) text($(r, '.a-name'), named ? 'Cozy Fire' : 'Fireplace'); if (r.dataset.a === 'music') css(r, { opacity: pinned ? '1' : '0' }); if (fire) css(r, { opacity: added ? '1' : '0' }); });
+      const open = out(ramp(u, 7.4, .35)) * (1 - ramp(u, 8.7, .25)); css(sheet, { visibility: open > 0 ? 'visible' : 'hidden', opacity: String(open) }); css(sheet.firstElementChild, { transform: `translateY(${(1 - open) * 100}%)` });
+      const typed = (s, a, each) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((u - a) / each))));
+      html(q('.a-input.typing'), u < 7.75 ? 'Fireplace' : typed('Cozy Fire', 7.75, .075) + '<u></u>');
+      const m = typed('Dinner is ready!', 14.6, .06); html(q('[data-t=msg]'), u >= 14.55 && u < 15.75 ? m + '<u></u>' : '<em>e.g. Dinner is ready!</em>');
+      const said = [[4.35, 'Pinned to the TV home page'], [6.65, 'Added Fireplace'], [8.65, 'Saved'], [12.35, 'Opening Cozy Fire'], [15.75, 'Shown on TV']].filter(s => u >= s[0] && u < s[0] + 1.2).at(-1);
+      css(toast, { opacity: said ? String(Math.min(ramp(u, said[0], .2), 1 - ramp(u, said[0] + .95, .25))) : '0' }); if (said) text(toast, said[1]);
+      /* the step's name, for the reader */
+      const step = u < 3.2 || u > LOOP - .3 ? 0 : u < 11.3 ? 1 : u < 13.5 ? 2 : 3, sAt = [0, 3.2, 11.3, 13.5][step];
+      html(cap, `<b>${CAPS[step][0]}</b><p>${CAPS[step][1]}</p><span>${CAPS.map((_, i) => `<i${i === step ? ' class="on"' : ''}></i>`).join('')}</span>`);
+      css(cap, { opacity: String(still || t < LOOP && step === 0 ? 1 : ramp(u, sAt, .3)) });
+      /* the fingertip */
+      all('.hit').forEach(e => e.classList.remove('hit'));
+      const where = id => { const e = q(`[data-t="${id}"]`), a = e.getBoundingClientRect(), o = fone.getBoundingClientRect(), k = o.width / fone.offsetWidth || 1; return [e, (a.left + a.width * (id.startsWith('app-') ? .5 : .62) - o.left) / k, (a.top + a.height * .6 - o.top) / k]; };
+      let n = TAPS.findIndex(p => p[0] > u - .22); if (n < 0) n = 0; const [when, id] = TAPS[n], was = TAPS[n - 1] || TAPS.at(-1);
+      const go = soft(ramp(u, Math.max(when - .5, was[0] + .1), Math.min(.45, when - was[0] - .1 > 0 ? when - was[0] - .1 : .45)));
+      const [target, x, y] = where(id), [, px, py] = where(was[1]);
+      const press = u >= when - .02 && u < when + .22; if (press) target.classList.add('hit');
+      const fx = clamp(mix(px, x, go), 12, fone.offsetWidth - 12), fy = clamp(mix(py, y, go), 40, fone.offsetHeight - 16);
+      css(finger, { left: fx + 'px', top: fy + 'px', transform: `translate(-50%,-50%) scale(${press ? .7 : 1})`, opacity: still ? '0' : u < .5 || u > 16.05 ? '0' : '1' });
+    };
+    const api = run(el, 'tvdash', 'TV Dashboard: a phone shows what is on the TV live, pins and names your own apps, opens them on the TV and sends it a message',
+      `<div class="tvd"><div class="tvd-box"><div class="tvd-tv"><div class="tvd-screen">${scene()}</div></div><div class="tvd-cap"></div>${phone}</div></div>`,
+      { start: 1.75, rest: 1.75, size, draw });
+    root = $(el, '.tvd'); box = q('.tvd-box'); fone = q('.tvd-phone'); scr = q('.a-screen'); page = q('.a-page'); head = q('.a-head'); tabs = q('.a-tabs'); bodies = all('.a-body'); others = q('.a-others'); sheet = q('.a-sheet'); toast = q('.a-toast'); cap = q('.tvd-cap');
+    finger = document.createElement('i'); finger.className = 'tvd-finger'; fone.appendChild(finger);
     return api;
   }
 

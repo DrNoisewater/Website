@@ -1,12 +1,18 @@
 /* The front page's stage: which app is up depends on how far you have scrolled. Each one's film is fetched just before its turn and only runs while it shows. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], show = $('#show'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pin = $('.pin', show), acts = $$('.run', show), beads = $('.beads', show), phone = matchMedia('(max-width:760px)'); let at = -1, near = false, seen = false;
+  const pin = $('.pin', show), acts = $$('.run', show), beads = $('.beads', show), phone = matchMedia('(max-aspect-ratio:1/1)'); let at = -1, near = false, seen = false;
   show.style.setProperty('--n', acts.length);
   beads.innerHTML = acts.map(a => `<button type="button" aria-label="${a.dataset.n}"><span>${a.dataset.n}</span></button>`).join('');
 
+  /* the tab on a film: what it shows right now, from data-cues="[[second, name, size], ...]" */
+  $$('.cap', show).forEach(c => { const v = $('video:last-of-type', c.parentNode), cues = JSON.parse(c.dataset.cues); let k = -1;
+    const set = () => { let n = 0; cues.forEach((q, i) => { if (q[0] <= v.currentTime + .05) n = i; }); if (n === k) return; k = n; c.replaceChildren(); c.classList.remove('new'); void c.offsetWidth; c.classList.add('new');
+      const b = document.createElement('b'); b.textContent = cues[n][1]; c.append(b); if (cues[n][2]) { const s = document.createElement('span'); s.textContent = cues[n][2]; c.append(s); } };
+    set(); v.addEventListener('timeupdate', set); });
+
   /* the small live scenes: made once, just before you get to them */
-  const peek = el => el._p ??= window.Peeks?.[el.dataset.peek]?.(el, el.closest('.run') ? undefined : 'small') || { play() { }, rest() { } };
+  const peek = el => el._p ??= window.Peeks?.[el.dataset.peek]?.(el, el.closest('.run,.tv') ? undefined : 'small') || { play() { }, rest() { } };
 
   const fetchFilm = v => { if (v.src) return; const s = phone.matches; v.poster = (s && v.dataset.still) || v.dataset.poster; if (still) return; v.src = (s && v.dataset.small) || v.dataset.src; v.preload = 'auto'; };
   const run = (a, go) => { $$('video', a).forEach(v => { if (go) { fetchFilm(v); if (!still) v.play().catch(() => { }); } else if (v.src) v.pause(); }); $$('.peek', a).forEach(p => go ? peek(p).play() : p._p?.rest()); };

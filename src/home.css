@@ -2,63 +2,67 @@
    What each app shows is a film in img/stage/ (tools/capture/stage/) or a live scene from peeks.js. home.js does the moving. */
 
 /* ---------- the stage ---------- */
+/* --low is how much of the screen the colour and the name take. The film gets all the rest and is never covered, so it can be seen whole. */
 #show{--bg:var(--slate);--ink:var(--bone);position:relative;z-index:2;background:var(--slate)}
-.run{--c:#f4591f;--t:#1a0a04;--w:4.86;position:relative;height:88svh;overflow:hidden;background:var(--c);color:var(--t)}
-.run .view{position:absolute;inset:0;overflow:hidden;background:var(--v,var(--c))}
+.run{--c:#f4591f;--t:#1a0a04;--min:clamp(128px,23svh,230px);--low:clamp(var(--min),100svh - 43.75vw,44svh);--disc:clamp(60px,5vw,80px);--gap:clamp(22px,2.6vw,44px);--tile:min((100vw - 2*var(--gut) - var(--disc) - 2*var(--gap) - max(270px,23vw))/var(--u),var(--low)*.6,176px);--fill:var(--t);--hole:var(--c);
+  position:relative;height:100svh;overflow:hidden;background:var(--c);color:var(--t)}
+.run .view{position:absolute;inset:0 0 var(--low);overflow:hidden;background:var(--v,var(--c))}
 .run video{width:100%;height:100%;object-fit:cover}
-.run{--low:calc(var(--name)*.95 + clamp(112px,14svh,150px));--name:min((100vw - 2*var(--gut) - var(--room))/var(--w),23svh,300px);--room:clamp(0px,5vw,70px)}
-.slab{position:absolute;inset:auto 0 0;height:calc(var(--low) + 1px);background:var(--c);padding:clamp(14px,2.2svh,24px) var(--gut) 0}
-.slab>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 30px;height:100%;align-content:start;text-decoration:none;color:inherit;background:var(--c);--bead:var(--t);--spark:var(--t);outline-offset:-6px}
+.slab{position:absolute;inset:auto 0 0;height:calc(var(--low) + 1px);background:var(--c)}
+.slab>a{display:grid;grid-template-columns:auto minmax(0,1fr) var(--disc);grid-template-rows:1fr auto auto 1fr;column-gap:var(--gap);height:100%;padding-inline:var(--gut);text-decoration:none;color:inherit;--bead:var(--t);--spark:var(--t);outline-offset:-6px}
 .slab>a::before{content:"";position:absolute;inset:auto 0 100%;height:100svh}/* the film is part of the link */
-.run h2{grid-column:1/-1;font:800 var(--name)/.8 var(--show);letter-spacing:-.06em;margin:0 0 .16em -.055em;padding-bottom:.02em;white-space:nowrap}
-.slab p{font:600 clamp(19px,1.75vw,27px)/1.28 var(--show);letter-spacing:-.022em;max-width:31em;text-wrap:pretty}
-.slab small{grid-column:1;font-size:17px;font-weight:600;line-height:1.3;opacity:.86;margin-top:6px}
-.slab .disc{grid-column:2;grid-row:2/4;align-self:start;width:clamp(60px,5.4vw,84px);aspect-ratio:1;padding:clamp(15px,1.4vw,22px);background:var(--t);color:var(--c);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.run h2{grid-area:1/1/5/2;align-self:center;font-size:20px}
+.slab p{grid-area:2/2;font:600 clamp(19px,1.6vw,27px)/1.28 var(--show);letter-spacing:-.022em;max-width:31em;text-wrap:pretty}
+.slab small{grid-area:3/2;font-size:17px;font-weight:600;line-height:1.3;opacity:.86;margin-top:8px}
+.slab .disc{grid-area:1/3/5/4;align-self:center;width:var(--disc);aspect-ratio:1;padding:clamp(15px,1.3vw,21px);background:var(--t);color:var(--c);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
 @media(hover:hover){.slab>a:hover .disc{scale:1.09}}
 
-.run.stagehand{--w:5.12}
-.run.deepfield{--w:4.4;--c:#8fb4ff;--t:#05070f;--v:#05070f}
-.run.gamenight{--w:5.7;--c:#0f5a42;--t:#fff6e2;--v:#0a3c2c}
-.run.pizzasim{--w:4.8;--c:#cf2f1d;--t:#fff6e4}
-.run.rubeworks{--w:5.65;--c:#1f3fa8;--t:#fff3dc}
-.run.sand{--w:4;--c:#e8b56a;--t:#23170b}
-.run.uptime{--w:3.45;--c:#1b1a5c;--t:#eef1ff}
-.run.magnitude{--w:5.05;--c:#f2efe4;--t:#14182b;--v:#05070f}
-.run.undertone{--w:4.98;--c:#f09a5c;--t:#2a0b1c;--v:#3b1147}
-.run.fengshui{--w:4.38;--c:#e7d9c3;--t:#2a1c12}
-.run.headsup{--w:4.18;--c:#1fc98a;--t:#06251a;--v:#fdfcf7}
+.run.stagehand{--min:clamp(128px,27svh,230px)}
+.run.deepfield{--c:#8fb4ff;--t:#05070f;--v:#05070f}
+.run.gamenight{--c:#0f5a42;--t:#fff6e2;--v:#0a3c2c}
+.run.pizzasim{--c:#cf2f1d;--t:#fff6e4}
+.run.rubeworks{--c:#1f3fa8;--t:#fff3dc}
+.run.sand{--c:#e8b56a;--t:#23170b}
+.run.uptime{--c:#1b1a5c;--t:#eef1ff}
+.run.magnitude{--c:#f2efe4;--t:#14182b;--v:#05070f}
+.run.undertone{--c:#f09a5c;--t:#2a0b1c;--v:#3b1147}
+.run.fengshui{--c:#e7d9c3;--t:#2a1c12}
+.run.headsup{--c:#1fc98a;--t:#06251a;--v:#fdfcf7}
+
+/* what you are looking at right now, on a tab that grows out of the colour */
+.cap,.sand figcaption{position:absolute;z-index:1;left:0;bottom:0;background:var(--c);font:700 clamp(19px,1.7vw,27px)/1.1 var(--show);letter-spacing:-.03em}
+.cap{display:flex;flex-wrap:wrap;gap:0 .6em;padding:13px 22px 9px var(--gut);max-width:100%;pointer-events:none}.cap:empty{display:none}
+.cap span{font-weight:500;opacity:.8}.cap.new b,.cap.new span{animation:cap .45s cubic-bezier(.2,.6,.1,1) both}@keyframes cap{0%{transform:translateY(90%);opacity:0}}
+.cap{overflow:hidden}
 
 /* two things side by side: the guitar and the piano, then and now */
-:is(.stagehand,.sand) .view{bottom:var(--low)}
-.stagehand .view{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(4px,.6vw,8px)}
-.stagehand video:first-child{object-position:50% 88%}.stagehand .slab p{max-width:min(31em,100vw - 2*var(--gut) - 560px)}
-.stagehand video:last-child{position:relative;height:191%;top:-51%}/* in close: the keys and the notes over them */
-.sand .view{display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,.6vw,8px)}
-.sand figure{position:relative;overflow:hidden;height:100%}
-.sand figcaption{position:absolute;left:0;bottom:0;padding:10px 16px 8px;background:var(--c);font:700 clamp(17px,1.5vw,22px)/1.1 var(--show);letter-spacing:-.025em}
-.sand figure:first-child figcaption{padding-left:var(--gut)}
-/* the TV, with the phone in front of it */
-.gamenight video{position:absolute}
-.gamenight video:first-child{inset:0}
-.gamenight .view{bottom:var(--low)}
-.gamenight video:last-child{height:calc(100% - 76px - 3svh);width:auto;aspect-ratio:390/844;right:max(6vw,var(--gut));bottom:-3svh;border-radius:clamp(18px,3.4svh,32px);box-shadow:0 0 0 clamp(5px,.8svh,8px) #0c0e11,0 24px 60px #0009;object-fit:cover}
-/* the whole room, standing on the name */
-.fengshui .view{bottom:var(--low)}.fengshui video{height:118%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
-.in-it{position:absolute;z-index:1;display:flex;gap:8px;right:calc(var(--gut) + clamp(60px,5.4vw,84px) + 26px);bottom:clamp(16px,3svh,30px)}
+:is(.stagehand,.sand) .view{display:grid;gap:clamp(4px,.5vw,8px)}
+.stagehand .view{grid-template-columns:1.4545fr .818fr}
+.sand .view{grid-template-columns:1fr 1.286fr}
+.sand figure{position:relative;overflow:hidden;height:100%;min-height:0}
+.sand figcaption{padding:12px 18px 8px}.sand figure:first-child figcaption{padding-left:var(--gut)}
+.sand figure:first-child video{object-position:50% 100%}
+/* the TV, whole, with the phone in front of it */
+.gamenight .view{display:flex;justify-content:center;align-items:flex-end;padding-top:0}
+.gamenight video{flex:none;object-fit:contain}
+.gamenight video:first-child{width:auto;max-width:86vw;height:100%;aspect-ratio:16/9;object-position:50% 100%}
+.gamenight video:last-child{height:calc(100% - 84px);width:auto;aspect-ratio:390/844;margin:0 0 -1px -3vw;border-radius:clamp(18px,3.4svh,34px) clamp(18px,3.4svh,34px) 0 0;box-shadow:0 0 0 clamp(5px,.8svh,8px) #0c0e11,0 0 70px #000c;object-fit:cover;object-position:50% 0}
+.fengshui video{object-fit:contain}
+.in-it{position:absolute;z-index:1;display:flex;gap:8px}
 .in-it a{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:color-mix(in srgb,var(--t) 13%,var(--c));font:700 17px/1 var(--show);letter-spacing:-.02em;text-decoration:none}
 @media(hover:hover){.in-it a:hover{background:var(--t);color:var(--c)}}
 .peek{width:100%;height:100%}
 
 /* only one at a time, held in place while you scroll */
-.js #show{height:calc(100svh + (var(--n,11) - 1)*38svh)}
+.js #show{height:calc(100svh + (var(--n,11) - 1)*35svh)}
 .js .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .js .run{position:absolute;inset:0;height:auto;visibility:hidden;clip-path:inset(100% 0 0 0)}
 .js .run.up{clip-path:inset(0)}.js .run.on{visibility:visible}
 .js .live .run{transition:clip-path .85s cubic-bezier(.72,0,.12,1),visibility 0s .85s}.js .live .run.on{transition:clip-path .85s cubic-bezier(.72,0,.12,1),visibility 0s}
-.run .view,.run h2,.slab p,.slab small{will-change:transform}
-.js .run:not(.up) .view{transform:scale(1.14)}.js .run.up:not(.on) .view{transform:translateY(-10%)}
-.js .run:not(.up) h2{transform:translateY(46%)}.js .run:not(.up) :is(p,small){transform:translateY(60px)}
-.live .run .view{transition:transform .95s cubic-bezier(.6,0,.12,1)}.live .run h2{transition:transform .8s .12s cubic-bezier(.3,0,.1,1)}.live .run :is(p,small){transition:transform .7s .24s cubic-bezier(.2,.5,.1,1)}
+.run .view,.slab p,.slab small{will-change:transform}
+.js .run:not(.up) .view{transform:scale(1.08)}.js .run.up:not(.on) .view{transform:translateY(-10%)}
+.js .run:not(.up) .el{transform:translateY(170%)}.js .run:not(.up) :is(p,small){transform:translateY(60px)}
+.live .run .view{transition:transform .95s cubic-bezier(.6,0,.12,1)}.live .run .el{transition:transform .7s calc(.16s + var(--i)*38ms) cubic-bezier(.2,.7,.1,1)}.live .run :is(p,small){transition:transform .7s .24s cubic-bezier(.2,.5,.1,1)}
 
 /* a bead for every app, on a beam */
 .beads{display:none}
@@ -71,7 +75,10 @@
 
 /* ---------- the other tools, running loose on the bench ---------- */
 #bench{--bg:#f4f3ee;--ink:#14161a;position:relative;z-index:2}
-#bench .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(38px,5vw,72px) clamp(22px,3vw,46px);padding-block:clamp(60px,8vw,120px)}
+#bench .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(38px,4.6vw,66px) clamp(22px,3vw,46px);padding-block:clamp(56px,7vw,104px)}
+#bench .bit{grid-column:span 2}#bench .intro{grid-column:1/3;align-self:start}
+#bench .tv{grid-column:3/-1;grid-row:1/3;display:block}.tv .peek{aspect-ratio:700/500}
+#bench .say{grid-column:1/3;align-self:end}.say h3{font:800 clamp(28px,2.5vw,38px)/1 var(--show);letter-spacing:-.05em}.say p{margin-top:12px;font-size:19px;line-height:1.4;max-width:24em}
 .intro h2{font:800 clamp(36px,3.9vw,58px)/.98 var(--show);letter-spacing:-.055em;text-wrap:balance}
 .intro p{margin-top:14px;font-size:20px;line-height:1.4}
 .bit{display:block;text-decoration:none;color:inherit;border-radius:14px;outline-offset:8px}
@@ -85,25 +92,29 @@
 #roots .intro{padding-block:34px}#roots .go{margin-top:22px}
 .mini figure{border:0}
 
-@media(max-width:1000px){#bench .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 20px}#bench .intro{grid-column:1/-1}#bench .bit:last-child{grid-column:1/-1;max-width:none}#roots .in{grid-template-columns:minmax(0,1fr);padding-right:var(--gut);padding-bottom:0}.mini{margin-inline:calc(var(--gut)*-1)}}
-@media(max-width:1000px){
+@media(max-width:1000px){#bench .in{gap:38px 20px}#bench :is(.intro,.tv,.say){grid-column:1/-1;grid-row:auto}#bench .bit:not(.tv){grid-column:span 3}#roots .in{grid-template-columns:minmax(0,1fr);padding-right:var(--gut);padding-bottom:0}.mini{margin-inline:calc(var(--gut)*-1)}}
+/* Stagehand's chapters stand under its sentence */
+@media(min-width:1001px) and (min-aspect-ratio:1/1){.in-it{left:calc(var(--gut) + var(--u)*var(--tile) + var(--gap));bottom:clamp(14px,2.4svh,28px)}.stagehand .slab>a{grid-template-rows:1fr auto auto 1fr;padding-bottom:calc(46px + clamp(14px,2.4svh,28px))}.stagehand h2{margin-bottom:calc(-46px - clamp(14px,2.4svh,28px) + 0px)}.stagehand .slab .disc{margin-bottom:calc(-46px - clamp(14px,2.4svh,28px))}.stagehand .slab small{display:none}}
+@media(min-aspect-ratio:1/1) and (max-height:700px){.slab p{font-size:19px;line-height:1.22}.slab small{margin-top:4px;font-size:16px}}
+/* narrow, or a tall screen: the name over its sentence, the beads along the bottom */
+@media(max-width:1000px),(max-aspect-ratio:1/1){
   .js .beads{inset:auto calc(var(--gut) - 10px) 8px;width:auto;height:36px;flex-direction:row;justify-content:space-between}.beads button{flex:1 1 0;min-height:36px}.beads button::before{width:8px;height:8px;margin:-4px;box-shadow:none;background:currentColor;opacity:.42}.beads button[aria-current]::before{background:currentColor;opacity:1}.beads span{display:none}
-  .run{--low:calc(var(--name)*.95 + 156px)}.run.stagehand{--low:calc(var(--name)*.95 + 206px)}.stagehand .slab p{max-width:31em}.in-it{right:auto;left:var(--gut);bottom:50px}
 }
-/* a tall screen: the TV on top, the phone under it */
 @media(max-aspect-ratio:1/1){
-  .gamenight video:first-child{inset:0 0 auto;height:auto;aspect-ratio:16/9;margin-top:calc(var(--bar) + 6px)}
-  .gamenight video:last-child{height:min(56%,calc(100% - 56.25vw - var(--bar) + 7vw));right:auto;left:50%;translate:-50% 0;bottom:-26px}
+  .run{--tile:min((100vw - 2*var(--gut))/var(--v),9.4svh);--text:104px;--low:calc(var(--tile)*var(--r)*1.07 + var(--text) + 74px)}.run.stagehand{--text:178px}
+  .slab>a{grid-template:auto auto 1fr/minmax(0,1fr) var(--disc);gap:0 16px;padding-top:16px}
+  .run h2{grid-area:1/1/2/3;align-self:start;margin:0 0 14px}.slab p{grid-area:2/1}.slab small{grid-area:3/1;margin-top:5px}.slab .disc{grid-area:2/2/4/3;align-self:start}
+  .in-it{left:var(--gut);bottom:50px}
+  .sand .view{grid-template:minmax(0,1fr) auto/100%}.sand figure:last-child video{height:auto;aspect-ratio:9/7;display:block}.sand figure:first-child video{object-position:50% 82%}.sand figure:last-child figcaption{padding-left:var(--gut)}
+  .stagehand .view{grid-template:minmax(0,1fr) minmax(0,1fr)/100%}
+  .gamenight .view{display:block}.gamenight video:first-child{position:absolute;inset:calc(var(--bar) + 6px) 0 auto;width:100%;max-width:none;height:auto}
+  .gamenight video:last-child{position:absolute;margin:0;height:min(58%,calc(100% - 56.25vw - var(--bar) + 7vw));left:50%;translate:-50% 0;bottom:0}
 }
 @media(max-width:760px){
-  .run{--room:0px}
-  .slab{padding-top:16px}.slab>a{gap:0 14px}.slab p{font-size:19px}.slab small{font-size:16px;margin-top:5px}
-  .run.stagehand{--low:calc(var(--name)*.95 + 252px)}.run:is(.undertone,.headsup){--low:calc(var(--name)*.95 + 158px)}
-  .stagehand .view{grid-template-columns:1fr 1fr}.stagehand video:first-child{height:118%}.in-it{left:var(--gut);right:var(--gut);bottom:50px;gap:6px;justify-content:space-between}.in-it a{padding:0 13px;font-size:16px;flex:1;justify-content:center}
-  .sand figcaption{padding:8px 12px 6px}
-  .run{--low:calc(var(--name)*.95 + 186px)}
-  .bit>p{font-size:17px}#roots .mini{grid-template-columns:repeat(4,minmax(0,1fr))}.intro h2{font-size:clamp(38px,11vw,52px)}
+  .slab p{font-size:19px}.slab small{font-size:16px}.in-it{right:var(--gut);gap:6px;justify-content:space-between}.in-it a{padding:0 13px;font-size:16px;flex:1;justify-content:center}
+  .cap,.sand figcaption{font-size:19px;padding-block:11px 5px}
+  .bit>p{font-size:17px}.tv .peek{aspect-ratio:340/380}#roots .mini{grid-template-columns:repeat(4,minmax(0,1fr))}.intro h2{font-size:clamp(38px,11vw,52px)}
 }
-@media(max-width:380px){.slab p{font-size:17.5px}.stagehand .slab small{display:none}.run.stagehand{--low:calc(var(--name)*.95 + 232px)}}
-@media(max-height:560px) and (min-width:600px){.run,.run.stagehand{--low:calc(var(--name)*.95 + 74px)}.slab small,.js .beads{display:none}.slab .disc{width:52px;padding:13px}.in-it{display:none}}
-@media(prefers-reduced-motion:reduce){.js .run .view,.js .run :is(h2,p,small){transform:none}}
+@media(max-width:380px){.slab p{font-size:17.5px}.stagehand .slab small{display:none}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.run,.run.stagehand{--min:96px;--tile:min((100vw - 2*var(--gut))*.44/var(--u),64px)}.slab small,.js .beads,.in-it{display:none}.slab>a,.stagehand .slab>a{grid-template-columns:auto minmax(0,1fr) 52px;padding-bottom:0}.stagehand :is(h2,.disc){margin-bottom:0!important}.slab p,.stagehand .slab p{font-size:17px;line-height:1.2}.slab .disc{width:52px;padding:13px}}
+@media(prefers-reduced-motion:reduce){.js .run .view,.js .run :is(.el,p,small){transform:none}}

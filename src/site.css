@@ -51,7 +51,17 @@ main>section:first-child{position:relative}
 .next{--t:#0c0e11;display:block;background:var(--c);color:var(--t);text-decoration:none;--bead:var(--t)}
 .next .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:center;align-content:center;min-height:min(46svh,400px);padding-block:36px 40px}
 .next .shot{width:100%;height:clamp(200px,44svh,480px);object-fit:cover;object-position:50% 42%}.next .shot+.in{min-height:0}
-.next small{font:700 18px/1.3 var(--show);letter-spacing:-.015em}.next strong{grid-column:1/-1;font:800 min((100vw - 2*var(--gut))/var(--w,5.75),200px)/.84 var(--show);letter-spacing:-.06em;margin:.06em 0 .14em -.05em;white-space:nowrap}.next .in>span{grid-column:1;font-size:clamp(18px,1.700vw,22px);font-weight:500}
+/* a name in element tiles, made by scripts/build.mjs. --tile is their size, --fill and --hole their two colours; --u is how many fit in a row, --v and --r the same for two rows */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.els{display:flex;gap:.07em;font:800 var(--tile)/1 var(--show);letter-spacing:0;white-space:nowrap}.els>span{display:flex;gap:.07em}.els>.sp+.sp{margin-left:.35em}
+.next .els{--tile:min((min(100vw,1200px + 2*var(--gut)) - 2*var(--gut))/var(--u),176px)}.stage .els{--tile:min((min(100vw,1200px + 2*var(--gut)) - 2*var(--gut))/var(--u),25svh,220px)}#top .els{--tile:min((min(100vw,1200px + 2*var(--gut)) - 2*var(--gut))/var(--u),17svh)}
+.el{position:relative;flex:none;width:1em;height:1em;background:var(--fill);color:var(--hole);container-type:size}
+.el.no{background:none;color:var(--fill);box-shadow:inset 0 0 0 max(2px,.03em) var(--fill)}
+.el>span{position:absolute;left:.1em}.el .sy{font-size:59cqw;letter-spacing:-.055em;left:.11em;bottom:.19em}.el .s2{font-size:54cqw;bottom:.22em}.el .dn{font-size:50cqw;bottom:.29em}
+.el .at,.el .nm{font-weight:600;letter-spacing:-.02em;left:9cqw}.el .at{font-size:max(12px,15.5cqw);top:8cqw}.el .nm{font-size:max(13px,10.5cqw);bottom:7.5cqw}
+@container (max-width:121px){.el .nm{display:none}.el .sy{bottom:.12em}}@container (max-width:54px){.el .at{display:none}.el .sy{bottom:.32em}}
+@media(max-aspect-ratio:1/1){.els{--u:var(--v)!important}#top .els{--tile:min((100vw - 2*var(--gut))/var(--u),5.8svh,90px)}.els.two{flex-direction:column}.els.two>.sp+.sp{margin-left:0}}
+.next small{font:700 18px/1.3 var(--show);letter-spacing:-.015em}.next strong{grid-column:1/-1;--fill:var(--t);--hole:var(--c);margin:.5em 0 .6em}.next .in>span{grid-column:1;font-size:clamp(18px,1.700vw,22px);font-weight:500}
 .next .disc{grid-column:2;grid-row:3;width:clamp(64px,6vw,92px);height:clamp(64px,6vw,92px);padding:clamp(16px,1.6vw,25px);background:var(--t);color:var(--c);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}@media(hover:hover){.next:hover .disc{scale:1.07}}
 
 /* ---------- stages ---------- */
@@ -61,7 +71,7 @@ section,footer{background:var(--bg);color:var(--ink)}
 .spec:active{cursor:grabbing}
 /* the name runs the full width, as it did on the front page; the object and the words stand under it */
 .stage>div:first-child{display:contents}.stage>div:first-child>*{grid-column:1}
-.stage :is(h1,h2){grid-column:1/-1!important;grid-row:1;align-self:start;font:800 min((100vw - 2*var(--gut))/var(--w,5.12),30svh,320px)/.84 var(--show);letter-spacing:-.06em;margin-left:-.055em;padding-bottom:.06em;white-space:nowrap}
+.stage :is(h1,h2){grid-column:1/-1!important;grid-row:1;align-self:start;--fill:var(--ink);--hole:var(--bg);font-size:20px;padding-bottom:.6em}
 .stage .spec{grid-column:2;grid-row:2/7;align-self:stretch;height:auto;min-height:320px}
 .lede{font-size:clamp(20px,1.75vw,24px);line-height:1.45;max-width:29em;text-wrap:pretty}
 .stage .lede{margin-top:20px;font-weight:500}
@@ -147,7 +157,7 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 #found strong{font:800 clamp(20px,2.4vw,28px)/1.05 var(--show);letter-spacing:-.04em}
 #found a,#found button{flex:none;padding:0 18px;font:700 17px/1 var(--show);display:flex;align-items:center;text-decoration:none}#found a{background:#f4f3ee;color:#0c0e11}#found button{border:2px solid #ffffff66;background:none;color:inherit}
 .hello{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(10px,2svh,24px) 48px;align-items:start;transition:opacity .35s}#top.boom .hello,#top.boom .toy{opacity:.08}
-.hello>div:first-child{display:contents}#top h1{grid-column:1/-1;font:800 min((100vw - 2*var(--gut))/8.3,20svh)/.9 var(--show);letter-spacing:-.06em;margin-left:-.055em;white-space:nowrap}
+.hello>div:first-child{display:contents}#top h1{grid-column:1/-1;--fill:var(--bone);--hole:var(--slate);font-size:20px}
 #top .lede{max-width:22em;font-weight:500}
 .start{font:700 18px/1.3 var(--show);letter-spacing:-.015em;margin-bottom:12px}
 .apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 9px}
@@ -158,15 +168,15 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 
 /* ---------- each app ---------- */
 .sh{--bg:#f4591f;--ink:#1a0a04;--paper:#fff8f2}
-#deepfield{--w:4.4;--bg:#05070f;--ink:#eef2ff;--paper:#0d1325;--type:#eef2ff}
-#gamenight{--w:5.7;--bg:#0f5a42;--ink:#fff6e2;--paper:#fffdf6}
-#pizzasim{--w:4.8;--bg:#cf2f1d;--ink:#fff6e4;--paper:#fff9ee}
-#rubeworks{--w:5.65;--bg:#1f3fa8;--ink:#fff3dc;--paper:#f7f6ff}
-#sand{--w:4;--bg:#e8b56a;--ink:#23170b;--paper:#fffaf1}
-#uptime{--w:3.45;--bg:#1b1a5c;--ink:#eef1ff;--paper:#f4f5ff}
-#magnitude{--w:5.05;--bg:#f2efe4;--ink:#14182b;--paper:#fff}
-#undertone{--w:4.98;--bg:#3b1147;--ink:#ffeee2;--paper:#fff9f6}
-#fengshui{--w:4.38;--bg:#e7d9c3;--ink:#2a1c12;--paper:#fffaf1;--type:#2a1c12}
+#deepfield{--bg:#05070f;--ink:#eef2ff;--paper:#0d1325;--type:#eef2ff}
+#gamenight{--bg:#0f5a42;--ink:#fff6e2;--paper:#fffdf6}
+#pizzasim{--bg:#cf2f1d;--ink:#fff6e4;--paper:#fff9ee}
+#rubeworks{--bg:#1f3fa8;--ink:#fff3dc;--paper:#f7f6ff}
+#sand{--bg:#e8b56a;--ink:#23170b;--paper:#fffaf1}
+#uptime{--bg:#1b1a5c;--ink:#eef1ff;--paper:#f4f5ff}
+#magnitude{--bg:#f2efe4;--ink:#14182b;--paper:#fff}
+#undertone{--bg:#3b1147;--ink:#ffeee2;--paper:#fff9f6}
+#fengshui{--bg:#e7d9c3;--ink:#2a1c12;--paper:#fffaf1;--type:#2a1c12}
 #deepfield .mat{background:#ffffff14}#deepfield .paper li::before{background:#8fb4ff;box-shadow:none}
 /* the song player */
 .song{margin-top:28px;border-radius:clamp(14px,2vw,24px);background:#170f0c;color:#fff4ea;padding:clamp(10px,1.4vw,18px)}
