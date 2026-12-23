@@ -45,6 +45,7 @@
     C.beam(ul); }
   /* feature cards: side by side on a big screen, a row to swipe on a phone */
   $$('.feats').forEach(ul => { ul.innerHTML = window.FEATURES[ul.dataset.f].map(([src, head, text, w]) => `<li style="--w:${w}"><figure>${pic(src, head)}</figure><h4>${esc(head)}</h4><p>${esc(text)}</p></li>`).join(''); C.beam(ul, 'feature'); });
+  $$('.wide>.more').forEach(ul => C.beam(ul, 'panel'));
   $$('.switch').forEach(box => { const list = window.SWITCH[box.dataset.s] || [], two = list.some(x => x.phone); let at = 0;
     box.innerHTML = `<div class="tabs" role="tablist">${list.map((x, i) => `<button type="button" role="tab" data-i="${i}">${esc(x.tab)}</button>`).join('')}</div><figure><div class="duo${two ? '' : ' one'}"><div class="mat" data-src="img/s/${list[0].picture}.webp"><img${dim(list[0].picture)} alt=""></div>${two ? `<div class="ph"><img${dim(list[0].phone)} alt=""></div>` : ''}</div><figcaption></figcaption></figure>`;
     const [a, b] = $$('.duo img', box), cap = $('figcaption', box), paint = () => { const x = list[at]; a.src = `img/s/${x.picture}.webp`; a.alt = `${x.tab}, on the big screen`; if (b) { b.src = `img/s/${x.phone}.webp`; b.alt = `${x.tab}, on a phone`; } cap.textContent = x.caption; $$('[role=tab]', box).forEach((t, i) => t.setAttribute('aria-selected', i === at)); };
