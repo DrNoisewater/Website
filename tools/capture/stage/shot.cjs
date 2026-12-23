@@ -10,10 +10,16 @@ function curve(K) {
   return t => { let i = 0; while (i < n - 2 && t > K[i + 1][0]) i++; const h = K[i + 1][0] - K[i][0], u = cl((t - K[i][0]) / h, 0, 1), u2 = u * u, u3 = u2 * u;
     return (2 * u3 - 3 * u2 + 1) * K[i][1] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * K[i + 1][1] + (u3 - u2) * h * m[i + 1]; };
 }
-const LOGD = curve([[0, -8.68], [1.0, -8.45], [1.85, -5.9], [2.8, -4.25], [4.1, -3.05], [4.8, -.4], [5.4, 1.7], [5.9, 3.5], [6.8, 5.0], [7.7, 5.25], [8.15, 7.1], [8.6, 9.0], [9.6, 9.65], [10.5, 11.14], [11.2, 11.22], [12.0, 11.24]]);
+// [logD, hold seconds, seconds to fly to the next one]
+const STOPS = [[-8.58, .8, 1.6], [-2.78, 1.1, 1.1], [1.55, .6, 1.2], [5.12, 1.0, 1.0], [6.2, .8, 1.1], [9.55, .8, 1.0], [11.2, 1.3, 0]];
+const KEYS = []; { let t = 0; for (const [L, h, m] of STOPS) { KEYS.push([t, h, L, m]); t += h + m; } }
+const DUR = STOPS.reduce((a, s) => a + s[1] + s[2], 0);
+const LOGD = t => { for (let i = 0; i < KEYS.length; i++) { const [s, h, L, m] = KEYS[i];
+  if (t <= s + h || i === KEYS.length - 1) return L + .06 * cl((t - s) / h, 0, 1);
+  if (t < s + h + m) { const u = (t - s - h) / m, k = u * u * u * (u * (u * 6 - 15) + 10), k2 = .3 * u + .7 * k; return L + .06 + (KEYS[i + 1][2] - L - .06) * k2; } } };
 (async () => {
   const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const pg = await br.newPage({ viewport: { width: PH ? 640 : 1280, height: 800 }, deviceScaleFactor: 1 });
+  const pg = await br.newPage({ viewport: PH ? { width: 540, height: 675 } : { width: 1280, height: 560 }, deviceScaleFactor: 2 });
   pg.on('pageerror', e => console.log('ERR', e.message));
   await pg.addInitScript(() => { window.__t = 1000; const real = performance.now.bind(performance); performance.now = () => window.__t; });
   await pg.goto('http://localhost:5199/', { timeout: 60000 });
@@ -33,27 +39,34 @@ const LOGD = curve([[0, -8.68], [1.0, -8.45], [1.85, -5.9], [2.8, -4.25], [4.1, 
   const vSol = norm(nEc.map((x, i) => x * .8 + side[i] * .6));
   const vMW = norm([.45, .78, .42]), vWeb = norm([.2, .45, .87]);
   const mix = (a, b, k) => norm(a.map((x, i) => x * (1 - k) + b[i] * k));
+  const AN = await pg.evaluate(() => [...window.deepfield.byId('andromeda').pos]);
+  const d = norm(AN.map((x, i) => x - M[i])), MID = M.map((x, i) => x + (AN[i] - x) * (PH ? .5 : .36));
+  let vG = null, best = -1e9;
+  for (let y = -3.14; y < 3.14; y += .02) for (let p = -1.3; p < 1.3; p += .02) {
+    const v = [Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y)], r = [Math.cos(y), 0, -Math.sin(y)], u = cross(v, r);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const sc = (PH ? Math.abs(dot(d, u)) - 3 * Math.abs(dot(d, r)) : Math.abs(dot(d, r)) - 3 * Math.abs(dot(d, u))) + (PH ? 1.3 * v[1] : .5 * p - .2 * Math.abs(p - .6));
+    if (sc > best) { best = sc; vG = v; }
+  }
   const state = t => {
-    const L = LOGD(t), a = ss((L - Math.log10(AU) + .5) / 1.2), b = ss((L - 3.7) / 1.25), c = ss((L - 5.9) / 1.3);
+    const L = LOGD(t), a = ss((L - Math.log10(AU) + .5) / 1.2), b = ss((L - 3.6) / 1.3), g = ss((L - 5.3) / .85), c = ss((L - 7.2) / 1.6);
     let F = E.map((x, i) => x + (S[i] - x) * a);
-    F = F.map((x, i) => x + (M[i] - x) * b); F = F.map((x, i) => x + (S[i] - x) * c);
-    let v = mix(vEarth, vSol, ss((L + 7.6) / 3)); v = mix(v, vMW, ss((L + 1.5) / 4.5)); v = mix(v, vWeb, ss((L - 6) / 2.5));
-    return { F, logD: L + (PH ? .13 * ss((L - 4) / .6) * (1 - ss((L - 6) / 1)) : 0), yaw: Math.atan2(v[0], v[2]) + .025 * t, pitch: Math.asin(cl(v[1], -1, 1)) };
+    F = F.map((x, i) => x + (M[i] - x) * b); F = F.map((x, i) => x + (MID[i] - x) * g); F = F.map((x, i) => x + (S[i] - x) * c);
+    let v = mix(vEarth, vSol, ss((L + 7.6) / 3)); v = mix(v, vMW, ss((L + 1.5) / 4.5)); v = mix(v, vG, ss((L - 5.3) / .85)); v = mix(v, vWeb, ss((L - 7.3) / 1.8));
+    return { F, logD: L + (PH ? .2 * ss((L + 5) / 1) + .06 * ss((L - 5.4) / .7) * (1 - ss((L - 7) / 1.2)) : 0), yaw: Math.atan2(v[0], v[2]) + .018 * t, pitch: Math.asin(cl(v[1], -1, 1)) };
   };
   const step = async (t, o) => pg.evaluate(([o, ms]) => { window.__t = ms; deepfield.film(o); deepfield.step(ms); }, [o, 100000 + t * 1000]);
-  await pg.evaluate(() => { const c = deepfield.cam; c.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .09, innerWidth, innerHeight); c.updateProjectionMatrix(); });
   // warm up every scale so textures, galaxies and the web get built
-  for (const t of [0, 0, 3.2, 4.4, 5.9, 7.4, 8.4, 10.1, 11.6]) for (let k = 0; k < 8; k++) await step(t, state(t));
-  for (let k = 0; k < 30; k++) await step(0, state(0));
-  await pg.waitForTimeout(3000);
-  for (let k = 0; k < 25; k++) await step(0, state(0));
+  let w0 = Date.now(); for (const k of KEYS) for (let i = 0; i < 2; i++) { await step(k[0], state(k[0])); console.log('warm', k[0].toFixed(1), (Date.now() - w0) / 1000 | 0); }
+  for (let i = 0; i < 46; i++) { await step(i % 2 ? 0 : KEYS[4][0], state(i % 2 ? 0 : KEYS[4][0])); if ((await pg.evaluate(() => deepfield.ready())).heavy === 0) break; }
+  for (let i = 0; i < 8; i++) await step(0, state(0));
   console.log('ready', JSON.stringify(await pg.evaluate(() => deepfield.ready())));
   const mode = process.argv[2];
   if (mode === 'test') {
-    for (const t of process.argv.slice(3).map(Number)) { await step(t, state(t)); await step(t, state(t)); const t0 = Date.now(); await pg.screenshot({ path: `t_${t}.png` }); console.log(t, state(t).logD.toFixed(2), Date.now() - t0); }
+    for (const t of process.argv.slice(3).map(Number)) { await step(t, state(t)); await step(t, state(t)); const t0 = Date.now(); await pg.screenshot({ path: `t_${t}.png` }); if (t > 8.5 && t < 9) console.log(JSON.stringify(await pg.evaluate(() => ["milkyway", "andromeda", "triangulum"].map(i => { const o = deepfield.byId(i); return [i, Math.round(o.app), o.g.visible, !!o.disc, o.disc && +o.disc.material.opacity.toFixed(2), o.pm && +o.pm.uniforms.uOpacity.value.toFixed(3), o.rp.map(v => +v.toFixed(2))]; })))); console.log(t, DUR, state(t).logD.toFixed(2), Date.now() - t0); }
   } else {
-    fs.mkdirSync(OUT, { recursive: true }); const N = 288;
-    for (let f = 0; f < N; f++) { await step(f / 24, state(f / 24)); await pg.screenshot({ path: `${OUT}/${String(f).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 95 }); if (f % 24 === 0) console.log(f, new Date().toISOString()); }
+    fs.mkdirSync(OUT, { recursive: true }); const N = Math.round(DUR * 24); const F0 = +(process.env.F0 || 0);
+    for (let f = F0; f < Math.min(N, +(process.env.F1 || 1e9)); f++) { await step(f / 24, state(f / 24)); await pg.screenshot({ path: `${OUT}/${String(f).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 95 }); if (f % 24 === 0) console.log(f, new Date().toISOString()); }
     console.log('DONE');
   }
   await br.close();
