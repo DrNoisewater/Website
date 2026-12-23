@@ -45,7 +45,7 @@
 #show .pizzasim{--c:#cf2f1d;--t:#fff6e4;grid-column:span 5}
 .pizzasim .art{margin:18px 0 0 var(--pad);overflow:hidden;border-radius:18px 0 0 0}.pizzasim .art img{width:158%;height:158%;max-width:none;object-fit:cover;left:-29%;top:-24%}
 #show .uptime{--c:#1b1a5c;--t:#eef1ff;grid-column:span 7}
-.uptime .art{margin-top:6px;overflow:hidden}.uptime .art img{width:150%;max-width:none;height:auto;left:-25%;top:50%;translate:0 -52%;mix-blend-mode:lighten}
+.uptime .art{margin-top:6px;overflow:hidden}.uptime .art img{width:150%;max-width:none;height:auto;left:-25%;top:50%;translate:0 -52%;mix-blend-mode:lighten;clip-path:inset(21% 0 0 0)}
 #show .magnitude{--c:#f2efe4;--t:#14182b}
 .magnitude .art{margin-left:var(--pad);overflow:hidden;border-radius:18px 0 0 0;background:#050a1c}.magnitude .art img{height:172%;width:auto;max-width:none;left:50%;top:50%;translate:-43.5% -50%}
 #show .undertone{--c:#3b1147;--t:#ffeee2}
