@@ -1,7 +1,9 @@
 // 3D Sand for the stage: pour, dig, water, meteor, on the whole tank. 1800x1400 = viewport 900x700 at scale 2.
 // node sand.cjs <3DSand/web> <frame folder> [scale] [step]     (quick look: scale 0.5, step 6). Films are made with loop.sh.
+// FROM=95 TO=175 saves only those frames (by their real number), so four can run at once: 0-95, 95-175, 175-235, 235-276.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const [, , ROOT, OUT, SCALE = '2', STEP = '1'] = process.argv, N = 276;
+const [, , ROOT, OUT, SCALE = '2', STEP = '1'] = process.argv, N = +(process.env.N || 276);
+const FROM = +(process.env.FROM || 0), TO = +(process.env.TO || N);
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTS = String.raw`
 const L = (a, b, u) => a + (b - a) * Math.max(0, Math.min(1, u));
@@ -9,12 +11,12 @@ const E = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 window.at = (x, y) => ({ x: SX * x, y: SY * y, z: hAt(SX * x, SY * y) });
 const drag = (x, y) => { act = { hit: at(x, y), prev: act?.prev }; };
 const use = k => { endTool(); setGroup(TOOLS.find(g => g.o.some(o => o[0] === k)).k); setTool(k); };
-const heap = f => [.34 + .03 * Math.cos(f / 7), .5 + .04 * Math.sin(f / 7)];
+const heap = f => [.33 + .012 * Math.cos(f / 7), .5 + .016 * Math.sin(f / 7)];
 // the trench: from the heap, snaking to the far end
 const trench = u => [L(.3, .84, u), .5 + .2 * Math.sin(u * Math.PI * 1.6)];
 let ptr = [.34, .5], from = null;
 const glide = (f, a, b, to) => { if (f === a) from = [...ptr]; if (f >= a && f <= b) { const u = E((f - a) / (b - a)); ptr = [L(from[0], to[0], u), L(from[1], to[1], u)]; } };
-use('pour');
+use('pour'); setSand(6);
 window.act_ = f => {
   cam.az = cam.az2 = -1.34 + .0004 * f; cam.el = cam.el2 = .74; cam.z = cam.z2 = ZOOM; shift = shift2; base = base2;
   let down = 0;
@@ -29,7 +31,7 @@ window.act_ = f => {
   glide(f, 206, 218, [.62, .5]);
   if (f === 219) { startTool({ hit: at(.62, .5) }); down = 1; }
   if (f >= 219 && f < 224) down = 1;
-  return { ptr, down };
+  return { ptr, down, steps: f < 66 || (f >= 144 && f < 206) ? 3 : f % 4 === 3 ? 2 : 1 };
 };
 `;
 const ARROW = 'M0 0v34l8.5-7.8 5.8 13.6 6.5-2.7-5.8-13.3h12z';
@@ -37,6 +39,8 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
   const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     const p = await br.newPage({ viewport: { width: 900, height: 700 }, deviceScaleFactor: +SCALE }); p.on('pageerror', e => console.log('ERR', e.message));
+    // the same dice for every frame, so that parts filmed by different runs meet
+    await p.addInitScript(() => { let s = 1; window.seed = n => { s = (n + 2) * 7919 % 2147483647; for (let i = 0; i < 8; i++) s = (s * 16807) % 2147483647; }; seed(0); Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
     await p.goto(`http://127.0.0.1:${srv.address().port}/?test&dpr=${SCALE}`); await p.waitForFunction(() => window.__ready, null, { timeout: 120000 });
     await p.evaluate(ARROW => { document.body.classList.add('bare'); const u = document.querySelector('#unfull'); if (u) u.style.display = 'none'; touched = true;
       window.run = (n, draw) => { blind = !draw; for (let i = 0; i < n; i++) frame(1 / 30); };
@@ -51,11 +55,14 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
       buildTank('small'); setScene('flat'); setLight(.24); setSand(0); size(); frameTank(); base = base2;
     }, ARROW);
     await p.evaluate(([S, Z]) => eval(S.replace(/ZOOM/g, Z)), [ACTS, +(process.env.ZOOM || .92)]);
-    fs.mkdirSync(OUT, { recursive: true }); const t0 = Date.now(); let n = 0;
-    for (let f = 0; f < N; f++) {
-      const want = f % +STEP === 0;
-      const data = await p.evaluate(([f, want]) => { const s = act_(f); run(f % 4 === 3 ? 2 : 1, false); return want ? grab(s.ptr, s.down) : null; }, [f, want]);
-      if (data) fs.writeFileSync(path.join(OUT, String(n++).padStart(4, '0') + '.jpg'), Buffer.from(data, 'base64'));
+    for (let i = 0; i < 30; i++) await p.evaluate(i => { seed(1000 + i); act_(0); act = null; grab(ptr, false); }, i);
+    fs.mkdirSync(OUT, { recursive: true }); const t0 = Date.now();
+    for (let f = 0; f < TO; f++) {
+      const save = f >= FROM && f % +STEP === 0, draw = save || (f >= FROM - 6 && f < FROM);
+      const data = await p.evaluate(([f, draw]) => { seed(f); const s = act_(f); run(s.steps, false);
+        if (draw) return grab(s.ptr, s.down);
+        blind = true; dirty = 24; frame(1 / 240); return null; }, [f, draw]); // the same small step grab() takes
+      if (save) fs.writeFileSync(path.join(OUT, String(f / +STEP | 0).padStart(4, '0') + '.jpg'), Buffer.from(data, 'base64'));
       if (f % 24 === 0) console.log(f, (Date.now() - t0) / 1000 | 0);
     }
     console.log('DONE');
