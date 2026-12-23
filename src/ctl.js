@@ -7,18 +7,19 @@ window.Ctl = (() => {
   /* the arrow is a particle and its track */
   const DRAW = { go: '<circle cx="5" cy="16" r="2.3"/><path d="M11 16h15M18.500 8.500 26 16l-7.500 7.500"/>', get: '<path d="M16 5v14.500M9 13l7 7 7-7M6.500 26.500h19"/>', play: '<path class="solid" d="M11 6.500 25 16 11 25.500Z"/>', out: '<path d="M9.500 22.500 22.500 9.500M12 9h11v11"/>', code: '<path d="M11 9l-7 7 7 7M21 9l7 7-7 7"/>' };
   const ic = n => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${DRAW[n]}</svg>`, twin = n => ic(n) + ic(n);
-  const orb = (dir, label) => `<button type="button" class="orb" data-dir="${dir}" aria-label="${label}"><svg class="rim" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><circle class="arc" cx="40" cy="40" r="38" pathLength="1"/></svg><i>${twin('go')}</i></button>`;
+  const face = '<svg class="rim" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><circle class="arc" cx="40" cy="40" r="38" pathLength="1"/></svg><i>' + twin('go') + '</i>';
+  const orb = (dir, label) => `<button type="button" class="orb" data-dir="${dir}" aria-label="${label}">${face}</button>`;
 
   /* links that look like buttons get the right icon in a disc of their own */
-  const kind = a => { const h = a.getAttribute('href'); return h[0] === '#' ? (h === '#top' ? 'up' : 'down') : /releases/.test(h) ? 'get' : /github\.io/.test(h) ? 'play' : /github\.com\/[^/]+\/./.test(h) ? 'code' : 'out'; };
-  const dress = root => root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(k === 'up' || k === 'down' ? 'go' : k)); d.dataset.dir = k; a.append(d); });
+  const kind = a => { const h = a.getAttribute('href'); return h[0] === '#' ? (h === '#top' ? 'up' : 'down') : /^[\w-]+\.html/.test(h) ? 'right' : /releases/.test(h) ? 'get' : /github\.io/.test(h) ? 'play' : /github\.com\/[^/]+\/./.test(h) ? 'code' : 'out'; };
+  const dress = root => { root.querySelectorAll('a.orb:empty').forEach(a => { a.innerHTML = face; }); root.querySelectorAll('#menu .disc:empty, .next .disc:empty, .card .disc:empty').forEach(d => { d.innerHTML = twin('go'); }); root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(/up|down|right/.test(k) ? 'go' : k)); d.dataset.dir = k; a.append(d); }); };
 
   /* the bead: once round the rim for every press */
   const lap = b => { if (still || !b) return; b.classList.remove('lap'); void b.offsetWidth; b.classList.add('lap'); clearTimeout(b._lap); b._lap = setTimeout(() => b.classList.remove('lap'), 900); };
-  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, .playit, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .tools h4 a, .tools .tap';
+  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, .playit, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .next, .card, .tools h4 a, .tools .tap';
   addEventListener('pointerdown', e => lap(e.target.closest?.(ROUND)), { passive: true });
   addEventListener('click', e => { if (!e.detail) lap(e.target.closest?.(ROUND)); });
-  addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.orb, .go a, #found a, .tools h4 a, #open'); if (b && !b.contains(e.relatedTarget)) lap(b); }, { passive: true });
+  addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.orb, .go a, #found a, .tools h4 a, #open, .next, .card'); if (b && !b.contains(e.relatedTarget)) lap(b); }, { passive: true });
 
   /* a row of choices: one plate slides to whichever is picked */
   const rail = (box, attr) => { const track = el('i', 'track'), plate = el('i', 'puck'); track.setAttribute('aria-hidden', 'true'); plate.setAttribute('aria-hidden', 'true'); box.classList.add('rail'); box.prepend(track, plate); let had = false;

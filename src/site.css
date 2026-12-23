@@ -1,10 +1,11 @@
-/* Noisewater Labs. Each app gets a stage in its own colour, then calm paper to read on.
+/* Noisewater Labs. What every page shares. Each app has a page: a stage in its own colour, then calm paper to read on.
+   The front page's own looks are in home.css, Stagehand's in stagehand.css.
    Particles only ever fly over stages and pictures, never behind text. */
 @font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--slate:#0c0e11;--gold:#f2b928;--bone:#f4f3ee;--green:#1fc98a;--gut:max(18px,5vw);--bar:60px;--show:Lexend,"Trebuchet MS",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 58px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--slate);color:#14161a;font:400 18px/1.6 Atkinson,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video,canvas{display:block;max-width:100%}img{height:auto}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
@@ -28,9 +29,36 @@ h1,h2,h3,h4,p,figure,ul,dl,dd{margin:0;padding:0}
 #open{display:none!important}
 @media(max-width:1180px){#bar nav{display:none!important}#open{display:flex!important}}
 
+/* ---------- pages ---------- */
+body:not([data-page=index]){padding-top:var(--bar)}
+main>section:first-child{position:relative}
+.floor{position:absolute;inset:0 0 auto;z-index:0;height:min(100%,calc(100svh - var(--bar) - var(--sub,0px)));background:var(--bg);pointer-events:none}
+/* going from one page to another: the card you tapped grows into the next page's stage (grow.js picks which) */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+#bar{view-transition-name:bar}
+::view-transition-group(floor){animation-duration:.52s;animation-timing-function:cubic-bezier(.6,0,.15,1);overflow:clip}
+::view-transition-old(floor),::view-transition-new(floor){width:100%;height:100%;object-fit:cover;object-position:left top}
+::view-transition-old(floor){animation-duration:.2s}::view-transition-new(floor){animation-duration:.3s;animation-delay:.05s}
+::view-transition-new(words){animation:words .4s .34s cubic-bezier(.2,.8,.2,1) both}@keyframes words{from{opacity:0;transform:translateY(22px)}}
+::view-transition-group(root){animation-duration:.3s}
+/* the chapters of a big app, always in reach under the top bar */
+[data-area]{--sub:58px}
+#chapters{position:sticky;top:var(--bar);z-index:8;height:var(--sub);background:#1a0a04;color:#fff4ea}
+#chapters .in{display:flex;align-items:center;gap:18px;height:100%}
+#chapters b{font:800 20px/1 var(--show);letter-spacing:-.04em}
+#chapters .stops{margin-left:-6px;padding:0 6px;height:100%;align-items:center}#chapters .track{display:none}#chapters .puck{top:8px;bottom:8px;background:#f4591f}
+#chapters a{display:flex;align-items:center;min-height:44px;padding:0 17px;font:600 17px/1 var(--show);letter-spacing:-.015em;text-decoration:none;white-space:nowrap}#chapters a[aria-current]{color:#1a0a04;font-weight:700}
+@media(hover:hover){#chapters a:not([aria-current]):hover{background:#fff4ea1c}}
+@media(max-width:700px){[data-area]{--sub:54px}#chapters b{display:none}#chapters .stops{margin-inline:calc(var(--gut)*-1);padding-inline:calc(var(--gut) - 6px)}#chapters a{padding:0 14px;font-size:16px}}
+/* the way on, at the end of every app */
+.next{display:block;background:var(--c);color:#0c0e11;text-decoration:none;--bead:#0c0e11}
+.next .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:center;align-content:center;min-height:min(46svh,400px);padding-block:44px}
+.next small{font:700 18px/1.3 var(--show);letter-spacing:-.015em}.next strong{grid-column:1;font:800 clamp(46px,8vw,116px)/.96 var(--show);letter-spacing:-.055em;margin-left:-.04em}.next .in>span{grid-column:1;font-size:clamp(18px,1.700vw,22px);font-weight:500}
+.next .disc{grid-column:2;grid-row:1/4;width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px);padding:clamp(18px,2.400vw,34px);background:#0c0e11;color:var(--c);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}@media(hover:hover){.next:hover .disc{scale:1.07}}
+
 /* ---------- stages ---------- */
 section,footer{background:var(--bg);color:var(--ink)}
-.stage{min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(20px,4vw,64px);align-items:center;padding-block:24px 40px}
+.stage{min-height:calc(100vh - var(--bar) - var(--sub,0px));min-height:calc(100svh - var(--bar) - var(--sub,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(20px,4vw,64px);align-items:center;padding-block:24px 40px}
 .spec{height:min(74svh,680px);cursor:grab;touch-action:pan-y;border-radius:20px;outline-offset:-6px;-webkit-user-select:none;user-select:none}
 .spec:active{cursor:grabbing}
 .stage h2{font:800 clamp(52px,7.4vw,112px)/.94 var(--show);letter-spacing:-.055em;margin-left:-.04em;overflow-wrap:normal}
@@ -124,7 +152,7 @@ figcaption{font-size:17px;line-height:1.5;margin-top:14px;max-width:42em}
 @media(max-width:820px){.hello{grid-template-columns:minmax(0,1fr);gap:12px}#top .in{padding-bottom:18px;gap:8px}#top h1{font-size:clamp(34px,11vw,72px);white-space:nowrap}#top .lede{font-size:17px;line-height:1.4;margin-top:8px}.start{font-size:17px;margin-bottom:8px}.apps{gap:8px}#ready small{font-size:15px}#ring{min-height:200px}.apps a{font-size:14px;gap:5px}.apps b{height:50px}#found{width:100%}#found .tile{display:none}#found strong{flex:1}}
 
 /* ---------- each app ---------- */
-#stagehand{--bg:#f4591f;--ink:#1a0a04;--paper:#fff8f2}
+.sh{--bg:#f4591f;--ink:#1a0a04;--paper:#fff8f2}
 #deepfield{--bg:#05070f;--ink:#eef2ff;--paper:#0d1325;--type:#eef2ff}
 #gamenight{--bg:#0f5a42;--ink:#fff6e2;--paper:#fffdf6}
 #pizzasim{--bg:#cf2f1d;--ink:#fff6e4;--paper:#fff9ee}

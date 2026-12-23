@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[[title]]</title>
+<meta name="claude:search" content="[[search]]">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="[[about]]">
+<meta name="theme-color" content="#0c0e11">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+[[styles]]
+<script>
+[[moved]]document.documentElement.classList.add('js');
+try{if([[quiet]]sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)document.documentElement.classList.add('seen')}catch(e){}
+</script>
+<script src="grow.js"></script>
+</head>
+<body data-page="[[page]]" data-app="[[app]]"[[area]]>
+[[splash]]<canvas id="grains" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"><i></i><b></b></div>
+
+<header id="bar">
+  <a class="home" href="index.html"><img src="img/icon.png" alt="" width="36" height="36">Noisewater Labs</a>
+  <nav aria-label="Apps">[[nav]]</nav>
+  <button type="button" id="open" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Menu</span></button>
+  <div id="path" aria-hidden="true"><s></s><i></i></div>
+</header>
+<div id="menu" hidden>[[menu]]</div>
+[[dock]]
+[[chapters]]<main>
+[[main]]
+</main>
+[[next]]
+<footer id="end">
+  <div class="in">
+    [[foot]]
+    <small>[[credits]]</small>
+  </div>
+</footer>
+
+[[scripts]]
+</body>
+</html>
