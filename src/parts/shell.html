@@ -15,6 +15,7 @@
 try{if([[quiet]]sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)document.documentElement.classList.add('seen')}catch(e){}
 </script>
 <script src="grow.js"></script>
+<link rel="expect" href="#end" blocking="render">
 </head>
 <body data-page="[[page]]" data-app="[[app]]"[[area]]>
 [[splash]]<canvas id="grains" aria-hidden="true"></canvas>

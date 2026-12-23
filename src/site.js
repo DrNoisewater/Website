@@ -10,7 +10,6 @@
   $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = `<small>${i + 1}</small>${b.dataset.el}`; b.setAttribute('aria-hidden', 'true'); });
 
   /* ---------- top bar and menu: the build writes them, this makes them move ---------- */
-  on('#apps', box => { box.innerHTML = APPS.filter(a => LOOK[a.id]).map(a => `<a href="${a.id}.html" data-grow style="--c:${a.color}"><b>${a.symbol}</b><span>${a.name}</span></a>`).join(''); });
   const nav = $('#bar nav'), menu = $('#menu'), opener = $('#open'), dock = $('#dock');
   if (mine) nav.style.setProperty('--c', mine.color);
   C.rail(nav, 'aria-current'); on('#chapters .stops', b => C.rail(b, 'aria-current')); C.dress(document); $$('.rx i').forEach(i => { if (i.textContent === '→') i.innerHTML = C.ic('go'); });
