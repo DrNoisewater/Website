@@ -5,10 +5,10 @@
 button,a{-webkit-tap-highlight-color:transparent}
 
 /* the bead that runs round the rim */
-.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,.tools .tap::after,#menu a::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
+.orb::after,.go a::after,#found a::after,#found button::after,#mixplay::after,.playit span::after,#open::after,#dock .here::after,.solo::after,.rm-btn::after,.rm-home::after,.ways button::after,.tools .tap::after,#menu a::after,.next .disc::after,.card .disc::after{content:"";position:absolute;inset:-5px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;
   background:conic-gradient(from var(--turnto),#0000 0 55%,color-mix(in srgb,var(--bead,#f2b928) 40%,#0000) 72%,var(--bead,#f2b928) 92%,var(--spark,#fff) 99%,#0000);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.lap::after,.playit.lap span::after{animation:lap .85s cubic-bezier(.3,.1,.25,1)}
+.lap::after,.playit.lap span::after,.next.lap .disc::after,.card.lap .disc::after{animation:lap .85s cubic-bezier(.3,.1,.25,1)}
 @keyframes lap{0%{--turnto:0deg;opacity:1}75%{opacity:1}100%{--turnto:400deg;opacity:0}}
 .paper{--bead:var(--bg);--spark:var(--gold)}#deepfield .paper,.mixer,.song{--bead:#ff8a4f;--spark:#fff}#deepfield .paper{--bead:#8fb4ff}#magnitude .paper{--bead:#d63a25}#fengshui .paper{--bead:#a63c22}
 .stage{--bead:var(--ink);--spark:var(--ink)}
@@ -19,11 +19,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .lap>i .ic:first-of-type,.lap>.disc .ic:first-of-type{animation:off .5s cubic-bezier(.6,0,.2,1)}.lap>i .ic:last-of-type,.lap>.disc .ic:last-of-type{animation:on .5s cubic-bezier(.6,0,.2,1)}
 @keyframes off{to{transform:translateX(170%)}}@keyframes on{from{transform:translateX(-170%)}to{transform:none}}
 [data-dir=left]>i{rotate:180deg}[data-dir=up]>i,.disc[data-dir=up]{rotate:-90deg}[data-dir=down]>i,.disc[data-dir=down]{rotate:90deg}
-.disc[data-dir=get]{rotate:0deg}.disc[data-dir=get] .ic:last-child{transform:translateY(-170%)}.lap>.disc[data-dir=get] .ic:first-of-type{animation-name:offd}.lap>.disc[data-dir=get] .ic:last-of-type{animation-name:ond}
+.disc[data-dir=left]{rotate:180deg}.disc[data-dir=get]{rotate:0deg}.disc[data-dir=get] .ic:last-child{transform:translateY(-170%)}.lap>.disc[data-dir=get] .ic:first-of-type{animation-name:offd}.lap>.disc[data-dir=get] .ic:last-of-type{animation-name:ond}
 @keyframes offd{to{transform:translateY(170%)}}@keyframes ond{from{transform:translateY(-170%)}to{transform:none}}
 
 /* a round arrow. Its rim fills as you get closer to the end */
-.orb{--core:var(--bg);--mark:var(--ink);position:relative;flex:none;width:76px;height:76px;padding:9px;border:0;border-radius:50%;background:none;color:var(--mark);touch-action:manipulation}
+.orb{--core:var(--bg);--mark:var(--ink);position:relative;display:block;flex:none;width:76px;height:76px;padding:9px;border:0;border-radius:50%;background:none;color:var(--mark);touch-action:manipulation}
 .orb::after{inset:-1px;padding:4px}
 .orb i{width:100%;height:100%;padding:15px;background:var(--core);transition:scale .3s cubic-bezier(.3,1.7,.5,1),opacity .25s}
 .orb .rim{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2.5;stroke:color-mix(in srgb,var(--rim,var(--core)) 24%,#0000);rotate:-90deg}
@@ -95,7 +95,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 #menu a[data-here] .disc{background:#0c0e11}#menu a[data-here] .disc .ic{display:none}#menu a[data-here] .disc::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--c) 60%);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 35%,#0000)}
 @media(min-width:700px){#menu{grid-template-columns:1fr 1fr;padding-inline:var(--gut)}}
 
-/* the dock: on phones, the app you're in with the one before and the one after either side */
+/* the dock: on phones, the page you're on, with the one before and the one after either side */
 #dock{position:fixed;z-index:8;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),440px);height:72px;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:0 5px;border-radius:99px;background:#0c0e11;color:var(--bone);box-shadow:0 0 0 1.500px #ffffff24,0 14px 34px -10px #000c;transition:transform .5s cubic-bezier(.25,1.2,.4,1),visibility 0s}
 #dock.away{transform:translateY(130px);visibility:hidden;transition:transform .35s cubic-bezier(.5,0,.8,.4),visibility 0s .35s}
 #dock .orb{--core:var(--c);--mark:#0c0e11;--rim:var(--c);--bead:#fff;width:62px;height:62px;padding:7px}#dock .orb i{padding:12px;transition:background .4s,scale .3s cubic-bezier(.3,1.7,.5,1)}#dock .arc{transition:stroke .4s}

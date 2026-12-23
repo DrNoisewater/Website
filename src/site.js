@@ -4,51 +4,38 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { } } };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
-  /* ---------- the apps with a stage of their own: name, symbol, colour, two track colours, glow ---------- */
-  const APPS = [
-    ['stagehand', 'Stagehand', 'Sh', '#ff7a45', 'Learn to play and sing', '#ffe9c4', '#2a0f05', 0],
-    ['deepfield', 'Deepfield', 'Df', '#8fb4ff', 'Fly through the known universe', '#8fb4ff', '#ffe3b0', .7],
-    ['gamenight', 'Game Night', 'Gn', '#4fc08d', `${window.GAMECOUNT} party games on the TV`, '#ffe9b8', '#f1b94a', 0],
-    ['pizzasim', 'Pizza SIM', 'Pz', '#ff6a55', 'Run a pizza shop', '#ffd257', '#fff1d6', 0],
-    ['uptime', 'Uptime', 'Up', '#8b8cff', 'From a closet to a data center', '#6ff0c2', '#a9b4ff', .4],
-    ['magnitude', 'Magnitude', 'Mg', '#f4c95d', 'The size of everything', '#d63a25', '#1d4db0', 0],
-    ['undertone', 'Undertone', 'Ut', '#f09a5c', 'Talk, and it types', '#f09a5c', '#c47bff', .5],
-    ['fengshui', 'FengShui', 'Fg', '#e7d9c3', 'Try layouts before you move a thing', '#a63c22', '#4d6b4f', 0]];
-  const PLACES = [...APPS, ['tools', 'Tools', '8', '#1fc98a', 'Eight small tools for PC and home'], ['first', 'First projects', '1', '#f4f3ee', 'Eight classics from the early days'], ['table', 'All projects', String(T.length), '#f2b928', 'Everything, in the order it was made']];
+  /* ---------- the apps: who they are is in projects.json; here are the two track colours and the glow of their particles ---------- */
+  const LOOK = { stagehand: ['#ffe9c4', '#2a0f05', 0], deepfield: ['#8fb4ff', '#ffe3b0', .7], gamenight: ['#ffe9b8', '#f1b94a', 0], pizzasim: ['#ffd257', '#fff1d6', 0], uptime: ['#6ff0c2', '#a9b4ff', .4], magnitude: ['#d63a25', '#1d4db0', 0], undertone: ['#f09a5c', '#c47bff', .5], fengshui: ['#a63c22', '#4d6b4f', 0] };
+  const APPS = window.APPS, me = document.body.dataset, mine = APPS.find(a => a.id === me.app), on = (q, f) => { const el = $(q); if (el) f(el); };
   $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = `<small>${i + 1}</small>${b.dataset.el}`; b.setAttribute('aria-hidden', 'true'); });
 
-  /* ---------- top bar ---------- */
-  $('#apps').innerHTML = APPS.map(p => `<a href="#${p[0]}" style="--c:${p[3]}"><b>${p[2]}</b><span>${p[1]}</span></a>`).join('');
-  const nav = $('#bar nav'), menu = $('#menu'), opener = $('#open');
-  nav.innerHTML = PLACES.filter(p => p[0] !== 'first').map(p => `<a href="#${p[0]}">${p[1]}</a>`).join('');
-  menu.innerHTML = PLACES.map((p, i) => `<a href="#${p[0]}" style="--c:${p[3]};--i:${i}"><b aria-hidden="true">${p[2]}</b><span><strong>${p[1]}</strong><span>${p[4]}</span></span><i class="disc">${C.twin('go')}</i></a>`).join('');
-  C.rail(nav, 'aria-current'); C.dress(document); $$('.rx i').forEach(i => { if (i.textContent === '→') i.innerHTML = C.ic('go'); });
-  const toggle = open => { menu.hidden = !open; opener.setAttribute('aria-expanded', open); $('span', opener).textContent = open ? 'Close' : 'Menu'; root.style.overflow = open ? 'hidden' : ''; where(true); };
+  /* ---------- top bar and menu: the build writes them, this makes them move ---------- */
+  const nav = $('#bar nav'), menu = $('#menu'), opener = $('#open'), dock = $('#dock');
+  if (mine) nav.style.setProperty('--c', mine.color);
+  C.rail(nav, 'aria-current'); on('#chapters .stops', b => C.rail(b, 'aria-current')); C.dress(document); $$('.rx i').forEach(i => { if (i.textContent === '→') i.innerHTML = C.ic('go'); });
+  on('#chapters [aria-current]', a => { const b = a.parentNode; b.scrollLeft = a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; });
+  const toggle = open => { menu.hidden = !open; opener.setAttribute('aria-expanded', open); $('span', opener).textContent = open ? 'Close' : 'Menu'; root.style.overflow = open ? 'hidden' : ''; where(); };
   opener.onclick = () => toggle(menu.hidden); menu.onclick = e => { if (e.target.closest('a')) toggle(false); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); opener.focus(); } });
+  addEventListener('pageshow', e => { if (e.persisted && !menu.hidden) toggle(false); });
 
-  /* ---------- where you are: the bead along the top bar, the plate on the names, and the dock on phones ---------- */
-  const dock = $('#dock'), STOPS = [['top', 'The top', 'Nw', '#f2b928'], ...PLACES];
-  dock.innerHTML = C.orb('up', 'Previous app') + '<button type="button" class="here" aria-label="Open the menu"><b class="sq"></b><b class="nm"></b><i class="way"><i></i></i></button>' + C.orb('down', 'Next app');
-  const [dUp, dDown] = $$('.orb', dock), dName = $('.nm', dock), dWay = $('.way i', dock), dSq = $('.sq', dock), pathLine = $('#path s'), pathBead = $('#path i'); let spot = -1, px = 0, pRun = false;
+  /* ---------- how far down the page you are: the bead along the top bar, and the dock on phones ---------- */
+  const dWay = dock && $('.way i', dock), dNext = dock && $('.orb[data-dir=right]', dock), pathLine = $('#path s'), pathBead = $('#path i'), foot = $('.onward') || $('#end'); let px = 0, pRun = false;
   const slide = () => { const goal = Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)), v = goal - px; px += still ? v : v * .16; const s = 1 + Math.min(9, Math.abs(v) * 26); pathLine.style.transform = `scaleX(${px})`; pathBead.style.transform = `translateX(${px * root.clientWidth}px) scaleX(${s})`; if (Math.abs(goal - px) > .0004) requestAnimationFrame(slide); else pRun = false; };
-  function where(force) { const H = innerHeight, tops = STOPS.map(p => $('#' + p[0]).getBoundingClientRect().top); let i = 0; tops.forEach((t, k) => { if (t < H * .5) i = k; });
-    if (!pRun) { pRun = true; requestAnimationFrame(slide); }
-    const end = (tops[i + 1] ?? $('#end').getBoundingClientRect().top) - H * .5, len = end - (tops[i] - H * .5), way = Math.max(0, Math.min(1, 1 - end / len)); dWay.style.transform = `scaleX(${way})`; dDown.style.setProperty('--arc', way); 
-    if (i !== spot) { const p = STOPS[i], was = spot; spot = i; $$('a', nav).forEach(a => a.hash === '#' + p[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); $$('a', menu).forEach(a => a.toggleAttribute('data-here', a.hash === '#' + p[0]));
-      dock.style.setProperty('--c', p[3]); nav.style.setProperty('--c', p[3]); dSq.textContent = p[2]; dName.innerHTML = `<span>${p[1]}</span>`; dName.className = 'nm ' + (i > was ? 'up' : 'dn'); }
-    /* the dock stays out of the way at the very top, over the table (which has its own card there) and while the menu is open */
-    dock.classList.toggle('away', !menu.hidden || (i === 0 && scrollY < H * .35) || i === STOPS.length - 1); }
-  addEventListener('scroll', () => where(), { passive: true }); addEventListener('resize', () => where()); 
-  dUp.onclick = () => { const el = $('#' + STOPS[spot][0]), inside = el.getBoundingClientRect().top < -innerHeight * .3; jump(STOPS[Math.max(0, spot - (inside ? 0 : 1))][0]); }; dDown.onclick = () => jump(STOPS[Math.min(STOPS.length - 1, spot + 1)][0]); $('.here', dock).onclick = () => toggle(true);
+  function where() { if (!pRun) { pRun = true; requestAnimationFrame(slide); } if (!dock) return;
+    const left = foot.getBoundingClientRect().top - innerHeight, way = Math.max(0, Math.min(1, scrollY / Math.max(1, scrollY + left))); dWay.style.transform = `scaleX(${way})`; dNext.style.setProperty('--arc', way);
+    /* the dock stays away at the very top, and gets out of the way of the menu and of the big "next" link at the end */
+    dock.classList.toggle('away', !menu.hidden || scrollY < innerHeight * .2 || left < -90); }
+  addEventListener('scroll', where, { passive: true }); addEventListener('resize', where); if (dock) $('.here', dock).onclick = () => toggle(true);
 
   /* ---------- links inside the page land exactly on the thing, and light it up ---------- */
-  const land = (el, how) => { const r = el.getBoundingClientRect(), H = innerHeight, card = !el.matches('section, footer'), top = r.top + scrollY - (card ? Math.max(76, 60 + (H - 60 - r.height) / 2) : el.id === 'top' ? 0 : 60); scrollTo({ top: Math.max(0, top), behavior: how }); return top; };
-  const jump = id => { const el = document.getElementById(id); if (!el) return false; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 3; let mine = true; const stop = () => { mine = false; }; for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
-    land(el, far || still ? 'instant' : 'smooth'); if (far) for (const t of [120, 400, 900]) setTimeout(() => mine && land(el, 'instant'), t);
+  const land = (el, how) => { const r = el.getBoundingClientRect(), H = innerHeight, bar = 60 + ($('#chapters')?.offsetHeight || 0), card = !el.matches('section, footer'), top = r.top + scrollY - (card ? Math.max(bar + 16, bar + (H - bar - r.height) / 2) : el.id === 'top' ? 0 : bar); scrollTo({ top: Math.max(0, top), behavior: how }); return top; };
+  const jump = id => { const el = document.getElementById(id); if (!el) return false; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 3; let ours = true; const stop = () => { ours = false; }; for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
+    land(el, far || still ? 'instant' : 'smooth'); if (far) for (const t of [120, 400, 900]) setTimeout(() => ours && land(el, 'instant'), t);
     if (!el.matches('section, footer')) { el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 3200); } history.replaceState(null, '', '#' + id); return true; };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.metaKey && !e.ctrlKey && jump(a.hash.slice(1))) { e.preventDefault(); if (!menu.hidden) toggle(false); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'), page = u => u.pathname.replace(/index\.html$/, ''); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.host !== location.host || page(a) !== page(location)) return;
+    if (!menu.hidden) toggle(false); if (!a.hash) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); else if (!jump(a.hash.slice(1))) return; e.preventDefault(); });
 
-  where();
+  where(); if (location.hash.length > 1) document.fonts.ready.then(() => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch { } jump(id); });
 
   /* ---------- pictures: all of them are the real apps running ---------- */
   const dim = n => window.SIZES[n] ? ` width="${window.SIZES[n][0]}" height="${window.SIZES[n][1]}"` : '';
@@ -66,10 +53,10 @@
     /* on a phone you can also swipe the picture */
     let sx = null, sy; const fig = $('figure', box); fig.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     fig.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx; sx = null; if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(t.clientY - sy) * 1.6) return; $$('[role=tab]', box)[(at + (dx < 0 ? 1 : -1) + list.length) % list.length].click(); }, { passive: true }); });
-  $('#games').innerHTML = window.GAMES.map(g => `<div><h4>${esc(g.name)}<span>${g.list.length}</span></h4><ul>${g.list.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('');
+  on('#games', box => { box.innerHTML = window.GAMES.map(g => `<div><h4>${esc(g.name)}<span>${g.list.length}</span></h4><ul>${g.list.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join(''); });
 
   /* ---------- silent films play only while you can see them ---------- */
-  const films = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); } else v.pause(); if (still) v.controls = true; }), { rootMargin: '10% 0px' });
+  const films = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; v.play().catch(() => { v.controls = !v.closest('a'); }); } else v.pause(); if (still) v.controls = !v.closest('a'); /* never controls inside a link */ }), { rootMargin: '10% 0px' });
   $$('video.loop').forEach(v => films.observe(v));
 
   /* ---------- one song, three ways: three films of the same song, kept on the same second ---------- */
@@ -89,7 +76,7 @@
 old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (on) start(); }); });
     for (const v of Object.values(vids)) { v.addEventListener('ended', () => { if (v !== vids[way]) return; on = false; v.currentTime = 0; paint(); }); v.addEventListener('timeupdate', () => { if (v === vids[way]) line.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); }
     new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) { on = false; vids[way].pause(); paint(); } }).observe(box); paint(); };
-  player($('#song'), window.SONG, 'guitar'); player($('#vr'), window.SONG, 'vr'); player($('#levels'), window.SONG, 'expert'); C.rail($('#levels .sets'), 'aria-selected');
+  on('#song', b => player(b, window.SONG, 'guitar')); on('#vr', b => player(b, window.SONG, 'vr')); on('#levels', b => { player(b, window.SONG, 'expert'); C.rail($('.sets', b), 'aria-selected'); });
 
   /* ---------- the pedal wall ---------- */
   const pedals = ['quack', 'gremlin', 'blorp', 'haunt', 'invader', 'croak', 'caterwaul', 'saturn', 'confetti', 'phoenix', 'fossil', 'bifrost', 'charmer', 'eventhorizon', 'gobble', 'kitsune', 'boing', 'glitchcraft', 'slug', 'raijin', 'blender', 'olympus', 'howlback', 'icarus', 'parasite', 'selene', 'fenrir', 'anansi', 'carousel', 'nothing'];
@@ -100,23 +87,23 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
     addEventListener('nw-sound', e => { if (e.detail !== wall) { sound.pause(); rest(); } });
     wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.p === 'nothing') return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); window.dispatchEvent(new CustomEvent('nw-sound', { detail: wall }));
       rest(); live = b; b.classList.add('live'); sound.src = `audio/pedals/${b.dataset.p}.mp3`; sound.play().catch(() => { if (live === b && sound.paused) rest(); }); }); };
-  stomp($('#known'), 'gear', Object.entries(known)); stomp($('#wall'), 'lab', pedals.map(p => [p, p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1)]));
+  on('#known', b => stomp(b, 'gear', Object.entries(known))); on('#wall', b => stomp(b, 'lab', pedals.map(p => [p, p === 'eventhorizon' ? 'Event Horizon' : p[0].toUpperCase() + p.slice(1)])));
 
   /* ---------- particles: objects on stages, then pictures landing pixel by pixel ---------- */
-  const specs = $$('.spec').map(el => { const a = APPS.find(x => x[0] === el.closest('section').id); return { el, id: el.dataset.g, o: { ca: rgb(a[5]), cb: rgb(a[6]), glow: a[7] } }; });
-  const ring = $('#ring'), hero = { el: ring, id: 'lab', o: { ca: [1, .82, .36], cb: [.95, .97, 1], glow: .6 } };
+  const specs = $$('.spec').map(el => { const a = LOOK[el.closest('[data-app]').dataset.app]; return { el, id: el.dataset.g, o: { ca: rgb(a[0]), cb: rgb(a[1]), glow: a[2] } }; });
+  const ring = $('#ring'), hero = ring && { el: ring, id: 'lab', o: { ca: [1, .82, .36], cb: [.95, .97, 1], glow: .6 } };
   const boom = ([x, y]) => { const f = $('#flash'), [px, py] = G.toPx([x, y]); f.style.transform = `translate(${px}px,${py}px)`; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
-  let intro = false, making = null;
+  const all = hero ? [...specs, hero] : specs; let intro = false, making = null;
   const reveal = m => { if (!m) return; m.classList.remove('wait'); m.dataset.done = 1; if (making === m) making = null; };
   const over = y => { $('#grains').style.zIndex = y ? 3 : ''; };
   /* build a picture out of particles, then let the real one take over */
-  function build(m) { if (!G || still || intro) return reveal(m); if (making && making !== m) reveal(making); making = m; m.classList.add('wait'); over(true); const id = 'screen:' + m.dataset.src, a = APPS.find(x => x[0] === m.closest('section').id);
-    G.show(id, m, { again: true, ca: rgb(a[5]), cb: rgb(a[3]), glow: 0, done() { if (making !== m) return; reveal(m); setTimeout(() => { if (G.current?.el === m) { G.hide(); setTimeout(() => { G.drop(id); if (!making) over(false); }, 400); } ask(); }, 380); } });
+  function build(m) { if (!G || still || intro) return reveal(m); if (making && making !== m) reveal(making); making = m; m.classList.add('wait'); over(true); const id = 'screen:' + m.dataset.src, ca = rgb(LOOK[me.app]?.[0] || '#f2b928'), cb = rgb(mine?.color || '#f4f3ee');
+    G.show(id, m, { again: true, ca, cb, glow: 0, done() { if (making !== m) return; reveal(m); setTimeout(() => { if (G.current?.el === m) { G.hide(); setTimeout(() => { G.drop(id); if (!making) over(false); }, 400); } ask(); }, 380); } });
     clearTimeout(m._t); m._t = setTimeout(() => reveal(m), 3200); }
   const mats = $$('.mat[data-src]').filter(m => !m.closest('#fengshui'));
   const pick = () => { const H = innerHeight; let best = null, bv = 0;
     if (!G || intro) return;
-    for (const s of [hero, ...specs]) { const r = s.el.getBoundingClientRect(), v = Math.max(0, Math.min(H, r.bottom) - Math.max(60, r.top)) / Math.min(r.height, H - 60); if (v > bv) { bv = v; best = s; } if (r.top < H * 2 && r.bottom > -H) G.load(s.id).catch(() => { }); }
+    for (const s of all) { const r = s.el.getBoundingClientRect(), v = Math.max(0, Math.min(H, r.bottom) - Math.max(60, r.top)) / Math.min(r.height, H - 60); if (v > bv) { bv = v; best = s; } if (r.top < H * 2 && r.bottom > -H) G.load(s.id).catch(() => { }); }
     if (!still) for (const m of mats) { if (m.dataset.done) continue; const r = m.getBoundingClientRect(); if (r.bottom < 0) { reveal(m); continue; }
       if (r.top > H * .96 && r.top < H * 1.5) { m.classList.add('wait'); G.load('screen:' + m.dataset.src).catch(() => reveal(m)); }
       else if (r.top < H && Math.min(H, r.bottom) - Math.max(0, r.top) > Math.min(r.height, H) * .34 && making !== m && !(best && bv > .6)) return m.classList.contains('wait') ? build(m) : reveal(m); }
@@ -127,7 +114,7 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 
   /* tap an object to smash it, drag to turn it */
-  if (G) for (const s of [...specs, hero]) { const el = s.el; if (s !== hero) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Smash the ${el.dataset.n}`); el.title = 'Tap to smash, drag to turn'; }
+  if (G) for (const s of all) { const el = s.el; if (s !== hero) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Smash the ${el.dataset.n}`); el.title = 'Tap to smash, drag to turn'; }
     let x = null, moved = 0, v = 0; const again = () => { if (!still && !G.busy) { const c = G.current; if (c && c.el === el && s !== hero) G.show(s.id, el, { ...s.o, again: true, pace: 'tap' }); } };
     el.addEventListener('pointerdown', e => { x = e.clientX; moved = 0; v = 0; G.st.held = true; el.setPointerCapture?.(e.pointerId); });
     el.addEventListener('pointermove', e => { if (x === null) return; const d = e.clientX - x; x = e.clientX; moved += Math.abs(d); v = d; G.turn(d * .011); });
@@ -136,9 +123,9 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
 
   /* ---------- the collider: a toy, never the only way to see something ---------- */
   const lab = { now: null };
-  { const btn = $('#smash'), ready = $('#ready'), card = $('#found'), top = $('#top'), own = { Sh: 'skull', Df: 'galaxy', Gn: 'dice', Pz: 'pizza', Up: 'racks', Mg: 'orbital', Ut: 'voice', Fg: 'room' }; let bag = [];
+  if (ring) { const btn = $('#smash'), ready = $('#ready'), card = $('#found'), top = $('#top'), own = { Sh: 'skull', Df: 'galaxy', Gn: 'dice', Pz: 'pizza', Up: 'racks', Mg: 'orbital', Ut: 'voice', Fg: 'room' }; let bag = [];
     const draw = () => { if (!bag.length) { bag = T.map(e => [Math.random() - (own[e.s] ? .35 : 0), e]).sort((a, b) => b[0] - a[0]).map(x => x[1]); if (!draw.once) { draw.once = 1; bag.push(bag.splice(bag.findIndex(e => e.s === 'Sh'), 1)[0]); } } return bag.pop(); };
-    const tell = e => { card.style.setProperty('--c', tint[e.c]); $('.tile', card).innerHTML = `<small>${T.indexOf(e) + 1}</small>${esc(e.s)}`; $('strong', card).textContent = e.n; const a = $('a', card); a.href = e.a ? '#' + e.a : e.u || GH + e.r; a.textContent = e.a ? 'See it' : 'Open it'; C.dress(card); ready.hidden = true; card.hidden = false; top.classList.remove('boom'); };
+    const tell = e => { card.style.setProperty('--c', tint[e.c]); $('.tile', card).innerHTML = `<small>${T.indexOf(e) + 1}</small>${esc(e.s)}`; $('strong', card).textContent = e.n; const a = $('a', card); a.href = e.h || e.u || GH + e.r; a.textContent = e.h ? 'See it' : 'Open it'; C.dress(card); ready.hidden = true; card.hidden = false; top.classList.remove('boom'); };
     let e = null, state = 'idle', level = 0, held = false, target;
     const smash = () => { state = 'boom'; held = false; top.classList.add('boom'); btn.style.setProperty('--c', 0); const c = rgb(tint[target.c]), o = { ca: c, cb: [1, .9, .62], glow: .55, pace: 'crash', org: () => G.front(ring), boom, done() { state = 'done'; if (lab.now) delete lab.now.o.org; } }; lab.now = { id: e, o };
       G.show(e, ring, o); setTimeout(() => G.charge(0), 250); setTimeout(() => tell(target), still ? 0 : 1500); };
@@ -152,7 +139,7 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
     } }
 
   /* ---------- the mixer: five parts of the song, all on one clock ---------- */
-  { const box = $('#mixer'), lanes = $('#lanes'), play = $('#mixplay'), say = $('#mixsay'), P = window.STEMS.peaks, LEN = window.STEMS.length, on = {}, gain = {}, buf = {};
+  if ($('#mixer')) { const box = $('#mixer'), lanes = $('#lanes'), play = $('#mixplay'), say = $('#mixsay'), P = window.STEMS.peaks, LEN = window.STEMS.length, on = {}, gain = {}, buf = {};
     const about = { guitar: ['Guitar', '#f4591f'], bass: ['Bass', '#f2b928'], drums: ['Drums', '#5cc8ff'], vocals: ['Vocals', '#ff7ab0'], piano: ['Piano', '#5fe0a0'] }, names = Object.keys(about);
     lanes.innerHTML = names.map(k => { const h = P[k], d = h.map((v, i) => `M${i * 4 + 2} ${30 - Math.max(1.2, v * .28)}V${30 + Math.max(1.2, v * .28)}`).join(''), w = c => `<svg class="${c}" viewBox="0 0 ${h.length * 4} 60" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
       return `<div class="lane" data-k="${k}" style="--c:${about[k][1]}"><button type="button" class="sw" aria-pressed="true"><i></i><b>${about[k][0]}</b><small></small></button><div class="wave" aria-hidden="true">${w('all')}<div class="gone">${w('done')}</div></div><button type="button" class="solo" aria-label="Only ${about[k][0]}">Only</button></div>`; }).join('');
@@ -178,7 +165,7 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
 
   /* ---------- opening: the badge is drawn, then turns out to be made of particles ---------- */
   const sp = $('#splash'); $$('.spec').forEach(e => { e.style.minHeight = ''; });
-  if (root.classList.contains('seen') || !G) { sp.remove(); pick(); }
+  if (!sp || root.classList.contains('seen') || !G) { sp?.remove(); pick(); }
   else { intro = true; root.style.overflow = 'hidden'; G.load('lab').catch(() => { });
     let done = false; const end = async () => { if (done) return; done = true; const w = Math.min(root.clientWidth * .78, innerHeight * .72), r = ring.getBoundingClientRect(), wide = Math.min(r.width * .46, r.height * .8);
       await Promise.race([G.load('lab').catch(() => { }), new Promise(z => setTimeout(z, 1500))]); root.style.overflow = ''; intro = false;
@@ -186,28 +173,28 @@ old.pause(); paint(); seek(v, at).then(() => { if (v !== vids[way]) return; if (
     sp.addEventListener('pointerdown', end); addEventListener('keydown', end, { once: true }); setTimeout(end, 2700); }
 
   /* ---------- magnitude ladder (sizes and words from the app) ---------- */
-  const mag = $('#mag'), rung = () => { const [n, p, t] = window.RUNGS[mag.value]; $('#pow').innerHTML = `10<sup>${String(p).replace('-', '−')}</sup>`; $('#magn').textContent = n; $('#magt').textContent = t; mag.setAttribute('aria-valuetext', `${n}, ten to the ${p} metres`); }; mag.addEventListener('input', rung); rung();
+  on('#mag', mag => { const rung = () => { const [n, p, t] = window.RUNGS[mag.value]; $('#pow').innerHTML = `10<sup>${String(p).replace('-', '−')}</sup>`; $('#magn').textContent = n; $('#magt').textContent = t; mag.setAttribute('aria-valuetext', `${n}, ten to the ${p} metres`); }; mag.addEventListener('input', rung); rung(); });
 
   /* ---------- undertone types what it hears ---------- */
-  { const said = $('#said'), typed = $('#typed'), sT = said.textContent, tT = typed.textContent;
+  if ($('#talk')) { const said = $('#said'), typed = $('#typed'), sT = said.textContent, tT = typed.textContent;
     if (!still) new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); typed.style.minHeight = typed.offsetHeight + 'px'; said.style.minHeight = said.offsetHeight + 'px'; const ws = sT.split(' '); let i = 0; said.textContent = typed.textContent = ''; const a = setInterval(() => { said.textContent = ws.slice(0, ++i).join(' '); if (i >= ws.length) { clearInterval(a); let k = 0; setTimeout(() => { const b = setInterval(() => { typed.textContent = tT.slice(0, k += 2); if (k >= tT.length) clearInterval(b); }, 24); }, 420); } }, 165); }, { threshold: .5 }).observe($('#talk')); }
 
   /* ---------- the sample room ---------- */
-  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); window.Room?.mount($('#room'), 'img/room/'); } }, { rootMargin: '900px' }).observe($('#room'));
+  on('#room', box => new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); window.Room?.mount(box, 'img/room/'); } }, { rootMargin: '900px' }).observe(box));
 
   /* ---------- "a song by ..." takes turns with the names in the line-up below it ---------- */
-  { const box = $('#anyband'), names = [box.textContent, ...[...document.querySelectorAll('.bill li:not(.yours) b')].map(b => b.textContent)]; let n = 0, on = false;
+  if ($('#anyband')) { const box = $('#anyband'), names = [box.textContent, ...[...document.querySelectorAll('.bill li:not(.yours) b')].map(b => b.textContent)]; let n = 0, on = false;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { box.innerHTML = names.map((t, i) => `<i${i ? ' aria-hidden="true"' : ' class="on"'}>${t}</i>`).join(''); new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(box);
       setInterval(() => { if (!on || document.hidden) return; box.children[n].classList.remove('on'); n = (n + 1) % names.length; box.children[n].classList.add('on'); }, 2200); } }
 
   /* ---------- first experiments ---------- */
-  document.fonts.ready.then(() => $$('#mosaic figure').forEach(f => Sims.mount(f, f.dataset.k)));
+  document.fonts.ready.then(() => $$('.mosaic figure').forEach(f => window.Sims?.mount(f, f.dataset.k)));
 
   /* ---------- the table ---------- */
-  const cells = $('#cells'), about = $('#about');
+  if ($('#cells')) { const cells = $('#cells'), about = $('#about');
   cells.innerHTML = T.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(e.n)}" style="--c:${tint[e.c]}"><small>${i + 1}</small><b>${esc(e.s)}</b><i>${esc(e.n).replace(/([a-z])([A-Z])/g, '$1<wbr>$2')}</i></button>`).join('') + '<button type="button" class="bench" data-i="x" aria-pressed="false" aria-label="Private projects"><small>?</small><b>··</b><i>Sealed</i></button>';
   const tell = i => { $$('button', cells).forEach(b => b.setAttribute('aria-pressed', b.dataset.i === String(i))); if (i === 'x') { about.innerHTML = '<b>Sealed</b><p>A few private experiments are not ready for daylight.</p>'; return; }
-    const e = T[i], day = new Date(e.d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); about.innerHTML = `<b>${esc(e.n)}</b><p>${esc(e.t)} Built with ${esc(e.k)}, started ${day}.</p><div class="go">${e.a ? `<a href="#${e.a}">See it</a>` : `<a href="${esc(e.u || GH + e.r)}">${e.u ? 'Open it' : 'Code'}</a>`}</div>`; C.dress(about); };
+    const e = T[i], day = new Date(e.d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); about.innerHTML = `<b>${esc(e.n)}</b><p>${esc(e.t)} Built with ${esc(e.k)}, started ${day}.</p><div class="go">${e.h ? `<a href="${e.h}">See it</a>` : `<a href="${esc(e.u || GH + e.r)}">${e.u ? 'Open it' : 'Code'}</a>`}</div>`; C.dress(about); };
   cells.addEventListener('click', e => { const b = e.target.closest('button'); if (b) tell(b.dataset.i === 'x' ? 'x' : +b.dataset.i); });
-  tell(T.findIndex(e => e.s === 'Sh'));
+  tell(T.findIndex(e => e.s === 'Sh')); }
 }

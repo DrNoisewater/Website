@@ -1,0 +1,34 @@
+<!--{"title": "Songs in Stagehand", "about": "Find any song with the built-in search engine, then take it apart.", "credits": ["song", "rocksmith"], "css": ["stagehand"]}-->
+<section id="stagehand-songs" class="sh">
+  <div class="in stage">
+    <div>
+      <h2>Songs</h2>
+      <p class="lede">You find any song you like, then take it apart.</p>
+    </div>
+    <div class="spec" data-g="kraken" data-n="kraken"></div>
+  </div>
+  <div class="paper"><div class="in">
+    <div id="finder">
+      <div class="duo2"><h3>Don't know where to go?</h3><p>Stagehand has an entire search engine built in, to help you find the songs you want instantly.</p></div>
+      <div class="found">
+        <figure class="mat"><picture><source media="(max-width:640px)" srcset="img/s/sh-search-phone.webp"><img src="img/s/sh-search.webp" loading="lazy" alt="Stagehand's search for the word black. It finds Black Sabbath, The Black Keys and The Black Crowes, and songs by AC/DC, The Rolling Stones, Metallica, Amy Winehouse, Johnny Cash, The Beatles, Michael Jackson and Santana, each with a Get it button"></picture></figure>
+        <ul class="trio">
+          <li><h4>Type any band or song</h4><p>Spelling doesn't matter. Open a band to see every album, and which songs you don't have yet.</p></li>
+          <li><h4>Tick the ones you want</h4><p>One song, three, or everything you're missing. Stagehand starts looking right away.</p></li>
+          <li><h4>Then just play</h4><p>What you download lands in your songs, ready to go.</p></li>
+        </ul>
+      </div>
+      <small>You bring the songs. The search looks on CustomsForge, where players share the song files they make. Stagehand opens Rocksmith song files, and MIDI or MusicXML files for piano. The names and the search are examples, and none of the artists are connected with Stagehand.</small>
+    </div>
+    <div class="band end stems">
+      <div class="duo2"><h3>Every song comes apart</h3>
+      <p>One click splits a song into stems, on your own PC: guitar, bass, drums, vocals, keys and the rest. Listen to only the parts you want, or turn yours off and play it yourself.</p></div>
+      <div class="mixer" id="mixer">
+        <div class="top"><button type="button" id="mixplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg><span>Play the parts</span></button>
+          <div class="sets" id="sets"><button type="button" data-on="*">Everything</button><button type="button" data-on="-guitar">You play guitar</button><button type="button" data-on="-vocals">You sing</button><button type="button" data-on="-piano">You play piano</button><button type="button" data-on="bass,drums">Bass and drums only</button></div></div>
+        <div class="lanes" id="lanes"></div>
+        <p id="mixsay">Tap a part to turn it off or on. "Only" plays it by itself.</p>
+      </div>
+    </div>
+  </div></div>
+</section>

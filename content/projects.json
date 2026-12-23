@@ -22,6 +22,35 @@
   "pizza-sim": "PizzaSim",
   "Stagehand-Experimental": "Stagehand"
  },
+ "apps": [
+  { "id": "stagehand", "name": "Stagehand", "symbol": "Sh", "color": "#ff7a45", "line": "Learn to play and sing" },
+  { "id": "deepfield", "name": "Deepfield", "symbol": "Df", "color": "#8fb4ff", "line": "Fly through the known universe" },
+  { "id": "gamenight", "name": "Game Night", "symbol": "Gn", "color": "#4fc08d", "line": "{{games}} party games on the TV" },
+  { "id": "pizzasim", "name": "Pizza SIM", "symbol": "Pz", "color": "#ff6a55", "line": "Run a pizza shop" },
+  { "id": "uptime", "name": "Uptime", "symbol": "Up", "color": "#8b8cff", "line": "From a closet to a data center" },
+  { "id": "magnitude", "name": "Magnitude", "symbol": "Mg", "color": "#f4c95d", "line": "The size of everything" },
+  { "id": "undertone", "name": "Undertone", "symbol": "Ut", "color": "#f09a5c", "line": "Talk, and it types" },
+  { "id": "fengshui", "name": "FengShui", "symbol": "Fg", "color": "#e7d9c3", "line": "Try layouts before you move a thing" },
+  { "id": "tools", "name": "Tools", "symbol": "8", "color": "#1fc98a", "line": "Eight small tools for PC and home" },
+  { "id": "first", "name": "First projects", "symbol": "1", "color": "#f4f3ee", "line": "Eight classics from the early days" }
+ ],
+ "chapters": {
+  "stagehand": [
+   { "id": "stagehand", "name": "Overview", "line": "What it does, and one song to hear" },
+   { "id": "stagehand-piano", "name": "Piano", "line": "Any song, on your own piano", "color": "#22123f", "ink": "#fdf3e2" },
+   { "id": "stagehand-songs", "name": "Songs", "line": "Find any song, then take it apart", "color": "#ffb52e" },
+   { "id": "stagehand-practice", "name": "Practice", "line": "Play, get scored, get better", "color": "#0d4650", "ink": "#fff4e2" },
+   { "id": "stagehand-sound", "name": "Sound", "line": "Real amps, and very strange pedals", "color": "#17100d", "ink": "#ff8a4f" }
+  ]
+ },
+ "credits": {
+  "app": "Screenshots and films are the real apps, running with sample data.",
+  "song": "The song is \"Drunken Sailor\", traditional, arranged for this page. Guitar, bass and drums are real recorded notes from Karoryfer Samples (CC0), and the guitar and bass go through Stagehand's own amps. The singers are computer voices made with Kokoro (Apache 2.0). The piano is the Salamander Grand by Alexander Holm (CC BY 3.0).",
+  "space": "Galaxy particles come from Hubble's view of M51: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA). Telescope pictures inside Deepfield are credited in the app.",
+  "tv": "The rocket launch on the TV is a SpaceX photo (CC0).",
+  "rocksmith": "Rocksmith is a trademark of Ubisoft; Stagehand is an independent project and not connected with it.",
+  "type": "Type: Lexend and Atkinson Hyperlegible Next, SIL Open Font License."
+ },
  "projects": [
   { "name": "Sudoku", "symbol": "Su", "repo": "Sudoku2", "family": "first", "made": "Unity", "line": "Where it all began.", "section": "sudoku" },
   { "name": "Unity Wordle", "symbol": "Wd", "repo": "UnityWordle", "family": "first", "made": "Unity", "line": "Five letters, six tries.", "section": "unity-wordle" },
