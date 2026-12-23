@@ -13,6 +13,7 @@
 .sh:not(#stagehand) .stage h2{font-size:clamp(64px,10.5vw,156px)}
 .sh:not(#stagehand) .lede{font-size:clamp(20px,2vw,26px);max-width:18em}
 
+.sh .paper{position:relative}
 .sh .paper>.in{--pad:clamp(44px,5.5vw,76px);grid-template-columns:minmax(0,1fr);padding-block:var(--pad);gap:var(--pad)}
 .sh .feats{margin-top:clamp(24px,3vw,36px)}
 
@@ -30,7 +31,6 @@
 .levels{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:24px clamp(24px,3vw,48px);align-items:center}
 .levels h3+p{margin-top:16px}
 .levels .song{margin-top:0;background:#0f0820}
-#stagehand-piano .feats figure{height:clamp(220px,22vw,300px)}
 
 /* Songs */
 #stagehand-songs #finder{margin:0}
@@ -42,7 +42,6 @@
 .stems .mixer{margin-top:clamp(24px,3vw,36px)}
 
 /* Practice: one big picture, then three */
-.playing figure{height:clamp(230px,22vw,300px)}
 @media(min-width:821px){
   .playing .feats li{grid-column:span 4}
   .playing .feats li:first-child{grid-column:span 12;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:start;column-gap:clamp(24px,3vw,48px)}
@@ -52,14 +51,12 @@
 }
 .playing .feats li:first-child img{object-position:50% 100%}
 #stagehand-practice .band{--b:#0d4650;--bt:#fff4e2}
-#stagehand-practice .band figure{height:clamp(220px,24vw,320px)}
 
 /* Sound */
 #songtone .board{margin-top:clamp(20px,2.4vw,32px)}
 #songtone .also{margin-top:clamp(32px,4vw,56px)!important}
 #stagehand-sound .band{--b:#17100d;--bt:#fff4ea;--bg:#ff8a4f;--ink:#17100d}
 #stagehand-sound .band .also{color:#ff8a4f}
-#stagehand-sound .band figure{height:clamp(240px,27vw,360px)}
 
 /* Overview: the names */
 #bands .bill{margin-block:clamp(18px,2.2vw,28px);gap:12px clamp(18px,2.6vw,36px)}
@@ -70,13 +67,12 @@
 
 /* one song: the three ways stand beside the film */
 @media(min-width:1000px){
-  .three .song{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:18px}
+  .three .song{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);grid-template-rows:auto auto auto 1fr;column-gap:18px}
   .three .how{grid-column:1;grid-row:1}
   .three .how b{display:block}
-  .three .ways{grid-column:1;grid-row:2/5;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));margin:0}
-  .three .ways button{display:block;text-align:center;padding:0 0 10px}
-  .three .ways img{height:calc(100% - 56px);min-height:0;object-fit:cover}
-  .three .ways small{display:none}
+  .three .ways{grid-column:1;grid-row:2/5;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,112px);align-content:start;margin:0;padding:4px}
+  .three .ways button{column-gap:14px}
+  .three .ways img{height:112px;min-height:0}
   .three .film{grid-column:2;grid-row:1/3}
   .three .line{grid-column:2;grid-row:3}
   .three .song>p.say{grid-column:2;grid-row:4;margin-bottom:0}
@@ -125,3 +121,30 @@
   .door b{font-size:30px}.door>span>span{font-size:16px}
   .onstage img{height:220px}
 }
+
+/* the overview stays short */
+@media(min-width:821px){
+  #stagehand .paper>.in{--pad:clamp(40px,4vw,56px)}
+  #bands{display:grid;grid-template-columns:minmax(0,1fr)}
+  #bands .bill b{font-size:clamp(25px,2.4vw,32px)}
+  #bands .bill{gap:10px clamp(16px,2vw,28px)}
+  #bands .plays{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .onstage{padding-block:32px}
+  .doors{max-height:none}
+  .door.piano img{min-height:200px}
+  .door:not(.piano) img{min-height:124px}
+  .onstage img{height:clamp(200px,19vw,250px)}
+}
+.sh .three .song,.pick .doors{margin-top:clamp(18px,2vw,24px)}
+#bands .plays p:last-child{font-size:18px}
+#bands .plays .also{font-size:clamp(22px,2.2vw,30px)!important;text-wrap:balance}
+
+/* picture heights for the wide layout only: on small screens the row keeps the picture's own shape */
+@media(min-width:821px){
+  #stagehand-piano .feats figure{height:clamp(220px,20vw,270px)}
+  .playing figure{height:clamp(230px,22vw,300px)}
+  #stagehand-practice .band figure{height:clamp(220px,24vw,320px)}
+  #stagehand-sound .band figure{height:clamp(240px,27vw,360px)}
+}
+/* without the particles there is no object to make room for */
+.nogl .sh:not(#stagehand) .stage{min-height:0;padding-block:80px 60px}

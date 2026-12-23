@@ -163,19 +163,19 @@ window.Grains = (() => {
         const m = (a1, b1) => (a1 + (b1 - a1) * t) * k; C.add((t * 2 - 1) * 1.28 + Math.cos(a) * r * cap, v * .92, Math.sin(a) * r * cap, m(255, 150), m(150, 92), m(84, 255), 1, i + .001); }
       return C.done(); },
     /* Piano: two octaves of keys, with bars of light falling onto them */
-    keys: () => { const C = cloud(), n = 14, W = 2.3 / n, x0 = -1.15, Y = -.46, V = [183, 155, 255], Go = [255, 201, 60], IV = [250, 242, 226], EB = [34, 22, 52];
+    keys: () => { const C = cloud(), n = 14, W = 2.3 / n, x0 = -1.15, Y = -.46, V = [183, 155, 255], Go = [255, 201, 60], IV = [250, 242, 226], EB = [52, 40, 80];
       const blacks = []; for (let i = 0; i < n - 1; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) blacks.push(x0 + (i + 1) * W);
       const lit1 = { 1: V, 4: Go, 8: V, 11: Go }, mid = i => x0 + (i + .5) * W;
       /* a solid box, sampled by the size of each face you can see */
       const boxes = [], box = (x, y, z, a, b, c, col, o = {}) => boxes.push({ x, y, z, a, b, c, col, ...o, area: (a * c + a * b + b * c * .6) * (o.dense || 1) });
       for (let i = 0; i < n; i++) box(mid(i), Y, .08, W / 2 - .007, .075, .42, lit1[i] || IV, { glow: !!lit1[i] });
-      blacks.forEach((x, i) => box(x, Y + .12, -.11, W * .29, .065, .23, i === 4 ? V : EB, { black: i !== 4, dense: 1.3 }));
+      blacks.forEach((x, i) => box(x, Y + .14, -.11, W * .31, .085, .23, i === 4 ? V : EB, { black: i !== 4, dense: 3.2 }));
       /* the falling notes: which key, how high it still is, how long */
-      [[1, 0, .46, V], [4, .16, .3, Go], [8, .04, .62, V], [11, 0, .24, Go], [6, .62, .34, Go], [2, .86, .4, V], [12, .5, .5, V], [9, 1.02, .28, Go], [4, .84, .3, Go], [0, .4, .26, Go]].forEach(([i, up, len, col]) => box(mid(i), Y + .085 + up + len / 2, .1, W * .4, len / 2, .035, col, { glow: 1, bar: 1, dense: up ? 1.1 : 1.4 }));
+      [[1, 0, .46, V], [4, .16, .3, Go], [8, .04, .62, V], [11, 0, .24, Go], [6, .62, .34, Go], [2, .86, .4, V], [12, .5, .5, V], [9, 1.02, .28, Go], [4, .84, .3, Go], [0, .4, .26, Go]].forEach(([i, up, len, col]) => box(mid(i), Y + .085 + up + len / 2, .27, W * .4, len / 2, .035, col, { glow: 1, bar: 1, dense: up ? 1.1 : 1.4 }));
       const total = boxes.reduce((t, b) => t + b.area, 0);
       while (!C.full()) { let t = R() * total, k = 0; while (t > boxes[k].area && k < boxes.length - 1) t -= boxes[k++].area; const B = boxes[k], f = R() * (B.a * B.c + B.a * B.b + B.b * B.c * .6), u = R() * 2 - 1, v = R() * 2 - 1; let x = u, y, z, sh;
         if (f < B.a * B.c) { y = 1; z = v; sh = 1; } else if (f < B.a * B.c + B.a * B.b) { y = v; z = 1; sh = B.bar ? .92 : .66; } else { x = u < 0 ? -1 : 1; y = v; z = R() * 2 - 1; sh = .5; }
-        let c = B.col; if (B.black && y === 1 && (Math.abs(x) > .7 || z > .82)) c = [128, 108, 176]; if (B.bar) sh *= .9 + .25 * Math.max(0, -y) ** 3;
+        let c = B.col; if (B.black && y === 1 && (Math.abs(x) > .7 || z > .82)) c = [170, 146, 222]; if (B.bar) sh *= .9 + .25 * Math.max(0, -y) ** 3;
         C.add(B.x + x * B.a, B.y + y * B.b, B.z + z * B.c, c[0] * sh, c[1] * sh, c[2] * sh); }
       return C.done(); },
     kraken: () => relief('img/kraken.webp', { w: 340, size: 1.08, depth: .3 }),
@@ -204,7 +204,7 @@ window.Grains = (() => {
     room: { m: 0, solid: 1, px: 1.8, s: .98, rot: t => [.4, .1 + Math.sin(t * .4) * .55, 0] },
     voice: { m: 1, px: 1.5, glow: .4, s: .8, rot: t => [.05, Math.sin(t * .4) * .3, 0] },
     tile: { m: 0, px: 1.25, s: .92, rot: t => [-.04, Math.sin(t * .8) * .5, 0] },
-    keys: { m: 0, solid: 1, px: 1.5, s: 1.08, rot: t => [.56, -.22 + Math.sin(t * .45) * .16, 0] },
+    keys: { m: 0, solid: 1, px: 1.8, s: 1.08, rot: t => [.64, -.22 + Math.sin(t * .45) * .16, 0] },
     kraken: { m: 0, px: 1.2, s: .94, rot: t => [Math.sin(t * 1.7) * .03, Math.sin(t * .6) * .42, Math.sin(t * 1.1) * .04] },
     beast: { m: 0, px: 1.2, s: .95, rot: t => [0, Math.sin(t * .7) * .4, Math.sin(t * 1.4) * .03] },
     pedal: { m: 0, px: 1.3, s: .86, rot: t => [-.06, Math.sin(t * .55) * .45, Math.sin(t * .9) * .03 - .05] },
