@@ -28,13 +28,13 @@
   { "id": "gamenight", "name": "Game Night", "symbol": "Gn", "color": "#4fc08d", "line": "{{games}} party games on the TV" },
   { "id": "pizzasim", "name": "Pizza SIM", "symbol": "Pz", "color": "#ff6a55", "line": "Run a pizza shop" },
   { "id": "rubeworks", "name": "Rube Works", "symbol": "Rw", "color": "#5b9dff", "line": "Mend a chain-reaction machine" },
-  { "id": "sand", "name": "3D Sand", "symbol": "Sd", "color": "#e8b56a", "line": "Eleven months from squares to sand" },
+  { "id": "sand", "name": "3D Sand", "symbol": "Sd", "number": "New", "color": "#e8b56a", "line": "Eleven months from squares to sand" },
   { "id": "uptime", "name": "Uptime", "symbol": "Up", "color": "#8b8cff", "line": "From a closet to a data center" },
   { "id": "magnitude", "name": "Magnitude", "symbol": "Mg", "color": "#f4c95d", "line": "The size of everything" },
   { "id": "undertone", "name": "Undertone", "symbol": "Ut", "color": "#f09a5c", "line": "Talk, and it types" },
   { "id": "fengshui", "name": "FengShui", "symbol": "Fg", "color": "#e7d9c3", "line": "Try layouts before you move a thing" },
-  { "id": "tools", "name": "Tools", "symbol": "8", "color": "#1fc98a", "line": "Eight small tools for PC and home" },
-  { "id": "first", "name": "First projects", "symbol": "1", "color": "#f4f3ee", "line": "Eight classics from the early days" }
+  { "id": "tools", "name": "Tools", "symbol": "Tl", "number": "×8", "color": "#1fc98a", "line": "Eight small tools for PC and home" },
+  { "id": "first", "name": "First projects", "symbol": "Fp", "short": "First eight", "number": "1–8", "color": "#f4f3ee", "line": "Eight classics from the early days" }
  ],
  "chapters": {
   "stagehand": [
