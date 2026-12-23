@@ -118,6 +118,12 @@
   ]
  },
  "features": {
+  "rubeworks": [
+   ["rube-campaign", "Work through 24 machines", "Put your pieces where they belong. Three stars each: solve it, catch the gold gear and use the fewest pieces.", 7],
+   ["rube-daily", "A new puzzle every day", "Come back tomorrow and there is another machine to mend.", 5],
+   ["rube-endless", "243 more to mend", "Keep going when you want more. Each one is a machine with pieces taken out.", 5],
+   ["rube-sandbox", "Build your own", "Choose from 48 kinds of part. White dots show where the ball will go. Copy your machine's code to share it.", 7]
+  ],
     "play": [
       ["sh-scoring", "Every note you hit counts", "The notes come down the highway and you play them on your own guitar or bass. Hit them and your streak builds. Early or late, it tells you.", 7],
       ["sh-scorecard", "Know what to work on", "Finish a song and see each part scored: your best one, and the one to practice next.", 5],

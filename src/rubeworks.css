@@ -1,0 +1,4 @@
+/* the machines sit in the middle of their pictures, so crop them evenly */
+[data-f=rubeworks] img{object-position:center}
+#rubeworks .paper .wide-film+.row{margin-top:clamp(48px,6vw,92px)}
+[data-f=rubeworks] li:last-child img{object-position:left top}
