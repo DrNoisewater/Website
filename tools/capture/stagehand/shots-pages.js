@@ -1,14 +1,6 @@
 module.exports = {
-  songs: async ({ go, shot, page }) => {
-    await page.addStyleTag({ content: '.cols{grid-template-columns:44px minmax(230px,2.4fr) minmax(96px,1fr) 96px 172px 104px 46px 58px 92px!important}.cols>:nth-child(4),.cols>:nth-child(5){display:none!important}' });
-    await go('songs', 4000);
-    await page.locator('.row', { hasText: 'Amazing Grace' }).first().click();
-    await page.waitForTimeout(2500);
-    await shot('songs');
-  },
+  // Songs, Progress and Coach (the lists of songs) are in shots-lists.cjs
   pianolib: async ({ go, shot }) => { await go('piano', 6000); await shot('pianolib'); },
-  progress: async ({ go, shot }) => { await go('progress', 5000); await shot('progress'); },
-  coach: async ({ go, shot, page }) => { await go('coach', 6000); await shot('coach'); },
   jam: async ({ go, shot }) => { await go('play', 6000); await shot('jam'); },
 };
 

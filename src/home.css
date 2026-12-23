@@ -37,7 +37,7 @@
 
 /* two things side by side: the guitar and the piano, then and now */
 :is(.stagehand,.sand) .view{display:grid;gap:clamp(4px,.5vw,8px)}
-.stagehand .view{grid-template-columns:1.4545fr .818fr}
+.stagehand .view{grid-template-columns:1.4545fr .818fr}.stagehand video:last-child{height:114%}/* the dark under the keys stays out of sight */
 .sand .view{grid-template-columns:1fr 1.286fr}
 .sand figure{position:relative;overflow:hidden;height:100%;min-height:0}
 .sand figcaption{padding:12px 18px 8px}.sand figure:first-child figcaption{padding-left:var(--gut)}
