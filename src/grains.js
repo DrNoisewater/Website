@@ -141,8 +141,36 @@ window.Grains = (() => {
         if (sl === cut && !tag) { const m = TAU / S * .5 - .4, str = R() < .05 && pick > .3; const k = str ? R() : 1; x += Math.cos(m) * .34 * k; z += Math.sin(m) * .34 * k; y += .34 * k * (str ? k : 1); if (str) c = [255, 226, 140]; }
         C.add(x, y, z, c[0], c[1], c[2], al, tag); }
       return C.done(); },
-    marble: () => make.dice(),
-    sand: () => make.dice(),
+    /* Rube Works: a marble comes down a slide, the dominoes are already going, and two gears turn above them */
+    marble: () => { const C = cloud(), CR = [255, 243, 220], RE = [238, 74, 54], YE = [255, 204, 74], SK = [128, 196, 255], foot = -.62;
+      const doms = [1.02, .86, .68, .48, .26, .08, 0, 0].map((lean, i) => ({ x: -.44 + i * .2, lean, col: [CR, RE, YE, SK][i % 4] }));
+      const slide = a => [-1.1 + .44 * (1 - Math.cos(a)), .74 - 1.26 * Math.sin(a)], gears = [[.52, .3, -.06, .4, 12, .075, YE], [-.1, .52, -.06, .235, 8, .06, RE]];
+      const B = .86, [sx, sy] = slide(B), nl = Math.hypot(1.26 * Math.cos(B), .44 * Math.sin(B)), mx = sx + 1.26 * Math.cos(B) / nl * .19, my = sy + .44 * Math.sin(B) / nl * .19;
+      while (!C.full()) { const f = R(), u = R() * 2 - 1, v = R() * 2 - 1, w = R() * 2 - 1;
+        if (f < .1) { const top = R() < .62, k = (top ? 1 : .62) * (.92 + .1 * Math.sin(u * 40 + Math.sin(w * 6) * 2)); C.add(u * 1.14, top ? foot - .005 : foot - .045 + v * .04, top ? w * .3 : .3, 190 * k, 122 * k, 64 * k); }
+        else if (f < .47) { const D = doms[(R() * doms.length) | 0], a = .036, b = .215, c = .12, q = R(), s = Math.sin(D.lean), k = Math.cos(D.lean); let x, y, z, n; /* face, edge or top */
+          if (q < .3) { x = u * a; y = v * b; z = c; n = [0, 0, 1]; } else if (q < .88) { const e = R() < .5 ? -1 : 1; x = e * a; y = v * b; z = w * c; n = [e, 0, 0]; } else { x = u * a; y = b; z = w * c; n = [0, 1, 0]; }
+          const pip = q >= .3 && q < .88 && [[.5, .5], [-.5, .5], [0, -.5], [.5, 0], [-.5, 0]].some(([p, r]) => (w - p) ** 2 + ((v - r) * 1.8) ** 2 < .045), l = lit(n[0] * k + n[1] * s, n[1] * k - n[0] * s, n[2], .5), c1 = pip ? [40, 34, 60] : D.col; y += b;
+          C.add(D.x + x * k + y * s, foot + y * k - x * s, z, c1[0] * l, c1[1] * l, c1[2] * l); }
+        else if (f < .76) { const [gx, gy, gz, r, teeth, th, col] = gears[R() < .7 ? 0 : 1], a = R() * TAU, tooth = Math.cos(a * teeth) > .05, out = tooth ? r : r * .86;
+          if (R() < .66) { const q = Math.sqrt(R()) * r; if (q > out || q < r * .13) continue; const h = ((a / TAU * 5) % 1) - .5; if (Math.hypot(q - r * .5, h * TAU / 5 * q) < r * .17) continue;
+            const rim = q > r * .74 && q < r * .8 || q < r * .22 ? .72 : 1, l = (.84 + .22 * Math.cos(a - 2.1) * q / r) * rim; C.add(gx + Math.cos(a) * q, gy + Math.sin(a) * q, gz + th, col[0] * l, col[1] * l, col[2] * l); }
+          else { const l = lit(Math.cos(a), Math.sin(a), .1, .4) * .8; C.add(gx + Math.cos(a) * out, gy + Math.sin(a) * out, gz + v * th, col[0] * l, col[1] * l, col[2] * l); } }
+        else if (f < .87) { const a = R() * Math.PI / 2, [x, y] = slide(a), t = R() * TAU, tie = ((a * 9) % 1) < .16 && R() < .6; if (tie) { C.add(x, y - .02, w * .12, 236, 214, 170); continue; }
+          const e = u < 0 ? -1 : 1, l = lit(Math.cos(t) * .6, Math.sin(t), .5, .45); C.add(x + Math.cos(t) * .026, y + Math.sin(t) * .026, e * .125 + Math.sin(t * 2) * .012, RE[0] * l, RE[1] * l, RE[2] * l); }
+        else { const z = v, a = R() * TAU, r = Math.sqrt(1 - z * z), x = Math.cos(a) * r, y = Math.sin(a) * r, l = lit(x, y, z, .42), sw = Math.sin(x * 5 + Math.sin(y * 4 + z * 2) * 2.2), hot = x * -.42 + y * .62 + z * .66 > .955, c = hot ? [255, 255, 255] : sw > .35 ? SK : sw < -.5 ? YE : CR; C.add(mx + x * .16, my + y * .16, z * .16, c[0] * (hot ? 1 : l), c[1] * (hot ? 1 : l), c[2] * (hot ? 1 : l)); } }
+      return C.done(); },
+    /* 3D Sand: its own glass tank, with its own sands in layers, and more pouring in */
+    sand: () => { const C = cloud(), S = [[46, 43, 46], [152, 58, 36], [243, 236, 222], [128, 134, 62], [146, 92, 142], [238, 170, 150], [250, 240, 220]], X = 1.02, Z = .62, lo = -.6, rim = .52, GL = [30, 62, 60];
+      const heap = (x, z) => { const d = Math.hypot(x - .12, z); return Math.max(0, .5 - d * .82) - .035 * Math.exp(-d * d * 60); }, top = (x, z) => -.16 + .05 * Math.sin(x * 2.3 + z) + heap(x, z) + .008 * Math.sin(x * 34 + Math.sin(z * 7) * 1.6) * (heap(x, z) > .02 ? 0 : 1);
+      const layer = (x, y, z) => { const q = (y - lo + .022 * Math.sin(x * 5 + z * 4) + .012 * Math.sin(x * 13)) / .078; return S[Math.max(0, Math.min(6, q | 0))]; }, edge = [];
+      for (const a of [-X, X]) for (const b of [-Z, Z]) edge.push([a, lo, b, a, rim, b]); for (const y of [lo, rim]) { for (const b of [-Z, Z]) edge.push([-X, y, b, X, y, b]); for (const a of [-X, X]) edge.push([a, y, -Z, a, y, Z]); }
+      while (!C.full()) { const f = R(), u = R() * 2 - 1, v = R() * 2 - 1, g = .9 + R() * .2;
+        if (f < .5) { const x = u * X, z = v * Z, y = top(x, z), e = .012, nx = top(x - e, z) - top(x + e, z), nz = top(x, z - e) - top(x, z + e), l = lit(nx, 2 * e, nz, .42) * g, h = heap(x, z), c = h > .015 ? S[[1, 5, 4, 1, 5, 6][Math.min(5, (h / .085) | 0)]] : S[6]; C.add(x, y, z, c[0] * l, c[1] * l, c[2] * l); }
+        else if (f < .86) { const side = R() < .42, e = u < 0 ? -1 : 1, x = side ? e * X : u * X, z = side ? v * Z : Z, y = lo + R() * (top(x, z) - lo), c = layer(x, y, z), l = (side ? .74 : .94) * g; C.add(x, y, z, c[0] * l, c[1] * l, c[2] * l); }
+        else if (f < .955) { const q = edge[(R() * edge.length) | 0], t = R(), j = () => gauss() * .005; C.add(q[0] + (q[3] - q[0]) * t + j(), q[1] + (q[4] - q[1]) * t + j(), q[2] + (q[5] - q[2]) * t + j(), ...GL, .9); }
+        else { const t = Math.sqrt(R()), y = 1.04 - t * .72, w = .012 + .02 * t, c = S[[1, 5, 1, 4][(R() * 4) | 0]]; C.add(.12 + gauss() * w, y, gauss() * w, c[0] * g, c[1] * g, c[2] * g); } }
+      return C.done(); },
     racks: () => { const C = cloud(), n = 5; while (!C.full()) { const i = (R() * n) | 0, an = (i - (n - 1) / 2) * .27, W = .24, H = .92, D = .3, f = R(); let x, y, z, c, tag = 0; const u = R() * 2 - 1, v = R() * 2 - 1;
         if (f < .62) { x = u * W; y = v * H; z = D; const row = (v * .5 + .5) * 16, fr = row % 1, un = row | 0, kind = (un * 7 + i * 3) % 5;
           if (fr < .12 || Math.abs(u) > .93) c = [30, 34, 60]; else if (kind < 3) { const gr = Math.sin(u * 60) > 0; c = gr ? [86, 96, 150] : [52, 58, 100]; } else { const ho = Math.sin(u * 44) * Math.sin(row * 26) > .1; c = ho ? [34, 38, 70] : [110, 120, 178]; } }
@@ -203,7 +231,7 @@ window.Grains = (() => {
     pizza: { m: 3, solid: 1, px: 1.6, s: .82, rot: t => [.78, t * .16, 0] },
     racks: { m: 2, solid: 1, px: 1.45, s: .76, rot: t => [.1, Math.sin(t * .35) * .5, 0] },
     orbital: { m: 4, px: .9, s: .84, rot: t => [.22, t * .22, .3] },
-    marble: { m: 0, solid: 1, px: 2, s: .86, rot: t => [.2, Math.sin(t * .4) * .45, 0] },
+    marble: { m: 0, solid: 1, px: 2.35, s: .86, rot: t => [.2, Math.sin(t * .4) * .45, 0] },
     sand: { m: 0, solid: 1, px: 1.9, s: .9, rot: t => [.5, .5 + Math.sin(t * .35) * .4, 0] },
     room: { m: 0, solid: 1, px: 1.8, s: .98, rot: t => [.4, .1 + Math.sin(t * .4) * .55, 0] },
     voice: { m: 1, px: 1.5, glow: .4, s: .8, rot: t => [.05, Math.sin(t * .4) * .3, 0] },

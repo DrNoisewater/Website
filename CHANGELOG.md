@@ -1,5 +1,12 @@
 # Changes
 
+## 2.1.0 (December 23, 2026)
+
+- **3D Sand has a page:** last January's sand toy, which you can play right there, next to a film of the new one.
+- **Rube Works has a page:** films of its chain-reaction machines, and what's in the game.
+- **Headsup and TV Dashboard** show more of what they do.
+- The front page has a card for both new apps, and a tile for every page.
+
 ## 2.0.0 (December 23, 2026)
 
 - **Every app has a page of its own.** The site was one page about 50 screens long, and Stagehand was a third of it. Now the front page is a short look at everything, and you tap through to what you want.

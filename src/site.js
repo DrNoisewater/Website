@@ -7,7 +7,7 @@
   /* ---------- the apps: who they are is in projects.json; here are the two track colours and the glow of their particles ---------- */
   const LOOK = { stagehand: ['#ffe9c4', '#2a0f05', 0], deepfield: ['#8fb4ff', '#ffe3b0', .7], gamenight: ['#ffe9b8', '#f1b94a', 0], pizzasim: ['#ffd257', '#fff1d6', 0], uptime: ['#6ff0c2', '#a9b4ff', .4], rubeworks: ['#ffd257', '#ff6a4d', .2], sand: ['#7a2f1c', '#3d2a4a', 0], magnitude: ['#d63a25', '#1d4db0', 0], undertone: ['#f09a5c', '#c47bff', .5], fengshui: ['#a63c22', '#4d6b4f', 0] };
   const APPS = window.APPS, me = document.body.dataset, mine = APPS.find(a => a.id === me.app), on = (q, f) => { const el = $(q); if (el) f(el); };
-  $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = `<small>${i + 1}</small>${b.dataset.el}`; b.setAttribute('aria-hidden', 'true'); });
+  $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = (i < 0 ? '' : `<small>${i + 1}</small>`) + b.dataset.el; b.setAttribute('aria-hidden', 'true'); });
 
   /* ---------- top bar and menu: the build writes them, this makes them move ---------- */
   const nav = $('#bar nav'), menu = $('#menu'), opener = $('#open'), dock = $('#dock');
