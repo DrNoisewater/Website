@@ -55,7 +55,10 @@
 
 /* only one at a time, held in place while you scroll */
 .js #show{height:calc(100svh + (var(--n,11) - 1)*35svh)}
-.js .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.js .pin{position:sticky;top:0;height:100svh;overflow:hidden;touch-action:pan-x pinch-zoom}
+/* one swipe, one app: home.js turns the stage, and these make a hard flick from above or below stop at the first app it meets */
+.stop{position:absolute;left:0;top:calc(var(--k)*35svh);width:1px;height:1px;visibility:hidden}
+@media(pointer:coarse){html{scroll-snap-type:y proximity}.stop{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:calc(-1*(var(--bar) + 14px))}}
 .js .run{position:absolute;inset:0;height:auto;visibility:hidden;clip-path:inset(100% 0 0 0)}
 .js .run.up{clip-path:inset(0)}.js .run.on{visibility:visible}
 .js .live .run{transition:clip-path .85s cubic-bezier(.72,0,.12,1),visibility 0s .85s}.js .live .run.on{transition:clip-path .85s cubic-bezier(.72,0,.12,1),visibility 0s}
