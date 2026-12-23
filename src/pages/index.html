@@ -1,4 +1,4 @@
-<!--{"title":"Noisewater Labs","about":"Music gear, games, maps of everything and small Windows tools. {{count}} projects from Noisewater Labs.","credits":"all","css":["home"],"scripts":["sims"]}-->
+<!--{"title":"Noisewater Labs","about":"Music gear, games, maps of everything and small Windows tools. {{count}} projects from Noisewater Labs.","credits":"all","css":["home","peeks"],"scripts":["sims","peeks","home"]}-->
 <section id="top">
   <div class="in">
     <div id="ring"></div>
@@ -13,97 +13,82 @@
   </div>
 </section>
 
-<section id="show">
+<section id="show" aria-label="Every app, running">
+  <div class="pin">
+    <article class="run stagehand" data-n="Stagehand">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/stagehand.webp" data-src="img/stage/stagehand.mp4" data-small="img/stage/stagehand-s.mp4" data-still="img/stage/stagehand-s.webp" aria-label="A song coming down the guitar highway in Stagehand"></video><video muted loop playsinline preload="none" data-poster="img/stage/piano.webp" data-src="img/stage/piano.mp4" data-small="img/stage/piano-s.mp4" data-still="img/stage/piano-s.webp" aria-label="The same song coming down to the piano's keys"></video></div>
+      <div class="slab"><a data-grow href="stagehand.html"><h2>Stagehand</h2><p>Learn guitar, bass, piano and singing with thousands of songs from your favorite bands. You bring the songs.</p><small>For Windows and VR</small><i class="disc"></i></a>
+        <nav class="in-it" aria-label="Inside Stagehand"><a href="stagehand-piano.html">Piano</a><a href="stagehand-songs.html">Songs</a><a href="stagehand-practice.html">Practice</a><a href="stagehand-sound.html">Sound</a></nav></div>
+    </article>
+    <article class="run deepfield" data-n="Deepfield">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/deepfield.webp" data-src="img/stage/deepfield.mp4" data-small="img/stage/deepfield-s.mp4" data-still="img/stage/deepfield-s.webp" aria-label="Flying out from the Earth until whole galaxies are dots"></video><p class="cap" aria-hidden="true" data-cues='[[0, "Earth", "7,900 miles across"], [1.5, "The solar system", "5.6 billion miles across"], [3.7, "The nearest stars", "4.2 light-years and up"], [5.7, "The Milky Way", "100,000 light-years across"], [7.5, "Other galaxies", "millions of light-years away"], [9.2, "The cosmic web", "billions of light-years"], [11.2, "Everything we can see", "93 billion light-years across"], [13.0, "Earth", "7,900 miles across"]]'></p></div>
+      <div class="slab"><a data-grow href="deepfield.html"><h2>Deepfield</h2><p>Fly through the known universe, from a planet&#39;s surface to the edge of everything we can see.</p><small>In your browser</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run gamenight" data-n="Game Night">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/gamenight.webp" data-src="img/stage/gamenight.mp4" aria-label="A party game on the TV"></video><video muted loop playsinline preload="none" data-poster="img/stage/gamenight-phone.webp" data-src="img/stage/gamenight-phone.mp4" aria-label="The same game on a phone, as the controller"></video></div>
+      <div class="slab"><a data-grow href="gamenight.html"><h2>Game Night</h2><p>{{games}} party games on the TV, with your phone as the controller.</p><small>On your own TV</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run pizzasim" data-n="Pizza SIM">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/pizzasim.webp" data-src="img/stage/pizzasim.mp4" data-small="img/stage/pizzasim-s.mp4" data-still="img/stage/pizzasim-s.webp" aria-label="A busy pizza shop seen from above"></video></div>
+      <div class="slab"><a data-grow href="pizzasim.html"><h2>Pizza SIM</h2><p>Run a pizza shop on Maple Street and grow it into a chain.</p><small>3D game</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run rubeworks" data-n="Rube Works">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/rubeworks.webp" data-src="img/stage/rubeworks.mp4" data-small="img/stage/rubeworks-s.mp4" data-still="img/stage/rubeworks-s.webp" aria-label="A marble sets off dominoes, gears and tracks"></video><p class="cap" aria-hidden="true" data-cues='[[0, "Find the gap"], [1.9, "Drop in the missing part"], [4.3, "Press Go"], [5.5, "Let it run"]]'></p></div>
+      <div class="slab"><a data-grow href="rubeworks.html"><h2>Rube Works</h2><p>Mend a chain-reaction machine, then let the marble run.</p><small>3D game for Windows</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run sand" data-n="3D Sand">
+      <div class="view"><figure><video muted loop playsinline preload="none" data-poster="img/stage/sandold.webp" data-src="img/stage/sandold.mp4" aria-label="The old one: flat, square pixels of sand and water"></video><figcaption>January</figcaption></figure><figure><video muted loop playsinline preload="none" data-poster="img/stage/sand.webp" data-src="img/stage/sand.mp4" aria-label="The new one: a glass tank of real-looking sand"></video><figcaption>December</figcaption></figure></div>
+      <div class="slab"><a data-grow href="sand.html"><h2>3D Sand</h2><p>A sand toy from January, next to what it has grown into.</p><small>Then and now</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run uptime" data-n="Uptime">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/uptime.webp" data-src="img/stage/uptime.mp4" data-small="img/stage/uptime-s.mp4" data-still="img/stage/uptime-s.webp" aria-label="From a closet, to a garage, to a data center"></video><p class="cap" aria-hidden="true" data-cues='[[0, "Closet"], [2.7, "Garage"], [5.7, "Data center"]]'></p></div>
+      <div class="slab"><a data-grow href="uptime.html"><h2>Uptime</h2><p>Start with one tiny computer in a closet. End up running an AI lab.</p><small>In your browser</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run magnitude" data-n="Magnitude">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/magnitude.webp" data-src="img/stage/magnitude.mp4" data-small="img/stage/magnitude-s.mp4" data-still="img/stage/magnitude-s.webp" aria-label="Diving from the Milky Way down to an atom, everything at its true size"></video><p class="cap" aria-hidden="true" data-cues='[[0, "The Milky Way", "100,000 light-years across"], [1.5, "The solar system", "5.6 billion miles across"], [3.0, "The Sun", "864,000 miles across"], [4.4, "Earth", "7,900 miles across"], [5.9, "Mount Everest", "29,000 feet high"], [7.4, "Blue whale", "about 100 feet long"], [8.9, "An ant", "a fifth of an inch long"], [10.5, "Blood cells", "7.5 millionths of a meter"], [12.0, "DNA", "2.5 billionths of a meter wide"], [13.4, "An atom", "0.15 billionths of a meter across"], [14.5, "The Milky Way", "100,000 light-years across"]]'></p></div>
+      <div class="slab"><a data-grow href="magnitude.html"><h2>Magnitude</h2><p>Everything at its true size, on one long zoom from the whole universe down to nothing.</p><small>In your browser</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run undertone" data-n="Undertone">
+      <div class="view"><div class="peek" data-peek="undertone"></div></div>
+      <div class="slab"><a data-grow href="undertone.html"><h2>Undertone</h2><p>Talk, and tidy text appears where you clicked.</p><small>For Windows</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run fengshui" data-n="FengShui">
+      <div class="view"><video muted loop playsinline preload="none" data-poster="img/stage/fengshui.webp" data-src="img/stage/fengshui.mp4" data-small="img/stage/fengshui-s.mp4" data-still="img/stage/fengshui-s.webp" aria-label="A made-up sample room being rearranged"></video></div>
+      <div class="slab"><a data-grow href="fengshui.html"><h2>FengShui</h2><p>Try a new room layout without lifting the couch.</p><small>In progress</small><i class="disc"></i></a></div>
+    </article>
+    <article class="run headsup" data-n="Headsup">
+      <div class="view"><div class="peek" data-peek="headsup"></div></div>
+      <div class="slab"><a data-grow href="tools.html#headsup"><h2>Headsup</h2><p>Watches your drive, and tells your phone when to leave.</p><small>The first of eight small tools</small><i class="disc"></i></a></div>
+    </article>
+    <nav class="beads" aria-label="Pick an app"></nav>
+  </div>
+</section>
+
+<section id="bench">
   <div class="in">
-    <h2>A closer look</h2>
+    <div class="intro"><h2>Seven more for the PC and the home</h2><div class="go"><a href="tools.html">Try them all</a></div></div>
+    <a class="bit tv" href="tools.html#tv-dashboard" aria-label="TV Dashboard"><div class="peek" data-peek="tvdashboard"></div></a>
+    <div class="say"><h3>TV Dashboard</h3><p>Every TV in the house on your phone: see live what is on, pin and name your own apps, and send a message to the screen.</p></div>
+    <a class="bit" href="tools.html#remedy"><div class="peek" data-peek="remedy"></div><h3>Remedy</h3><p>Tunes up Windows</p></a>
+    <a class="bit" href="tools.html#thermals"><div class="peek" data-peek="thermals"></div><h3>Thermals</h3><p>Shows how hot it runs</p></a>
+    <a class="bit" href="tools.html#nook"><div class="peek" data-peek="nook"></div><h3>Nook</h3><p>Hides in the edge of the screen</p></a>
+    <a class="bit" href="tools.html#atlas"><div class="peek" data-peek="atlas"></div><h3>Atlas</h3><p>Finds files, even misspelled</p></a>
+    <a class="bit" href="tools.html#courier"><div class="peek" data-peek="courier"></div><h3>Courier</h3><p>Moves files between PCs</p></a>
+    <a class="bit" href="tools.html#glimpse"><div class="peek" data-peek="glimpse"></div><h3>Glimpse</h3><p>Records any part of the screen</p></a>
+  </div>
+</section>
 
-    <div class="sh">
-      <a class="card big" data-grow href="stagehand.html">
-        <h3>Stagehand</h3>
-        <div class="tx"><p>Learn guitar, bass, piano and singing with thousands of songs from your favorite bands. You bring the songs.</p></div>
-        <i class="disc"></i>
-        <video class="loop" muted loop playsinline preload="none" poster="img/s/song-guitar.webp" src="img/song-guitar.mp4" aria-label="A song being played in Stagehand"></video>
-      </a>
-      <div class="doors">
-        <a class="card door piano" data-grow href="stagehand-piano.html">
-          <div class="art"><img src="img/s/piano-vr-stage.webp" alt="A piano in VR with the notes coming down to its keys" loading="lazy"></div>
-          <div class="tx"><h4>Piano</h4><p>Any song, on your own piano</p></div><i class="disc"></i>
-        </a>
-        <a class="card door songs" data-grow href="stagehand-songs.html">
-          <div class="art"><img src="img/kraken.webp" alt="A purple octopus holding a microphone and cables" loading="lazy"></div>
-          <div class="tx"><h4>Songs</h4><p>Find any song, then take it apart</p></div><i class="disc"></i>
-        </a>
-        <a class="card door practice" data-grow href="stagehand-practice.html">
-          <div class="art"><img src="img/beast.webp" alt="A furry beast holding up a bass guitar" loading="lazy"></div>
-          <div class="tx"><h4>Practice</h4><p>Play, get scored, get better</p></div><i class="disc"></i>
-        </a>
-        <a class="card door sound" data-grow href="stagehand-sound.html">
-          <div class="art"><img src="img/lab/gremlin.webp" alt="The Gremlin pedal" loading="lazy"><img src="img/lab/blorp.webp" alt="The Blorp pedal" loading="lazy"><img src="img/lab/quack.webp" alt="The Quack pedal" loading="lazy"></div>
-          <div class="tx"><h4>Sound</h4><p>Real amps, and very strange pedals</p></div><i class="disc"></i>
-        </a>
-      </div>
-    </div>
-
-    <div class="grid">
-      <a class="card app deepfield" data-grow href="deepfield.html">
-        <div class="tx"><h3>Deepfield</h3><p>Fly through the known universe, from a planet&#39;s surface to the edge of everything we can see.</p><small>In your browser</small></div>
-        <div class="art"><img src="img/s/deepfield-saturn.webp" alt="Saturn and its rings among the stars" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app gamenight" data-grow href="gamenight.html">
-        <div class="tx"><h3>Game Night</h3><p>{{games}} party games on the TV, with your phone as the controller.</p><small>On your own TV</small></div>
-        <div class="art"><img class="tv" src="img/s/gn-pool.webp" alt="A pool table on the TV" loading="lazy"><img class="ph" src="img/s/gnp-pool.webp" alt="The same game of pool on a phone, taking a shot" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app pizzasim" data-grow href="pizzasim.html">
-        <div class="tx"><h3>Pizza SIM</h3><p>Run a pizza shop on Maple Street and grow it into a chain.</p><small>3D game</small></div>
-        <div class="art"><img src="img/s/pizza-rush.webp" alt="A busy pizza shop seen from above" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app rubeworks" data-grow href="rubeworks.html">
-        <div class="tx"><h3>Rube Works</h3><p>Mend a chain-reaction machine, then let the marble run.</p><small>3D game for Windows</small></div>
-        <div class="art"><img src="img/s/rube-title.webp" alt="A machine of dominoes, gears and tracks that spells out Rube Works" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app sand" data-grow href="sand.html">
-        <div class="tx"><h3>3D Sand</h3><p>A sand toy from January, next to what it has grown into.</p><small>Then and now</small></div>
-        <div class="art"><figure class="old"><img src="img/s/sand-then.webp" alt="The old one: flat, square pixels of sand and water" loading="lazy"><figcaption>January</figcaption></figure><figure><img src="img/s/sand-now.webp" alt="The new one: a glass tank of real-looking sand" loading="lazy"><figcaption>December</figcaption></figure></div><i class="disc"></i>
-      </a>
-      <a class="card app uptime" data-grow href="uptime.html">
-        <div class="tx"><h3>Uptime</h3><p>Start with one tiny computer in a closet. End up running an AI lab.</p><small>In your browser</small></div>
-        <div class="art"><img src="img/s/uptime-garage.webp" alt="A garage with a car and racks of servers" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app magnitude" data-grow href="magnitude.html">
-        <div class="tx"><h3>Magnitude</h3><p>The size of everything, from the whole universe down to nothing.</p><small>In your browser</small></div>
-        <div class="art"><img src="img/s/magnitude-earth.webp" alt="The Earth cut open to show what is inside" loading="lazy"></div><i class="disc"></i>
-      </a>
-      <a class="card app undertone" data-grow href="undertone.html">
-        <div class="tx"><h3>Undertone</h3><p>Talk, and tidy text appears where you clicked.</p><small>Windows</small></div>
-        <div class="art"><span class="said"><b>You say</b>hey max are we still on for dinner at seven</span><span class="typed"><b>It types</b>Hey Max, are we still on for dinner at seven?</span></div><i class="disc"></i>
-      </a>
-      <a class="card app fengshui" data-grow href="fengshui.html">
-        <div class="tx"><h3>FengShui</h3><p>Try a new room layout without lifting the couch.</p><small>In progress</small></div>
-        <div class="art"><img src="img/s/fengshui-room.webp" alt="A made-up sample room with a desk, sofa, armchair and bookcase" loading="lazy"></div><i class="disc"></i>
-      </a>
-    </div>
-
-    <div class="rest">
-      <div class="more tools-more">
-        <h3>Eight small tools for a better-behaved PC and home</h3>
-        <div class="chips"><a href="tools.html#headsup" style="--b:#fdfcf7;--i:#17191d">Headsup</a><a href="tools.html#remedy" style="--b:#0d3b34;--i:#fff">Remedy</a><a href="tools.html#thermals" style="--b:#5a1a13;--i:#fff">Thermals</a><a href="tools.html#nook" style="--b:#4a2c14;--i:#fff">Nook</a><a href="tools.html#atlas" style="--b:#1d2c5e;--i:#fff">Atlas</a><a href="tools.html#courier" style="--b:#5b2a86;--i:#fff">Courier</a><a href="tools.html#glimpse" style="--b:#2d2a52;--i:#fff">Glimpse</a><a href="tools.html#tv-dashboard" style="--b:#0f5a78;--i:#fff">TV Dashboard</a></div>
-        <div class="go"><a href="tools.html">See them all</a></div>
-      </div>
-      <div class="more first-more">
-        <h3>It started with a sudoku</h3>
-        <p>Eight classics from November 2025, rebuilt from scratch.</p>
-        <div class="go"><a href="first.html">Poke all eight</a></div>
-        <div class="mosaic mini"><figure data-k="sand"><canvas role="img" aria-label="Live sketch of SandSim"></canvas><span data-label hidden></span></figure><figure data-k="chess"><canvas role="img" aria-label="Live sketch of Chess"></canvas><span data-label hidden></span></figure><figure data-k="blocks"><canvas role="img" aria-label="Live sketch of Tetris"></canvas><span data-label hidden></span></figure><figure data-k="maze"><canvas role="img" aria-label="Live sketch of MazeRunner"></canvas><span data-label hidden></span></figure></div>
-      </div>
-    </div>
+<section id="roots">
+  <div class="in">
+    <div class="intro"><h2>It started with a sudoku</h2><p>Eight classics from November 2025, rebuilt from scratch.</p><div class="go"><a href="first.html">Play with all eight</a></div></div>
+    <div class="mosaic mini"><figure data-k="sand"><canvas role="img" aria-label="Live sketch of SandSim"></canvas><span data-label hidden></span></figure><figure data-k="chess"><canvas role="img" aria-label="Live sketch of Chess"></canvas><span data-label hidden></span></figure><figure data-k="blocks"><canvas role="img" aria-label="Live sketch of Tetris"></canvas><span data-label hidden></span></figure><figure data-k="maze"><canvas role="img" aria-label="Live sketch of MazeRunner"></canvas><span data-label hidden></span></figure></div>
   </div>
 </section>
 
 <section id="table">
   <div class="in">
     <div class="head"><h3>All {{count}} projects, in the order they were made</h3><p>Tap one to see what it is.</p></div>
-    <div id="cells"></div>
-    <div id="about" aria-live="polite"></div>
+    <div class="ptable"><div id="cells"></div><div id="about" aria-live="polite"></div></div>
     <p class="sum">{{commits}} saved changes in the 52 weeks to {{asOf}}, and {{lines}} lines of code in all.</p>
   </div>
 </section>

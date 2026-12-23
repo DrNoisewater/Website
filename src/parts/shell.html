@@ -22,12 +22,10 @@ try{if([[quiet]]sessionStorage.getItem('nw-seen')||matchMedia('(prefers-reduced-
 <div id="flash" aria-hidden="true"><i></i><b></b></div>
 
 <header id="bar">
-  <a class="home" href="index.html"><img src="img/icon.png" alt="" width="36" height="36">Noisewater Labs</a>
-  <nav aria-label="Apps">[[nav]]</nav>
+  <a class="home" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><span>Noisewater Labs</span></a>
   <button type="button" id="open" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Menu</span></button>
-  <div id="path" aria-hidden="true"><s></s><i></i></div>
 </header>
-<div id="menu" hidden>[[menu]]</div>
+<div id="menu" hidden><nav aria-label="Apps">[[menu]]</nav><div class="peep" aria-hidden="true"></div></div>
 [[dock]]
 [[chapters]]<main>
 [[main]]

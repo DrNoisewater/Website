@@ -63,7 +63,10 @@ The site is then at https://drnoisewater.github.io/Website/
 | `src/grains.js` | The particles: the accelerator, the bursts and every shape |
 | `src/site.js` | Everything else that moves |
 | `src/room.js`, `src/room.css`, `src/img/room/` | The sample room in FengShui |
-| `src/ctl.js`, `src/ctl.css` | The controls: arrows, tabs, buttons, menu and the dock on phones |
+| `src/home.js` | The front page's stage: which app is up as you scroll |
+| `src/peeks.js`, `src/peeks.css` | The live previews: Undertone and Headsup on the stage, and the small tools |
+| `src/img/stage/` | The films on the stage, one per app, with a taller one for phones |
+| `src/ctl.js`, `src/ctl.css` | The controls: arrows, tabs, buttons, menu and the dock |
 | `tools/capture/` | How the app pictures were staged |
 | `CHANGELOG.md` | What changed in each version |
 | `src/sims.js` | The eight small live sketches |

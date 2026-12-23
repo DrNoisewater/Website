@@ -12,14 +12,14 @@ window.Ctl = (() => {
 
   /* links that look like buttons get the right icon in a disc of their own */
   const kind = a => { const h = a.getAttribute('href'); return h[0] === '#' ? (h === '#top' ? 'up' : 'down') : h === 'index.html' ? 'left' : /^[\w-]+\.html/.test(h) ? 'right' : /releases/.test(h) ? 'get' : /github\.io/.test(h) ? 'play' : /github\.com\/[^/]+\/./.test(h) ? 'code' : 'out'; };
-  const dress = root => { root.querySelectorAll('a.orb:empty').forEach(a => { a.innerHTML = face; }); root.querySelectorAll('#menu .disc:empty, .next .disc:empty, .card .disc:empty').forEach(d => { d.innerHTML = twin('go'); }); root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(/up|down|left|right/.test(k) ? 'go' : k)); d.dataset.dir = k; a.append(d); }); };
+  const dress = root => { root.querySelectorAll('a.orb:empty').forEach(a => { a.innerHTML = face; }); root.querySelectorAll('#menu .disc:empty, .next .disc:empty, .slab .disc:empty').forEach(d => { d.innerHTML = twin('go'); }); root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(/up|down|left|right/.test(k) ? 'go' : k)); d.dataset.dir = k; a.append(d); }); };
 
   /* the bead: once round the rim for every press */
   const lap = b => { if (still || !b) return; b.classList.remove('lap'); void b.offsetWidth; b.classList.add('lap'); clearTimeout(b._lap); b._lap = setTimeout(() => b.classList.remove('lap'), 900); };
-  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, .playit, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .next, .card, .tools h4 a, .tools .tap';
+  const ROUND = '.orb, .go a, #found a, #found button, #mixplay, .playit, #open, #dock .here, .solo, .rm-btn, .rm-home, .ways button, #menu a, .next, .slab>a, .in-it a, .tools h4 a, .tools .tap';
   addEventListener('pointerdown', e => lap(e.target.closest?.(ROUND)), { passive: true });
   addEventListener('click', e => { if (!e.detail) lap(e.target.closest?.(ROUND)); });
-  addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.orb, .go a, #found a, .tools h4 a, #open, .next, .card'); if (b && !b.contains(e.relatedTarget)) lap(b); }, { passive: true });
+  addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('.orb, .go a, #found a, .tools h4 a, #open, .next, .slab>a'); if (b && !b.contains(e.relatedTarget)) lap(b); }, { passive: true });
 
   /* a row of choices: one plate slides to whichever is picked */
   const rail = (box, attr) => { const track = el('i', 'track'), plate = el('i', 'puck'); track.setAttribute('aria-hidden', 'true'); plate.setAttribute('aria-hidden', 'true'); box.classList.add('rail'); box.prepend(track, plate); let had = false;

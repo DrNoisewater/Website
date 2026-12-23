@@ -10,25 +10,27 @@
   $$('[data-el]').forEach(b => { const i = T.findIndex(e => e.s === b.dataset.el); b.innerHTML = (i < 0 ? '' : `<small>${i + 1}</small>`) + b.dataset.el; b.setAttribute('aria-hidden', 'true'); });
 
   /* ---------- top bar and menu: the build writes them, this makes them move ---------- */
-  const nav = $('#bar nav'), menu = $('#menu'), opener = $('#open'), dock = $('#dock');
-  if (mine) nav.style.setProperty('--c', mine.color);
-  C.rail(nav, 'aria-current'); on('#chapters .stops', b => C.rail(b, 'aria-current')); C.dress(document); $$('.rx i').forEach(i => { if (i.textContent === '→') i.innerHTML = C.ic('go'); });
+  const menu = $('#menu'), opener = $('#open'), dock = $('#dock');
+  on('#chapters .stops', b => C.rail(b, 'aria-current')); C.dress(document); $$('.rx i').forEach(i => { if (i.textContent === '→') i.innerHTML = C.ic('go'); });
   on('#chapters [aria-current]', a => { const b = a.parentNode; b.scrollLeft = a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; });
-  const toggle = open => { menu.hidden = !open; opener.setAttribute('aria-expanded', open); $('span', opener).textContent = open ? 'Close' : 'Menu'; root.style.overflow = open ? 'hidden' : ''; where(); };
+  const toggle = open => { menu.hidden = !open; opener.setAttribute('aria-expanded', open); $('span', opener).textContent = open ? 'Close' : 'Menu'; if (open) bring($('[data-here]', menu) || $('a', menu)); root.style.overflow = open ? 'hidden' : ''; where(); };
   opener.onclick = () => toggle(menu.hidden); menu.onclick = e => { if (e.target.closest('a')) toggle(false); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); opener.focus(); } });
+  /* pointing at an app in the menu brings its picture up beside it (big screens) */
+  const peep = $('.peep', menu); let shown; const bring = a => { if (!a || a === shown || !matchMedia('(min-width:1000px)').matches) return; shown = a; const id = a.getAttribute('href').replace('.html', ''), i = document.createElement('i'), c = a.style.getPropertyValue('--c');
+    if (window.STAGED.includes(id)) i.style.backgroundImage = `url(img/stage/${id}.webp)`; else { i.style.background = c; i.innerHTML = `<b>${$('b', a).textContent}</b>`; } peep.append(i); setTimeout(() => { while (peep.children.length > 1 && peep.lastChild !== peep.firstChild) peep.firstChild.remove(); }, 520); };
+  menu.addEventListener('pointerover', e => bring(e.target.closest('a'))); menu.addEventListener('focusin', e => bring(e.target.closest('a')));
   addEventListener('pageshow', e => { if (e.persisted && !menu.hidden) toggle(false); });
 
-  /* ---------- how far down the page you are: the bead along the top bar, and the dock on phones ---------- */
-  const dWay = dock && $('.way i', dock), dNext = dock && $('.orb[data-dir=right]', dock), pathLine = $('#path s'), pathBead = $('#path i'), foot = $('.onward') || $('#end'); let px = 0, pRun = false;
-  const slide = () => { const goal = Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)), v = goal - px; px += still ? v : v * .16; const s = 1 + Math.min(9, Math.abs(v) * 26); pathLine.style.transform = `scaleX(${px})`; pathBead.style.transform = `translateX(${px * root.clientWidth}px) scaleX(${s})`; if (Math.abs(goal - px) > .0004) requestAnimationFrame(slide); else pRun = false; };
-  function where() { if (!pRun) { pRun = true; requestAnimationFrame(slide); } if (!dock) return;
+  /* ---------- how far down the page you are: the dock ---------- */
+  const dWay = dock && $('.way i', dock), dNext = dock && $('.orb[data-dir=right]', dock), foot = $('.onward') || $('#end');
+  function where() { if (!dock) return;
     const left = foot.getBoundingClientRect().top - innerHeight, way = Math.max(0, Math.min(1, scrollY / Math.max(1, scrollY + left))); dWay.style.transform = `scaleX(${way})`; dNext.style.setProperty('--arc', way);
     /* the dock stays away at the very top, and gets out of the way of the menu and of the big "next" link at the end */
     dock.classList.toggle('away', !menu.hidden || scrollY < innerHeight * .2 || left < -90); }
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where); if (dock) $('.here', dock).onclick = () => toggle(true);
 
   /* ---------- links inside the page land exactly on the thing, and light it up ---------- */
-  const land = (el, how) => { const r = el.getBoundingClientRect(), H = innerHeight, bar = 60 + ($('#chapters')?.offsetHeight || 0), card = !el.matches('section, footer'), top = r.top + scrollY - (card ? Math.max(bar + 16, bar + (H - bar - r.height) / 2) : el.id === 'top' ? 0 : bar); scrollTo({ top: Math.max(0, top), behavior: how }); return top; };
+  const land = (el, how) => { const r = el.getBoundingClientRect(), H = innerHeight, bar = 72, card = !el.matches('section, footer'), top = r.top + scrollY - (card ? Math.max(bar + 16, bar + (H - bar - r.height) / 2) : 0); scrollTo({ top: Math.max(0, top), behavior: how }); return top; };
   const jump = id => { const el = document.getElementById(id); if (!el) return false; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 3; let ours = true; const stop = () => { ours = false; }; for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
     land(el, far || still ? 'instant' : 'smooth'); if (far) for (const t of [120, 400, 900]) setTimeout(() => ours && land(el, 'instant'), t);
     if (!el.matches('section, footer')) { el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 3200); } history.replaceState(null, '', '#' + id); return true; };

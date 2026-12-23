@@ -10,7 +10,7 @@ const there = f => access(new URL(f, dist)).then(() => true, () => false);
 /* every file a page asks for */
 const files = new Set(), idsOf = {};
 for (const [f, html] of Object.entries(pages)) {
-  for (const [, u] of html.matchAll(/(?:src|poster|data-src|srcset)="([^"#:]+)"/g)) files.add(u); for (const [, u] of html.matchAll(/<link [^>]*href="([^"#:]+)"/g)) files.add(u);
+  for (const [, u] of html.matchAll(/(?:src|poster|data-src|data-small|data-still|data-poster|srcset)="([^"#:]+)"/g)) files.add(u); for (const [, u] of html.matchAll(/<link [^>]*href="([^"#:]+)"/g)) files.add(u);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); idsOf[f] = new Set(ids); ids.forEach((x, i) => { if (ids.indexOf(x) !== i) bad.push(`${f}: the id "${x}" is used twice`); });
 }
 for (const l of Object.values(w.REELS)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.FEATURES)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.SWITCH)) for (const p of l) for (const f of [p.picture, p.phone]) if (f) files.add(`img/s/${f}.webp`);
