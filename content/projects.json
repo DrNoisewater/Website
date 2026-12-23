@@ -124,6 +124,14 @@
    ["rube-endless", "243 more to mend", "Keep going when you want more. Each one is a machine with pieces taken out.", 5],
    ["rube-sandbox", "Build your own", "Choose from 48 kinds of part. White dots show where the ball will go. Copy your machine's code to share it.", 7]
   ],
+  "sand": [
+   ["sand-river", "Run a river through it", "Hold to pour water, and watch it run downhill, pool and carve.", 7],
+   ["sand-meteor", "Drop a meteor on it", "Tap where it should hit, or start with a volcano and take it from there.", 5],
+   ["sand-castle", "Press out castles and words", "Tap to turn out castles, towers and pyramids, or type a word and press it in.", 5],
+   ["sand-photo", "Turn a photo into sand", "Pick a picture and it rains down as colored grains. Here it is the lab’s own badge.", 7],
+   ["sand-night", "Choose the light", "Slide from sunrise to moonlight and watch the shadows move.", 7],
+   ["sand-zen", "Rake a zen garden", "Drag to comb lines around the stones.", 5]
+  ],
     "play": [
       ["sh-scoring", "Every note you hit counts", "The notes come down the highway and you play them on your own guitar or bass. Hit them and your streak builds. Early or late, it tells you.", 7],
       ["sh-scorecard", "Know what to work on", "Finish a song and see each part scored: your best one, and the one to practice next.", 5],
