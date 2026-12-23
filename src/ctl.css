@@ -19,7 +19,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .lap>i .ic:first-of-type,.lap>.disc .ic:first-of-type{animation:off .5s cubic-bezier(.6,0,.2,1)}.lap>i .ic:last-of-type,.lap>.disc .ic:last-of-type{animation:on .5s cubic-bezier(.6,0,.2,1)}
 @keyframes off{to{transform:translateX(170%)}}@keyframes on{from{transform:translateX(-170%)}to{transform:none}}
 [data-dir=left]>i{rotate:180deg}[data-dir=up]>i,.disc[data-dir=up]{rotate:-90deg}[data-dir=down]>i,.disc[data-dir=down]{rotate:90deg}
-.disc[data-dir=get]{rotate:0deg}.disc[data-dir=get] .ic:last-child{transform:translateY(-170%)}.lap>.disc[data-dir=get] .ic:first-of-type{animation-name:offd}.lap>.disc[data-dir=get] .ic:last-of-type{animation-name:ond}
+.disc[data-dir=left]{rotate:180deg}.disc[data-dir=get]{rotate:0deg}.disc[data-dir=get] .ic:last-child{transform:translateY(-170%)}.lap>.disc[data-dir=get] .ic:first-of-type{animation-name:offd}.lap>.disc[data-dir=get] .ic:last-of-type{animation-name:ond}
 @keyframes offd{to{transform:translateY(170%)}}@keyframes ond{from{transform:translateY(-170%)}to{transform:none}}
 
 /* a round arrow. Its rim fills as you get closer to the end */

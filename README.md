@@ -1,6 +1,6 @@
 # Noisewater Labs website
 
-The site updates itself. Every morning, and on every push to `main`, GitHub collects fresh numbers from every public repo, rebuilds the page, opens it in Chrome to check it, and publishes it. If the check fails, the old page stays up.
+The site updates itself. Every morning, and on every push to `main`, GitHub collects fresh numbers from every public repo, rebuilds the pages, opens every one in Chrome to check it, and publishes them. If the check fails, the old site stays up.
 
 ## What happens on its own
 
@@ -19,7 +19,10 @@ Numbers always come from a repo's `main` branch when it has one.
 | Swap or add a picture | Put a PNG in `shots/`, then list it under `pictures` or `tabs` in `content/projects.json` |
 | Change the words under the song, the piano films or the silent films | `song` and `captions` in `content/projects.json` |
 | Retake pictures of the browser apps | Actions → **Site** → Run workflow → tick the box |
-| Give a project its own full section | Ask Claude (below) |
+| Change the order of the apps, their names or their one-liners | `apps` in `content/projects.json` |
+| Change Stagehand's chapters | `chapters` in `content/projects.json` |
+| Change the words on an app's page | Edit `src/pages/`, one file per page |
+| Give a project its own page | Ask Claude (below) |
 
 You can do all but the last from the GitHub app or website on your phone. Commit to `main` and the site follows a few minutes later.
 
@@ -27,7 +30,7 @@ You can do all but the last from the GitHub app or website on your phone. Commit
 
 Open this repo in Claude Code and say what you want in plain words, for example:
 
-> Add a section for Boo & Breakfast, with a particle ghost.
+> Add a page for Boo & Breakfast, with a particle ghost.
 
 `CLAUDE.md` tells Claude how everything fits together.
 
@@ -53,7 +56,10 @@ The site is then at https://drnoisewater.github.io/Website/
 | `content/projects.json` | Every project and its line, the pictures, tabs, captions and song words |
 | `content/live.json` | Numbers from GitHub. Written by the collector; don't edit |
 | `shots/` | Original screenshots |
-| `src/index.html`, `src/site.css` | The page and its look. `{{count}}`, `{{games}}`, `{{commits}}`, `{{lines}}`, `{{asOf}}`, `{{Stagehand.version}}` are filled in when it's built |
+| `src/pages/` | One file for every page: the front page (`index.html`), each app, and Stagehand's chapters. `{{count}}`, `{{games}}`, `{{commits}}`, `{{lines}}`, `{{asOf}}`, `{{Stagehand.version}}` are filled in when it's built |
+| `src/parts/` | What every page shares: the frame, the opening and the footer |
+| `src/site.css`, `src/home.css`, `src/stagehand.css` | The looks: shared, the front page, and Stagehand |
+| `src/grow.js` | A card that swells into the next page |
 | `src/grains.js` | The particles: the accelerator, the bursts and every shape |
 | `src/site.js` | Everything else that moves |
 | `src/room.js`, `src/room.css`, `src/img/room/` | The sample room in FengShui |

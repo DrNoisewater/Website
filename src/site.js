@@ -33,7 +33,8 @@
   const jump = id => { const el = document.getElementById(id); if (!el) return false; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 3; let ours = true; const stop = () => { ours = false; }; for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
     land(el, far || still ? 'instant' : 'smooth'); if (far) for (const t of [120, 400, 900]) setTimeout(() => ours && land(el, 'instant'), t);
     if (!el.matches('section, footer')) { el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 3200); } history.replaceState(null, '', '#' + id); return true; };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.metaKey && !e.ctrlKey && jump(a.hash.slice(1))) { e.preventDefault(); if (!menu.hidden) toggle(false); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'), page = u => u.pathname.replace(/index\.html$/, ''); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.host !== location.host || page(a) !== page(location)) return;
+    if (!menu.hidden) toggle(false); if (!a.hash) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); else if (!jump(a.hash.slice(1))) return; e.preventDefault(); });
 
   where(); if (location.hash.length > 1) document.fonts.ready.then(() => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch { } jump(id); });
 
