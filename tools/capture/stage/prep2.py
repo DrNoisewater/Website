@@ -26,3 +26,8 @@ rep("const room=wide?.8:.56;return{k:Math.min(W*(wide?.62:.94)/w.w,H*room/(w.w*a
 rep("iOf('astronaut')","2")
 rep("c.fillText(p[0],px+R+7,py+4.5);","")
 open('mg/js/voyage.js','w').write(s)
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+a=Image.open('/home/user/drnoisewater/magnitude/assets/wonder/everest.webp').convert('RGBA'); w,h=a.size
+m=Image.new('L',(w,h),0); ImageDraw.Draw(m).ellipse([w*.03,h*.03,w*.97,h*1.02],fill=255)
+a.putalpha(ImageChops.multiply(a.getchannel('A'),m.filter(ImageFilter.GaussianBlur(min(w,h)*.07))))
+a.save('mg/assets/wonder/everest.webp',quality=93)

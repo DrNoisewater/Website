@@ -1,48 +1,64 @@
-// HANDOVER (untested draft). Serve 3DSand's web/ on :5197, then: node sand.cjs test 0 60 110 ... | full. 1800x1400 = viewport 900x700 at scale 2.
-// Note: tools need setGroup before setTool; size globals are SX, SY.
-const { chromium } = require('playwright'); const fs = require('fs');
-const N = 276, F0 = 0, mode = process.argv[2];
-const SANDACT = String.raw`
-// Pour, Dig, Water, Meteor. Film frames at 24 a second.
+// 3D Sand for the stage: pour, dig, water, meteor, on the whole tank. 1800x1400 = viewport 900x700 at scale 2.
+// node sand.cjs <3DSand/web> <frame folder> [scale] [step]     (quick look: scale 0.5, step 6). Films are made with loop.sh.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const [, , ROOT, OUT, SCALE = '2', STEP = '1'] = process.argv, N = 276;
+const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+const ACTS = String.raw`
 const L = (a, b, u) => a + (b - a) * Math.max(0, Math.min(1, u));
-window.drag = (x, y) => { act = { hit: at(x, y), prev: act?.prev }; };
-window.use = k => { endTool(); setGroup(TOOLS.find(g => g.o.some(o => o[0] === k)).k); setTool(k); };
-use('pour'); for (let i = 0; i < 70; i++) { drag(.5 + .025 * Math.cos(i / 9), .5 + .025 * Math.sin(i / 9)); run(1, false); }
-// the trench: an S from the front left to the back right, through the heap
-const trench = u => [L(.14, .86, u), .5 + .2 * Math.sin(u * Math.PI * 2)];
+const E = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+window.at = (x, y) => ({ x: SX * x, y: SY * y, z: hAt(SX * x, SY * y) });
+const drag = (x, y) => { act = { hit: at(x, y), prev: act?.prev }; };
+const use = k => { endTool(); setGroup(TOOLS.find(g => g.o.some(o => o[0] === k)).k); setTool(k); };
+const heap = f => [.34 + .03 * Math.cos(f / 7), .5 + .04 * Math.sin(f / 7)];
+// the trench: from the heap, snaking to the far end
+const trench = u => [L(.3, .84, u), .5 + .2 * Math.sin(u * Math.PI * 1.6)];
+let ptr = [.34, .5], from = null;
+const glide = (f, a, b, to) => { if (f === a) from = [...ptr]; if (f >= a && f <= b) { const u = E((f - a) / (b - a)); ptr = [L(from[0], to[0], u), L(from[1], to[1], u)]; } };
+use('pour');
 window.act_ = f => {
-  cam.az = cam.az2 = -1.30 + .00025 * f; cam.el = cam.el2 = .72; cam.z = cam.z2 = .9; shift = shift2;
-  if (f < 66) drag(.5 + .025 * Math.cos(f / 9), .5 + .025 * Math.sin(f / 9));
+  cam.az = cam.az2 = -1.34 + .0004 * f; cam.el = cam.el2 = .74; cam.z = cam.z2 = ZOOM; shift = shift2; base = base2;
+  let down = 0;
+  if (f < 66) { ptr = heap(f); drag(...ptr); down = 1; }
   if (f === 66) use('dig');
-  if (f >= 68 && f < 132) drag(...trench(((f - 68) % 32) / 31));
-  if (f === 100) endTool();
-  if (f === 134) use('stream');
-  if (f >= 136 && f < 196) drag(...trench(.05));
-  if (f === 198) use('meteor');
-  if (f === 204) startTool({ hit: at(.56, .46) });
+  glide(f, 66, 74, trench(0));
+  if (f >= 75 && f < 135) { ptr = trench(((f - 75) % 30) / 29); if ((f - 75) % 30 === 0) act = null; drag(...ptr); down = 1; }
+  if (f === 135) use('stream');
+  glide(f, 135, 143, trench(.04));
+  if (f >= 144 && f < 206) { ptr = trench(.04); drag(...ptr); down = 1; }
+  if (f === 206) use('meteor');
+  glide(f, 206, 218, [.62, .5]);
+  if (f === 219) { startTool({ hit: at(.62, .5) }); down = 1; }
+  if (f >= 219 && f < 224) down = 1;
+  return { ptr, down };
 };
 `;
-(async () => {
+const ARROW = 'M0 0v34l8.5-7.8 5.8 13.6 6.5-2.7-5.8-13.3h12z';
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; fs.readFile(path.join(ROOT, u), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[path.extname(u)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, async () => {
   const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await br.newPage({ viewport: { width: 900, height: 700 }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log('ERR', e.message));
-  await p.goto('http://localhost:5197/?test&dpr=2'); await p.waitForFunction(() => window.__ready, null, { timeout: 120000 });
-  await p.evaluate(() => { document.body.classList.add('bare'); document.querySelector('#unfull').style.display = 'none'; touched = true;
-    window.run = (n, draw) => { blind = !draw; for (let i = 0; i < n; i++) frame(1 / 30); };
-    window.grab = () => { blind = false; dirty = 24; frame(1 / 240); return document.querySelector('#view').toDataURL('image/jpeg', .96).split(',')[1]; };
-    buildTank('small'); setScene('flat'); setLight(.24); setSand(0); size(); frameTank(); base = base2;
-    
-    window.at = (x, y) => ({ x: SX * x, y: SY * y, z: hAt(SX * x, SY * y) });
-  });
-  console.log(await p.evaluate(() => JSON.stringify({ S: typeof S !== 'undefined' && S, SX, SY, home: cam.home, base: base2, sand: typeof SANDS !== 'undefined' && SANDS.map(s => s.n || s[0]) })));
-  await p.evaluate(SCRIPT => eval(SCRIPT), SANDACT);
-  fs.mkdirSync('sframes', { recursive: true }); const tests = process.argv.slice(3).map(Number);
-  const t0 = Date.now();
-  for (let f = 0; f < N; f++) {
-    const want = mode === 'full' || tests.includes(f);
-    const data = await p.evaluate(([f, want]) => { act_(f); run(f % 4 === 3 ? 2 : 1, false); return want ? grab() : null; }, [f, want]);
-    if (data) fs.writeFileSync(`sframes/${mode === 'full' ? '' : 't'}${String(f).padStart(4, '0')}.jpg`, Buffer.from(data, 'base64'));
-    if (want || f % 24 === 0) console.log(f, (Date.now() - t0) / 1000 | 0);
-    if (mode !== 'full' && f >= Math.max(...tests)) break;
-  }
-  console.log('DONE'); await br.close();
-})();
+  try {
+    const p = await br.newPage({ viewport: { width: 900, height: 700 }, deviceScaleFactor: +SCALE }); p.on('pageerror', e => console.log('ERR', e.message));
+    await p.goto(`http://127.0.0.1:${srv.address().port}/?test&dpr=${SCALE}`); await p.waitForFunction(() => window.__ready, null, { timeout: 120000 });
+    await p.evaluate(ARROW => { document.body.classList.add('bare'); const u = document.querySelector('#unfull'); if (u) u.style.display = 'none'; touched = true;
+      window.run = (n, draw) => { blind = !draw; for (let i = 0; i < n; i++) frame(1 / 30); };
+      const o = document.createElement('canvas');
+      // the picture, with a mouse pointer where the hand is (the app draws none of its own)
+      window.grab = (ptr, down) => { blind = false; dirty = 24; frame(1 / 240); const v = document.querySelector('#view'); o.width = v.width; o.height = v.height; const g = o.getContext('2d'); g.drawImage(v, 0, 0);
+        const h = at(ptr[0], ptr[1]), P = [h.x, h.y, h.z, 1], c = i => P.reduce((s, x, j) => s + VP[j * 4 + i] * x, 0), w = c(3), x = (c(0) / w + 1) / 2 * o.width, y = (1 - c(1) / w) / 2 * o.height, k = o.width / 900;
+        g.save(); g.translate(x, y); g.scale(k, k);
+        if (down) { g.beginPath(); g.ellipse(0, 0, 30, 19, 0, 0, 7); g.lineWidth = 3.5; g.strokeStyle = 'rgba(255,255,255,.9)'; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.stroke(); }
+        const a = new Path2D(ARROW); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetY = 4; g.lineJoin = 'round'; g.fillStyle = '#fff'; g.fill(a); g.shadowColor = 'transparent'; g.lineWidth = 2.4; g.strokeStyle = '#1b1410'; g.stroke(a);
+        g.restore(); return o.toDataURL('image/jpeg', .96).split(',')[1]; };
+      buildTank('small'); setScene('flat'); setLight(.24); setSand(0); size(); frameTank(); base = base2;
+    }, ARROW);
+    await p.evaluate(([S, Z]) => eval(S.replace(/ZOOM/g, Z)), [ACTS, +(process.env.ZOOM || .92)]);
+    fs.mkdirSync(OUT, { recursive: true }); const t0 = Date.now(); let n = 0;
+    for (let f = 0; f < N; f++) {
+      const want = f % +STEP === 0;
+      const data = await p.evaluate(([f, want]) => { const s = act_(f); run(f % 4 === 3 ? 2 : 1, false); return want ? grab(s.ptr, s.down) : null; }, [f, want]);
+      if (data) fs.writeFileSync(path.join(OUT, String(n++).padStart(4, '0') + '.jpg'), Buffer.from(data, 'base64'));
+      if (f % 24 === 0) console.log(f, (Date.now() - t0) / 1000 | 0);
+    }
+    console.log('DONE');
+  } catch (e) { console.log('FAIL', e.stack); }
+  await br.close(); srv.close();
+});

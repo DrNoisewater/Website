@@ -9,10 +9,15 @@ for i,f in enumerate(fs):
     if k<0: os.symlink(os.path.abspath(f),d)
     else:
         a=(k+1)/(n+1); Image.blend(Image.open(f).convert('RGB'),first,a*a*(3-2*a)).save(d,quality=95)
-for crf in (22,24,26,28,30,32):
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-i',tmp+'/%04d.jpg','-c:v','libx264','-preset','slow','-crf',str(crf),'-pix_fmt','yuv420p','-an','-movflags','+faststart',f'{out}/{name}.mp4'],check=True)
-    s=os.path.getsize(f'{out}/{name}.mp4')
-    if s<=lim: break
+base=['ffmpeg','-v','error','-y','-framerate','24','-i',tmp+'/%04d.jpg','-c:v','libx264','-preset','slow','-pix_fmt','yuv420p','-an']
+crf=22; out_f=f'{out}/{name}.mp4'
+subprocess.run(base+['-crf','22','-movflags','+faststart',out_f],check=True); s=os.path.getsize(out_f)
+br=int(lim*8*.95/(len(fs)/24))
+while s>lim:
+    crf=f'2pass {br}'
+    subprocess.run(base+['-b:v',str(br),'-pass','1','-passlogfile',src+'_2p','-f','null','-'],check=True)
+    subprocess.run(base+['-b:v',str(br),'-pass','2','-passlogfile',src+'_2p','-movflags','+faststart',out_f],check=True)
+    s=os.path.getsize(out_f); br=int(br*.93)
 first.save(f'{out}/{name}.webp',quality=85)
 print(name,first.size,s,len(fs)/24,'crf',crf)
 shutil.rmtree(tmp)
