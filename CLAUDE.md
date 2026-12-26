@@ -28,9 +28,9 @@ Each app's page has a **stage** (full screen, its own flat colour, its object, o
 
 **TV Dashboard and Game Night are separate projects.** Never show one inside the other's pictures.
 
-## Where things stand (December 23, 2026)
+## Where things stand (December 26, 2026)
 
-Whatever is on `main` is live at https://drnoisewater.github.io/Website/. 2.0.0 gave every app a page, 2.1.0 added 3D Sand and Rube Works, and 2.2.0 is the new look with a running preview of every app. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
+Whatever is on `main` is live at https://drnoisewater.github.io/Website/. 2.0.0 gave every app a page, 2.1.0 added 3D Sand and Rube Works, 2.2.0 is the new look with a running preview of every app, and 2.3.0 adds the Drums chapter and two real songs in place of the demo song. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
 **Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. As of December 23 nothing has been released on GitHub yet: 2.0.0 is waiting for that press, and 1.1.0 and 1.2.0 were never released.
 
@@ -49,7 +49,7 @@ Not yet tried on a real phone, and nobody has listened to the sound since the la
 
 ## How the pages are made
 
-`scripts/build.mjs` turns every `src/pages/NAME.html` into `NAME.html`. A page holds only its own content; the top bar, menu, dock, chapter bar, way on and footer come from `src/parts/` and from `apps`, `chapters` and `credits` in `content/projects.json`, in that order. The first line of a page says what goes around it: `title`, `about`, `credits`, and extra `css` or `scripts` just for that page. Shared looks are in `site.css`; the front page has `home.css` and `home.js` (which app is on the stage), and Stagehand `stagehand.css`. Films for the stage are in `src/img/stage/`: `NAME.mp4` and `.webp` (2560x1120), and `NAME-s` for phones and other tall screens (1080x1350); Stagehand, 3D Sand and Game Night show two films side by side, in other shapes; how they were shot is in `tools/capture/stage/`. A picture there also shows up in the menu and on the "Next app" panel by itself. Old links to the one long page (`#gamenight`, `#remedy`) are sent on to the right page by themselves, and the build works out where each project's `section` lives.
+`scripts/build.mjs` turns every `src/pages/NAME.html` into `NAME.html`. A page holds only its own content; the top bar, menu, dock, chapter bar, way on and footer come from `src/parts/` and from `apps`, `chapters` and `credits` in `content/projects.json`, in that order. The first line of a page says what goes around it: `title`, `about`, `credits`, and extra `css` or `scripts` just for that page. Shared looks are in `site.css`; the front page has `home.css` and `home.js` (which app is on the stage), and Stagehand `stagehand.css`. Films for the stage are in `src/img/stage/`: `NAME.mp4` and `.webp` (2560x1120), and `NAME-s` for phones and other tall screens (1080x1350); Stagehand shows three (guitar, drums, piano) and 3D Sand and Game Night two, in other shapes; a wide `NAME-w` next to a tall `NAME` is also what the "Next" strip at the bottom of a page shows; how they were shot is in `tools/capture/stage/`. A picture there also shows up in the menu and on the "Next app" panel by itself. Old links to the one long page (`#gamenight`, `#remedy`) are sent on to the right page by themselves, and the build works out where each project's `section` lives.
 
 ## A new app with its own page
 

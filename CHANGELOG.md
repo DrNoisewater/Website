@@ -1,12 +1,13 @@
 # Changes
 
-## 2.3.0 (December 25, 2026)
+## 2.3.0 (December 26, 2026)
 
 - **Stagehand plays drums now, and so can you:** a new Drums chapter, right after Piano, with a film of the drum part coming at you.
 - **Real songs instead of a demo:** "Code Monkey" by Jonathan Coulton and "Discipline" by Nine Inch Nails, in every film with sound, in the mixer and on the kit. Both artists share these songs for anyone to use, as long as no money is made from it.
 - **A drum kit you can play on the page.** Tap it or use your keyboard. Press Play along and the drummer plays with the band until your first hit, then steps aside for you, just like in Stagehand. Every sound is a real recorded drum.
 - **One song, four ways to play it:** drums join guitar, singing and piano on Stagehand's first page.
 - **You play drums:** the song mixer has a button that takes the drummer out.
+- **Practice:** hear and see the same stretch of a song on guitar or bass, and switch while it plays.
 - The front page shows drums next to guitar and piano.
 
 ## 2.2.0 (December 23, 2026)

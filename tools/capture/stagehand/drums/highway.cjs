@@ -38,13 +38,19 @@ module.exports=async({page})=>{
       for(const n of D.part.notes) if(t-D.vis<1&&n.t<=t+.001&&n.t>D.vis-.02&&!done.has(n.k)&&D.playing){ done.add(n.k); H.drums.strike({piece:n.p,vel:n.v,at:D.at+(n.t-D.vis)*1000,from:'midi',open:false,quiet:true}); }
       const q=[...C.q.values()]; C.q.clear(); for(const f of q)f(C.now); await new Promise(r=>C.rr(()=>r())); }; });
   const info=()=>page.evaluate(()=>{ const D=document.querySelector('.highway').__hw.drums.state,j=D.judge; return JSON.stringify({T:window.__T,vis:D.vis,hits:j.hits,judged:j.judged,acc:j.accuracy,streak:j.streak,extra:j.extra,notes:D.part.notes.length}); });
+  if(process.env.PARTOUT){ await page.evaluate(()=>{ window.__clock.on=false; }); await page.waitForTimeout(500);
+    // for drumsvr.cjs: what the PC sends the headset (companion-link.js), written to the scratch folder only
+    const d=await page.evaluate(()=>{ const k=document.querySelector('.highway').__hw.drums, P=k.state.part, r=x=>Math.round(x*1000)/1000; const groove=P.bars.filter(q=>!q.empty).map(q=>[r(P.clock.at(q.b)),r(P.clock.at(q.b+q.n)),q.same?1:0,q.fill?1:0,q.left]);
+      const names=['crash','hat','snare','tom1','tom2','floor','ride'], lanes=[]; if(P.use&&P.notes.length){ const last=Math.floor(P.clock.of(Math.max(P.end,P.notes[P.notes.length-1].t))/2)+1; for(let s=Math.floor(P.clock.of(0)/2);s<=last;s++) lanes.push([r(P.clock.at(s*2)),r(P.clock.at(s*2+2)),names.reduce((m,p,i)=>P.use.has(`${p}|${s}`)?m|(1<<i):m,0)]); }
+      return {...k.part(),groove,lanes}; });
+    fs.writeFileSync(process.env.PARTOUT,JSON.stringify(d)); console.log('part',d.notes.length,d.groove.length,d.lanes.length); process.exit(0); }
   const [a,b]=(process.env.FRAMES||'0,1').split(',').map(Number), t0=Date.now(), FPS=30, START=+process.env.START||0;
   // the clock must be ours and every note hit, at every step; anything else stops the run at once
   let prev=0; const check=async t=>{ const r=await page.evaluate(()=>{ const D=document.querySelector('.highway').__hw.drums.state,j=D.judge; return [D.vis,j.hits,j.judged,j.streak]; }); if(Math.abs(r[0]-t)>.02||r[1]!==r[2]||r[3]<prev){ console.log('BROKEN at',t,'vis',r[0],'hits',r[1],'of',r[2],'streak',r[3],'after',prev); process.exit(1); } prev=r[3]; };
   if(DO==='dry'){ for(let t=START-5;t<START+a/FPS-.001;t+=1/15) await page.evaluate(t=>window.__step(t),Math.max(-1,t)); for(let f=a;f<b;f++){ const t=START+f/FPS; await page.evaluate(t=>window.__step(t),t); await check(t); if(f%150===0)console.log('dry',f); } console.log('DRY OK',b-a,await info()); process.exit(0); }
   if(DO==='test'){ let t=Math.max(-1,START-4);
     for(const at of (process.env.AT||'8').split(',').map(Number)){ for(;t<at-.001;t+=1/15) await page.evaluate(t=>window.__step(t),t); const t1=Date.now(); await page.evaluate(t=>window.__step(t),at);
-      if(process.env.MENU){ await page.evaluate(()=>{ window.__clock.on=false; document.querySelector('.hw-drums-chip').click(); }); await page.waitForTimeout(600); }
+      if(process.env.MENU){ await page.evaluate(()=>{ window.__clock.on=false; document.querySelector('.hw-drums-chip').click(); }); await page.waitForTimeout(600); await page.locator('.menu >> text=Hands and feet').hover(); await page.waitForTimeout(900); }
       await page.screenshot({path:`${OUT}/t${at}.png`}); console.log('shot',at,Date.now()-t1,'ms',await info()); } process.exit(0); }
   for(let t=Math.max(-1,START+a/FPS-5);t<START+a/FPS-.001;t+=1/15) await page.evaluate(t=>window.__step(t),t); console.log('walked',Date.now()-t0);
   for(let f=a;f<b;f++){ await page.evaluate(t=>window.__step(t),START+f/FPS); await check(START+f/FPS); await page.screenshot({path:`${OUT}/f${String(f).padStart(4,'0')}.jpg`,type:'jpeg',quality:95}); if(f%60===0)console.log('f',f,Date.now()-t0,await info()); }

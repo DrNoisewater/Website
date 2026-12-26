@@ -18,11 +18,11 @@ module.exports=async({page})=>{
     Judge.prototype._judge=function(t){ const T=this.targets; while(this.next<T.length&&T[this.next].t+.04<t){ const g=T[this.next], i=this.next++; if(g.linked){const p=this.state.get(g.parent); if(p)this.state.set(g.id,{...p,linked:true}); continue;} if(this.state.has(g.id))continue;
       const ok=!(window.__miss&&window.__miss(g,i)); this.state.set(g.id,{result:ok?'hit':'miss',at:t,cents:ok?3:null,offset:ok?((i*7)%21)-10:null}); this.judged++; if(ok){ this.hits++; this.streak++; this.best=Math.max(this.best,this.streak); } else this.streak=0; this.events.push({id:g.id,hit:ok}); } };
     const {rig}=await import('./js/rig.js'); Object.defineProperty(rig,'on',{configurable:true,get:()=>true,set:()=>{}});
-    if(sing){ const {mic}=await import('./js/mic.js'); Object.defineProperty(mic,'on',{configurable:true,get:()=>true,set:()=>{}}); mic.start=async()=>true; mic.stop=()=>{};
+    if(sing){ const {mic}=await import('./js/mic.js'); const {noteAt}=await import('./js/sing.js'); Object.defineProperty(mic,'on',{configurable:true,get:()=>true,set:()=>{}}); mic.start=async()=>true; mic.stop=()=>{};
       let last=60; mic.read=()=>{ const h=document.querySelector('.highway'), S=h&&h.__hw.sing.state, J=S&&S.judge; if(!J) return {voiced:false,midi:null,level:.004}; const t=(window.__T??-3)-.06;
         // the word being sung now (or the one just about to start); a word with no note of its own takes any voice
         const n=J.syl.find(v=>t>=v.t&&t<v.t+v.d)||J.syl.find(v=>t>=v.t-.08&&t<v.t+v.d+.04); if(!n) return {voiced:false,midi:null,level:.004};
-        if(n.p!=null&&n.p<100) last=n.p; return {voiced:true,midi:last+.1*Math.sin(t*34),level:.12}; }; } },SING);
+        if(n.p!=null&&n.p<100) last=n.c&&noteAt?noteAt(n,t):n.p; return {voiced:true,midi:last+.1*Math.sin(t*34),level:.12}; }; } },SING);
   console.log(await page.evaluate(async([title,sing,part])=>{ document.querySelectorAll('.modal-backdrop').forEach(m=>m.remove()); const a=await import('./js/actions.js'); const {state}=await import('./js/store.js'); const s=[...state.songs.values()].find(x=>x.title.includes(title)); a.playAs(s.id,'guitar',part).catch(e=>console.error(e.message)); return JSON.stringify({t:s.title,a:s.artist,l:s.length}); },[TITLE,SING,PARTN]));
   await page.waitForFunction(()=>{ const r=document.querySelector('.highway'); return r&&!r.hidden&&r.__hw.tab; },null,{timeout:90000});
   await page.waitForTimeout(6000);
@@ -30,7 +30,7 @@ module.exports=async({page})=>{
     await page.waitForFunction(START=>{ const S=document.querySelector('.highway').__hw.sing.state; return S.cur&&S.judge&&S.cur.syl.filter(v=>v.p!=null&&v.p<100&&v.t>START&&v.t<START+26).length>15; },START,{timeout:300000}); await page.waitForTimeout(4000); }
   if(SING) console.log(await page.evaluate(START=>{ const S=document.querySelector('.highway').__hw.sing.state; return JSON.stringify([S.check,S.judge.syl.filter(v=>v.t>START&&v.t<START+26).map(v=>[+v.t.toFixed(1),v.w,v.p])]); },START));
   await page.evaluate(()=>{ document.querySelectorAll('.modal-backdrop,.hw-syncbox').forEach(m=>m.remove()); });
-  await page.addStyleTag({content:'.toasts,.toast,.lvup,.enc,.enc-bubble,.enc-fx,.hw-rig,.sw-badge'+(DO==='card'?'':',.hw-card')+'{display:none!important}.highway.hw-quiet .hw-top{opacity:1!important;visibility:visible!important}'+(process.env.CSS||'')});
+  await page.addStyleTag({content:'.toasts,.toast,.lvup,.enc,.enc-bubble,.enc-fx,.sw-badge,.highway .hw-top .hw-rig-tone>span:not(.real),.highway .hw-top .hw-rig-tone>svg:last-child'+(DO==='card'?'':',.hw-card')+'{display:none!important}.highway.hw-quiet .hw-top{opacity:1!important;visibility:visible!important}'+(process.env.CSS||'')});
   await page.evaluate(async()=>{ const {engine}=await import('./js/stage.js'); engine.pause(); if(engine.ctx) engine.ctx.suspend(); /* the sound underneath stays stopped: nothing may play it, move it or end the song */ engine.play=async()=>{}; engine.seek=()=>{}; { const d=engine.dispatchEvent.bind(engine); engine.dispatchEvent=e=>e.type==='ended'?true:d(e); }
     window.__T=-3; Object.defineProperty(engine,'position',{configurable:true,get:()=>window.__T}); Object.defineProperty(engine,'playing',{configurable:true,get:()=>true,set:()=>{}}); Object.defineProperty(engine,'speed',{configurable:true,get:()=>1,set:()=>{}});
     const C=window.__clock; C.base=C.rn()+100; C.now=C.base; C.on=true;
@@ -46,7 +46,7 @@ module.exports=async({page})=>{
     await page.setViewportSize({width:1600,height:1000}); await page.evaluate(()=>{ const J=window.__shHighway.judge(); J.tick(1e4); document.querySelector('.highway').__hw.showCard(); });
     for(let i=0;i<30;i++) await page.evaluate(t=>window.__step(t),end-.3+i*.001); await page.waitForTimeout(2500); await page.evaluate(t=>window.__step(t),end-.2); await page.screenshot({path:`${OUT}/card.png`}); console.log('card',JSON.stringify(await read())); process.exit(0); }
   if(DO==='test'){ let t=START-4; for(const at of (process.env.AT||String(START+4)).split(',').map(Number)){ for(;t<at-.001;t+=1/15) await page.evaluate(t=>window.__step(t),t); await page.evaluate(t=>window.__step(t),at); await page.screenshot({path:`${OUT}/t${at}.png`}); console.log('shot',at,Date.now()-t0,'ms',JSON.stringify(await read())); } process.exit(0); }
-  for(let t=START+a/30-6;t<START+a/30-.001;t+=1/15) await page.evaluate(t=>window.__step(t),t); console.log('walked',Date.now()-t0);
+  for(let t=START+a/30-(SING?4:6);t<START+a/30-.001;t+=1/15) await page.evaluate(t=>window.__step(t),t); console.log('walked',Date.now()-t0);
   if(DO==='dry'){ for(let f=a;f<b;f++){ const t=START+f/30; await page.evaluate(t=>window.__step(t),t); await check(t); if(f%150===0)console.log('dry',f); } console.log('DRY OK',b-a,JSON.stringify(await read())); process.exit(0); }
   for(let f=a;f<b;f++){ await page.evaluate(t=>window.__step(t),START+f/30); await check(START+f/30); await page.screenshot({path:`${OUT}/f${String(f).padStart(4,'0')}.jpg`,type:'jpeg',quality:95}); if(f%60===0)console.log('f',f,Date.now()-t0,JSON.stringify(await read())); }
   console.log('frames',b-a,Date.now()-t0,'ms'); process.exit(0);

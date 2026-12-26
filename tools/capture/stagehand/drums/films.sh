@@ -11,7 +11,7 @@ for n in "$@"; do
     *-drums) script=highway.cjs C=832:520:224:268; export PART=$S/$k/drums.json;;
     *-guitar) script=neck.cjs C=960:600:160:200; export PARTN=lead MODE=guitar; unset STEM;;
     *-bass) script=neck.cjs C=960:600:160:200; export PARTN=bass MODE=guitar; unset STEM;;
-    *-sing) script=neck.cjs C=1040:650:120:80; export PARTN=lead MODE=sing STEM=${VOCALS:?the vocals split from the recording, on the whole song's clock};;
+    *-sing) script=neck.cjs C=1040:650:120:80; export PARTN=lead MODE=sing STEM=${VOCALS:?the vocals split from the recording, on the clock of the whole song};;
   esac
   # first the whole stretch with no pictures, in a small window: it must hold before a long film starts
   W=400 H=250 DO=dry $here/run.sh $script 2>&1 | grep --line-buffered "^DRY\|^BROKEN\|rror" > $WORK/dry-$n.log; cat $WORK/dry-$n.log
