@@ -2,6 +2,7 @@
 
 /* each chapter has its own colour, and its door on the overview wears the same one */
 #stagehand-piano,.door.piano{--bg:#22123f;--ink:#fdf3e2}
+#stagehand-drums,.door.drums{--bg:#b5122e;--ink:#fff1de}
 #stagehand-songs,.door.songs{--bg:#ffb52e;--ink:#1f1003}
 #stagehand-practice,.door.practice{--bg:#0d4650;--ink:#fff4e2}
 #stagehand-sound,.door.tone{--bg:#17100d;--ink:#ff8a4f}
@@ -64,35 +65,48 @@
 #bands .plays .also{margin:0!important}
 #bands .plays a{font-weight:700;color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
 
-/* one song: the three ways stand beside the film */
+/* a real song's credit, under its film */
+.sh small.by{display:block;margin-top:10px;font-size:17px;line-height:1.45}
+.sh small.by a{color:inherit;font-weight:700}
+/* Practice: one real song, two ways */
+#riff{max-width:900px;width:100%;margin-inline:auto}
+#riff .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+#riff+small.by{max-width:900px;width:100%;margin-inline:auto}
+.levels>small.by{grid-column:2;margin-top:-14px}
+@media(max-width:999px){.levels>small.by{grid-column:1}}
+#drumfilm+small.by,#vr+small.by{margin-top:10px}
+.kitbox+small.by{max-width:880px;width:100%;margin-inline:auto}
+
+/* one song: the four ways stand beside the film */
+.three .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:1000px){
   .three .song{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);grid-template-rows:auto auto auto 1fr;column-gap:18px}
   .three .how{grid-column:1;grid-row:1}
   .three .how b{display:block}
-  .three .ways{grid-column:1;grid-row:2/5;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,112px);align-content:start;margin:0;padding:4px}
+  .three .ways{grid-column:1;grid-row:2/5;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(92px,1fr));margin:0;padding:4px}
   .three .ways button{column-gap:14px}
-  .three .ways img{height:112px;min-height:0}
+  .three .ways img{height:100%;min-height:0;contain:size}
   .three .film{grid-column:2;grid-row:1/3}
   .three .line{grid-column:2;grid-row:3}
   .three .song>p.say{grid-column:2;grid-row:4;margin-bottom:0}
 }
 
-/* the four doors, Piano biggest */
-.doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,2.6vw,32px)}
-.door{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) auto;align-items:center;gap:0 18px;padding:0 18px 0 0;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none}
-.door img{width:100%;height:100%;min-height:150px;aspect-ratio:16/10;object-fit:cover;object-position:left top}
-.door>span{display:block;padding-block:14px}
+/* the five doors: Piano and Drums large, Songs, Practice and Sound under them */
+.doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,2.6vw,32px)}
+.door{grid-column:span 4;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;gap:0 12px;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none}
+.door.piano{grid-column:span 7}.door.drums{grid-column:span 5}
+.door img{grid-column:1/-1;width:100%;height:100%;min-height:124px;object-fit:cover;object-position:left top}
+.door>span{display:block;padding:14px 0 18px 18px}
 .door b{display:block;font:800 clamp(30px,3vw,44px)/1 var(--show);letter-spacing:-.05em;margin-bottom:8px}
 .door>span>span{display:block;font-size:17px;line-height:1.4}
-.door .disc{width:58px;height:58px;padding:13px;background:var(--ink);color:var(--bg);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.door .disc{width:52px;height:52px;padding:12px;margin-right:16px;background:var(--ink);color:var(--bg);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
 .door.tone img{object-position:62% 50%}
 .door.practice img{object-position:50% 80%}
-.door.piano{grid-row:1/4;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;padding:0 0 0 0}
-.door.piano img{grid-column:1/-1;min-height:260px;aspect-ratio:auto;object-position:50% 50%}
-.door.piano>span{padding:20px 24px 24px}
-.door.piano b{font-size:clamp(48px,7vw,96px)}
-.door.piano>span>span{font-size:19px;max-width:22em}
-.door.piano .disc{width:80px;height:80px;padding:18px;margin-right:24px}
+.door:is(.piano,.drums) img{min-height:260px;object-position:50% 100%}
+.door:is(.piano,.drums)>span{padding:20px 0 24px 24px}
+.door:is(.piano,.drums) b{font-size:clamp(48px,5.6vw,80px)}
+.door:is(.piano,.drums)>span>span{font-size:19px;max-width:22em}
+.door:is(.piano,.drums) .disc{width:72px;height:72px;padding:16px;margin-right:22px}
 @media(hover:hover){.door:hover .disc{scale:1.1}}
 .door:active{scale:.99}
 
@@ -109,15 +123,15 @@
   .sh:not(#stagehand) .spec{height:min(36svh,340px);grid-row:2}
   .duo2,.found,.onstage{grid-template-columns:minmax(0,1fr)}
   .found .trio{gap:18px}
-  .doors{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .door.piano{grid-row:auto}
-  .door.piano img{min-height:0;aspect-ratio:16/10}
-  .door.piano .disc{width:64px;height:64px;padding:14px;margin-right:16px}
-  .door.piano>span{padding:14px 16px 18px}
-  .door:not(.piano){grid-template-columns:minmax(0,104px) minmax(0,1fr) auto;gap:0 12px;padding-right:12px}
-  .door:not(.piano) img{min-height:0;aspect-ratio:auto}
-  .door:not(.piano) .disc{width:44px;height:44px;padding:10px}
-  .door b{font-size:30px}.door>span>span{font-size:16px}
+  .door,.door.piano,.door.drums{grid-column:1/-1}
+  .door:is(.piano,.drums) img{min-height:0;height:auto;aspect-ratio:16/10}
+  .door:is(.piano,.drums) .disc{width:64px;height:64px;padding:14px;margin-right:16px}
+  .door:is(.piano,.drums)>span{padding:14px 0 18px 16px}
+  .door:not(.piano,.drums){grid-template-columns:minmax(0,104px) minmax(0,1fr) auto;grid-template-rows:auto;padding-right:12px}
+  .door:not(.piano,.drums) img{grid-column:1;min-height:0;height:100%;align-self:stretch}
+  .door:not(.piano,.drums)>span{padding:12px 0}
+  .door:not(.piano,.drums) .disc{width:44px;height:44px;padding:10px;margin:0}
+  .door:not(.piano,.drums) b{font-size:30px}.door:not(.piano,.drums)>span>span{font-size:16px}
   .onstage img{height:220px}
 }
 
@@ -129,9 +143,8 @@
   #bands .bill{gap:10px clamp(16px,2vw,28px)}
   #bands .plays{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
   .onstage{padding-block:32px}
-  .doors{max-height:none}
-  .door.piano img{min-height:200px}
-  .door:not(.piano) img{min-height:124px}
+  .door:is(.piano,.drums) img{min-height:0;height:clamp(200px,22vw,290px)}
+  .door:not(.piano,.drums) img{height:clamp(124px,11vw,150px);min-height:0}
   .onstage img{height:clamp(200px,19vw,250px)}
 }
 .sh .three .song,.pick .doors{margin-top:clamp(18px,2vw,24px)}
@@ -147,3 +160,33 @@
 }
 /* without the particles there is no object to make room for */
 .nogl .sh:not(#stagehand) .stage{min-height:0;padding-block:80px 60px}
+
+/* Drums */
+.drumband{--b:#b5122e;--bt:#fff1de}
+#stagehand-drums .band.end{--b:#b5122e;--bt:#fff1de;--bg:#fff1de;--ink:#7d0b1f;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:center}
+#stagehand-drums .band.end img{width:100%;height:auto;border-radius:clamp(14px,1.6vw,22px)}
+#stagehand-drums .band.end h3+p{margin-top:14px}#stagehand-drums .band.end p{font-size:clamp(18px,1.5vw,20px);line-height:1.55;max-width:32em}
+@media(max-width:820px){#stagehand-drums .band.end{grid-template-columns:minmax(0,1fr)}}
+.kitbox{margin-top:clamp(20px,2.4vw,32px);width:100%;max-width:980px;margin-inline:auto;border-radius:clamp(14px,2vw,24px);background:#170f0c;color:#fff4ea;padding:clamp(10px,1.6vw,20px);--bead:#ff8a4f;--spark:#fff}
+.ks-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#kitplay{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 28px 0 8px;border:0;border-radius:99px;background:#f4591f;color:#1a0a04;font:800 19px/1 var(--show);letter-spacing:-.02em}
+#kitplay svg{box-sizing:border-box;flex:none;width:44px;height:44px;padding:12px;border-radius:50%;background:#1a0a04;color:#f4591f}
+#kitplay:active{scale:.96}
+.kitbox p{margin:0;flex:1 1 15em;font-size:18px;line-height:1.4;min-height:2.8em;display:flex;align-items:center}
+.kitbox.you p{font-weight:700;color:#ffd640}
+.ks-kit{display:block;width:100%;height:auto;margin-top:8px;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ks-piece{cursor:pointer;outline:none}
+.ks-lit{opacity:0;transition:opacity .22s;pointer-events:none}.ks-piece.hit .ks-lit{opacity:1;transition:none}
+.ks-ring ellipse{fill:none;stroke:var(--c);stroke-width:5;opacity:0}.ks-piece:focus-visible .ks-ring ellipse{opacity:1;stroke:#fff}
+.ks-cues{pointer-events:none}.ks-cues ellipse{fill:none;opacity:1;stroke:var(--c);stroke-width:5}
+.ks-tags{pointer-events:none;font:700 17px var(--read)}.ks-tag-bg{fill:#170f0ce6;stroke:#fff4ea33}.ks-tag text{fill:#fff4ea}.ks-cap{fill:#fff4ea}.ks-tag text.ks-key{fill:#170f0c;text-anchor:middle}
+@media(max-width:820px),(hover:none){.ks-tags{display:none}}
+@media(max-width:600px){.kitbox{width:auto;margin-inline:calc(8px - var(--gut));padding:10px 4px}.ks-top{padding-inline:6px}}
+/* the Drums page stays about as long as the Piano page */
+#stagehand-drums .vrfilm{max-width:920px}
+#stagehand-drums .kitbox{max-width:880px}
+@media(min-width:821px){
+  #stagehand-drums .vrfilm .duo2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  #stagehand-drums .feats figure{height:clamp(190px,15vw,215px)}
+  #stagehand-drums .band.end img{height:clamp(220px,21vw,300px);object-fit:cover}
+}

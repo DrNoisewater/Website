@@ -12,7 +12,7 @@ window.Ctl = (() => {
 
   /* links that look like buttons get the right icon in a disc of their own */
   const kind = a => { const h = a.getAttribute('href'); return h[0] === '#' ? (h === '#top' ? 'up' : 'down') : h === 'index.html' ? 'left' : /^[\w-]+\.html/.test(h) ? 'right' : /releases/.test(h) ? 'get' : /github\.io/.test(h) ? 'play' : /github\.com\/[^/]+\/./.test(h) ? 'code' : 'out'; };
-  const dress = root => { root.querySelectorAll('a.orb:empty').forEach(a => { a.innerHTML = face; }); root.querySelectorAll('#menu .disc:empty, .next .disc:empty, .slab .disc:empty').forEach(d => { d.innerHTML = twin('go'); }); root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(/up|down|left|right/.test(k) ? 'go' : k)); d.dataset.dir = k; a.append(d); }); };
+  const dress = root => { root.querySelectorAll('a.orb:empty').forEach(a => { a.innerHTML = face; }); root.querySelectorAll('#menu .disc:empty, .next .disc:empty, .slab .disc:empty, .door .disc:empty').forEach(d => { d.innerHTML = twin('go'); }); root.querySelectorAll('.go a, #found a, .tools h4 a').forEach(a => { const k = kind(a), old = a.querySelector('.disc'); if (old) old.remove(); const d = el('i', 'disc', twin(/up|down|left|right/.test(k) ? 'go' : k)); d.dataset.dir = k; a.append(d); }); };
 
   /* the bead: once round the rim for every press */
   const lap = b => { if (still || !b) return; b.classList.remove('lap'); void b.offsetWidth; b.classList.add('lap'); clearTimeout(b._lap); b._lap = setTimeout(() => b.classList.remove('lap'), 900); };

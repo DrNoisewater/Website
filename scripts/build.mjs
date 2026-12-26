@@ -24,6 +24,7 @@ const G = live.games || [], games = G.reduce((n, g) => n + g.list.length, 0);
 /* words like {{count}} or {{Stagehand.version}}, in index.html and in projects.json */
 const W = Array(52).fill(0); for (const r of Object.values(live.repos)) (r.weeks || []).forEach((v, i) => { W[i] += v; });
 const ver = r => (r.version || r.tag || '').replace(/^v/, '');
+const drums = JSON.parse(await R('content/drums.json')); /* the drum part the kit on the Drums page plays along to */
 const facts = { count: E.length, games, commits: W.reduce((a, b) => a + b).toLocaleString('en-US'), asOf: nice(at), lines: E.reduce((a, e) => a + e.l, 0).toLocaleString('en-US') };
 const word = k => { if (k in facts) return facts[k]; const [n, f] = k.split('.'); if (n === 'cap') return cfg.captions[f]; const r = live.repos[n]; if (!r) throw Error(`{{${k}}}: no public repo called ${n}`);
   if (f === 'version') return ver(r).split('.').slice(0, 2).join('.'); if (f === 'weeks') return Math.max(1, Math.round((day(r.pushed) - day(first[n])) / 6048e5)); if (f === 'lines') return r.lines.toLocaleString('en-US'); throw Error(`{{${k}}}: unknown`); };
@@ -72,7 +73,7 @@ const data = fill('/* Made by scripts/build.mjs from content/. Edit content/proj
 const dist = new URL('dist/', root), inner = [new URL('src/pages', root).pathname, new URL('src/parts', root).pathname];
 await rm(dist, { recursive: true, force: true }); await cp(new URL('src', root), dist, { recursive: true, filter: f => !inner.includes(f) });
 for (const [n, p] of Object.entries(pages)) await writeFile(new URL(file(n), dist), page(n, p));
-await writeFile(new URL('data.js', dist), data); await writeFile(new URL('.nojekyll', dist), '');
+await writeFile(new URL('data.js', dist), data); await writeFile(new URL('drums.json', dist), JSON.stringify(drums)); await writeFile(new URL('.nojekyll', dist), '');
 console.log(`dist/: ${Object.keys(pages).length} pages, ${E.length} projects, ${games} games, ${facts.commits} commits, as of ${facts.asOf}`);
 if (fresh.length) console.log('New repos, added with a stand-in line. Write them up in content/projects.json: ' + fresh.join(', '));
 if (missing.length) console.log('Listed but not public (or renamed), left out: ' + missing.join(', '));
