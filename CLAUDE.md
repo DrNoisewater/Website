@@ -32,7 +32,7 @@ Each app's page has a **stage** (full screen, its own flat colour, its object, o
 
 Whatever is on `main` is live at https://drnoisewater.github.io/Website/. 2.0.0 gave every app a page, 2.1.0 added 3D Sand and Rube Works, 2.2.0 is the new look with a running preview of every app, and 2.3.0 adds the Drums chapter and two real songs in place of the demo song. Every push to `main` puts the site live by itself. There are no checks on a pull request; they run on `main`, right before the site goes live.
 
-**Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. As of December 23 nothing has been released on GitHub yet: 2.0.0 is waiting for that press, and 1.1.0 and 1.2.0 were never released.
+**Releases:** a cloud session is refused when it tries to make one, so give the owner a filled-in GitHub "new release" link to press Publish on: tag `vX.Y.Z` on `main`, title "Noisewater Labs X.Y.Z", its part of `CHANGELOG.md` as the notes, nothing to attach. The last one on GitHub is 2.2.0 (as of December 26); 2.3.0 comes next.
 
 Not yet tried on a real phone, and nobody has listened to the sound since the last change.
 
