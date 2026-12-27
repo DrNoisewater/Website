@@ -5,7 +5,9 @@ const fs=require('fs'); const OUT=process.env.OUT||'out', DO=process.env.DO||'te
 module.exports=async({page})=>{
   if(process.env.STEM){ await page.route('**/__stem/vocals.wav',r=>r.fulfill({body:fs.readFileSync(process.env.STEM),contentType:'audio/wav'}));
     // the tune is read with Stagehand's Singer reader add-on; its built-in reader takes this singer for an octave higher or lower every other word
-    if(!process.env.TRACK) throw new Error('set TRACK to what singer.mjs wrote'); await page.route('**/__stem/track.json',r=>r.fulfill({path:process.env.TRACK,contentType:'application/json'})); }
+    if(!process.env.TRACK) throw new Error('set TRACK to what singer.mjs wrote'); await page.route('**/__stem/track.json',r=>r.fulfill({path:process.env.TRACK,contentType:'application/json'}));
+    // Stagehand 4.66.1 fades a long word's bar once its middle has gone by, while it's still being sung. Shown here as it will be once that's put right.
+    await page.route('**/js/singlane.js',async r=>{ const q=await r.fetch(), b=await q.text(), w='fade((x0 + x1) / 2) * (x0 >'; await r.fulfill({response:q,body:b.includes(w)?b.replace(w,'fade(x1 > nowX ? nowX : (x0 + x1) / 2) * (x0 >'):b}); }); }
   await page.addInitScript(stem=>{
     const rn=performance.now.bind(performance),rr=window.requestAnimationFrame.bind(window),rc=window.cancelAnimationFrame.bind(window); const C=window.__clock={on:false,now:0,q:new Map(),id:1e9,rr,rn};
     performance.now=()=>C.on?C.now:rn(); window.requestAnimationFrame=f=>C.on?(C.q.set(++C.id,f),C.id):rr(t=>C.on?C.q.set(++C.id,f):f(t)); window.cancelAnimationFrame=i=>{C.q.delete(i)||rc(i)};
