@@ -4,7 +4,8 @@
 set -e
 root=$(cd "$(dirname "$0")/../../../.." && pwd); f=$1 song=$2 start=$3 len=$4 name=$5; t=$(mktemp -d)
 out=$(awk "BEGIN{print $len-0.9}")
-ffmpeg -v error -y -ss $start -t $len -i "$song" -af "loudnorm=I=-14.5:TP=-1.2:LRA=11,aresample=48000,afade=t=in:d=0.3,afade=t=out:st=$out:d=0.9,apad,atrim=0:$len" $t/a.wav
+# LATE: how many seconds the recording runs behind the notes in the song file (measured against its own guitar and bass)
+ffmpeg -v error -y -ss $(awk "BEGIN{print $start+${LATE:-0}}") -t $len -i "$song" -af "loudnorm=I=-14.5:TP=-1.2:LRA=11,aresample=48000,afade=t=in:d=0.3,afade=t=out:st=$out:d=0.9,apad,atrim=0:$len" $t/a.wav
 ffmpeg -v error -y -framerate 30 -i $f/f%04d.jpg -i $t/a.wav -vf scale=1200:750:flags=lanczos -c:v libx264 -preset slow -crf 20 -maxrate 1350k -bufsize 4000k -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -t $len -movflags +faststart $root/src/img/$name.mp4
 p=$f/f$(printf %04d $6).jpg
 ffmpeg -v error -y -i $p -q:v 2 $root/shots/$name.jpg
