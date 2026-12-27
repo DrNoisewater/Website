@@ -51,10 +51,6 @@ if on('stagehand'):
     encode(s, 4.0, 8.4, f'crop=1120:600:40:150,{foot},scale=1280:800:flags=lanczos', 'stagehand', BIG)
     encode(s, 4.0, 8.4, f'crop=560:600:300:150,{foot},scale=640:800:flags=lanczos', 'stagehand-s', SMALL)
 
-if on('piano'):
-    # keys and falling notes, with plain dark below for the name to cover
-    encode(f'{IMG}/piano-vr.mp4', 17.0, 8.4, f'crop=560:620:240:130,{plain_foot(560, 620, 900, (20, 13, 9))}', 'piano', BIG)
-
 if on('pizzasim'):
     s = f'{IMG}/pizza-shop.mp4'
     L = 8.0 - FADE

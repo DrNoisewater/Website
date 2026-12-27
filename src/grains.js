@@ -208,6 +208,31 @@ window.Grains = (() => {
         let c = B.col; if (B.black && y === 1 && (Math.abs(x) > .7 || z > .82)) c = [170, 146, 222]; if (B.bar) sh *= .9 + .25 * Math.max(0, -y) ** 3;
         C.add(B.x + x * B.a, B.y + y * B.b, B.z + z * B.c, c[0] * sh, c[1] * sh, c[2] * sh); }
       return C.done(); },
+    /* Drums: the kit from in front and a little above, cream shells, chrome, gold cymbals */
+    kit: () => { const C = cloud(), SH = [244, 232, 206], CH = [196, 210, 232], HD = [255, 253, 248], DK = [44, 30, 40], AU = [255, 196, 62], floor = -.9, parts = [];
+      const part = (area, at) => parts.push({ area, at });
+      const lean = ([x, y, z], a) => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+      /* a flat round thing or a hoop: radius from r0 to r1, at height h along its own axis */
+      const disc = (c, a, r0, r1, h, col, weight = 1) => part(Math.PI * (r1 * r1 - r0 * r0) * weight, () => { const t = R() * TAU, r = Math.sqrt(r0 * r0 + R() * (r1 * r1 - r0 * r0)), p = lean([Math.cos(t) * r, h, Math.sin(t) * r], a), n = lean([0, 1, 0], a); return [c[0] + p[0], c[1] + p[1], c[2] + p[2], col, lit(n[0], n[1], n[2], .66)]; });
+      const wall = (c, a, r, h0, h1, col, weight = 1) => part(TAU * r * (h1 - h0) * weight, () => { const t = R() * TAU, p = lean([Math.cos(t) * r, h0 + R() * (h1 - h0), Math.sin(t) * r], a), n = lean([Math.cos(t), 0, Math.sin(t)], a); return [c[0] + p[0], c[1] + p[1], c[2] + p[2], col, lit(n[0], n[1], n[2], .52)]; });
+      const rod = (a, b, w, col = CH) => part(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * w * 9, () => { const k = R(); return [a[0] + (b[0] - a[0]) * k + gauss() * w * .4, a[1] + (b[1] - a[1]) * k + gauss() * w * .4, a[2] + (b[2] - a[2]) * k + gauss() * w * .4, col, .75 + .35 * R()]; });
+      const drum = (c, r, h, a) => { wall(c, a, r, -h / 2, h / 2, SH, 1.1); for (const e of [-h / 2, h / 2]) wall(c, a, r * 1.04, e - .02, e + .02, CH, 2.2); disc(c, a, 0, r * .97, h / 2, HD); disc(c, a, r * .97, r * 1.05, h / 2 + .022, CH, 2);
+        for (let i = 0; i < 8; i++) { const t = (i + .5) / 8 * TAU, at = e => { const p = lean([Math.cos(t) * r * 1.03, e, Math.sin(t) * r * 1.03], a); return [c[0] + p[0], c[1] + p[1], c[2] + p[2]]; }; rod(at(-h * .25), at(h * .25), .014); } };
+      const plate = (c, r, a, h = 0) => { disc(c, a, r * .14, r, h, AU, 1.3); for (const q of [.45, .7, .98]) disc(c, a, r * q - .008, r * q + .008, h + .006, [255, 232, 150], 1.6); disc(c, a, 0, r * .14, h + .035, [255, 224, 130], 2); };
+      const stand = (x, y, z) => { rod([x, y, z], [x, floor + .16, z], .02); for (const d of [[-.17, .06], [.17, .06], [0, -.18]]) rod([x, floor + .16, z], [x + d[0], floor, z + d[1]], .016); };
+      /* the bass drum, its front head to you */
+      const K = [0, -.44, .02], P2 = Math.PI / 2;
+      wall(K, P2, .46, -.2, .2, SH, 1.1); for (const e of [-.2, .2]) wall(K, P2, .475, e - .025, e + .025, CH, 2.4); disc(K, P2, 0, .44, .2, DK); disc(K, P2, .3, .34, .206, SH, 2); disc(K, P2, 0, .09, .208, AU, 2.5); disc(K, P2, .44, .48, .23, CH, 2);
+      for (const s of [-1, 1]) rod([s * .36, -.66, .2], [s * .62, floor, .34], .022);
+      drum([-.27, .2, -.06], .22, .22, .5); drum([.27, .2, -.06], .24, .25, .5); rod([0, .02, -.08], [-.16, .12, -.08], .022); rod([0, .02, -.08], [.16, .12, -.08], .022);
+      drum([-.66, -.2, .26], .25, .14, .36); stand(-.66, -.27, .26);
+      drum([.73, -.36, .2], .29, .42, .26); for (const d of [[-.28, .06], [.28, .06], [0, -.3]]) rod([.73 + d[0], -.3, .2 + d[1]], [.73 + d[0] * 1.2, floor, .2 + d[1] * 1.2], .018);
+      plate([-1.02, .14, .08], .25, .24); plate([-1.02, .14, .08], .25, .24, -.06); stand(-1.02, .12, .08); rod([-1.02, .14, .08], [-1.02, .3, .12], .014);
+      plate([-.66, .66, -.18], .35, .46); stand(-.66, .65, -.2);
+      plate([.86, .48, -.12], .4, .46); stand(.86, .47, -.14);
+      const total = parts.reduce((t, p) => t + p.area, 0), cum = []; parts.reduce((t, p) => (cum.push(t + p.area / total), t + p.area / total), 0);
+      while (!C.full()) { const t = R(); let k = 0; while (k < parts.length - 1 && cum[k] < t) k++; const [x, y, z, col, sh] = parts[k].at(); C.add(x, y + .06, z, col[0] * sh, col[1] * sh, col[2] * sh); }
+      return C.done(); },
     kraken: () => relief('img/kraken.webp', { w: 340, size: 1.08, depth: .3 }),
     beast: () => relief('img/beast.webp', { w: 340, size: 1.12, depth: .28, gain: 1.04 }),
     pedal: () => relief('img/lab/quack.webp', { w: 360, size: 1.04, depth: .1 }),
@@ -237,6 +262,7 @@ window.Grains = (() => {
     voice: { m: 1, px: 1.5, glow: .4, s: .8, rot: t => [.05, Math.sin(t * .4) * .3, 0] },
     tile: { m: 0, px: 1.25, s: .92, rot: t => [-.04, Math.sin(t * .8) * .5, 0] },
     keys: { m: 0, solid: 1, px: 2.4, s: 1.08, rot: t => [.64, -.22 + Math.sin(t * .45) * .16, 0] },
+    kit: { m: 0, solid: 1, px: 2.8, s: .9, rot: t => [.34, Math.sin(t * .45) * .3, 0] },
     kraken: { m: 0, px: 1.2, s: .94, rot: t => [Math.sin(t * 1.7) * .03, Math.sin(t * .6) * .42, Math.sin(t * 1.1) * .04] },
     beast: { m: 0, px: 1.2, s: .95, rot: t => [0, Math.sin(t * .7) * .4, Math.sin(t * 1.4) * .03] },
     pedal: { m: 0, px: 1.3, s: .86, rot: t => [-.06, Math.sin(t * .55) * .45, Math.sin(t * .9) * .03 - .05] },

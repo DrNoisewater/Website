@@ -24,6 +24,7 @@ const G = live.games || [], games = G.reduce((n, g) => n + g.list.length, 0);
 /* words like {{count}} or {{Stagehand.version}}, in index.html and in projects.json */
 const W = Array(52).fill(0); for (const r of Object.values(live.repos)) (r.weeks || []).forEach((v, i) => { W[i] += v; });
 const ver = r => (r.version || r.tag || '').replace(/^v/, '');
+const drums = JSON.parse(await R('content/drums.json')); /* the drum part the kit on the Drums page plays along to */
 const facts = { count: E.length, games, commits: W.reduce((a, b) => a + b).toLocaleString('en-US'), asOf: nice(at), lines: E.reduce((a, e) => a + e.l, 0).toLocaleString('en-US') };
 const word = k => { if (k in facts) return facts[k]; const [n, f] = k.split('.'); if (n === 'cap') return cfg.captions[f]; const r = live.repos[n]; if (!r) throw Error(`{{${k}}}: no public repo called ${n}`);
   if (f === 'version') return ver(r).split('.').slice(0, 2).join('.'); if (f === 'weeks') return Math.max(1, Math.round((day(r.pushed) - day(first[n])) / 6048e5)); if (f === 'lines') return r.lines.toLocaleString('en-US'); throw Error(`{{${k}}}: unknown`); };
@@ -59,7 +60,7 @@ const page = (n, p) => {
     dock: a ? `<nav id="dock" aria-label="Move between ${ch ? 'chapters' : 'apps'}" style="--c:${a.color}">${arrow('left', before)}<button type="button" class="here" aria-label="Open the menu"><b class="sq">${a.symbol}</b><b class="nm"><span>${here.name === 'Overview' ? a.name : here.name}</span></b><i class="way"><i></i></i></button>${arrow('right', later)}</nav>` : '',
     chapters: ch ? `<nav id="chapters" aria-label="${a.name}"><div class="in"><b>${a.name}</b><div class="stops">${ch.map(c => chip(c, c.id === n)).join('')}</div></div></nav>\n` : '',
     main: a ? p.body.trim().replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/, '<h1$1>$2</h1>').replace(/<section\b[^>]*>/, '$&<i class="floor" aria-hidden="true"></i>') : p.body.trim().replace(/(<nav class="apps"[^>]*>)<\/nav>/, (m, t) => t + apps.map(x => `<a href="${file(x.id)}" data-grow style="--c:${x.color}"><small aria-hidden="true">${x.number || E.findIndex(e => e.s === x.symbol) + 1}</small><b aria-hidden="true">${x.symbol}</b><span>${x.short || x.name}</span></a>`).join('') + '</nav>'), /* the floor is the stage's colour, for grow.js */
-    next: a ? `<nav class="onward" aria-label="Keep going"><a class="next" data-grow data-to="${later.id}" href="${file(later.id)}" style="--c:${later.color || a.color}${later.ink ? `;--t:${later.ink}` : ''}${later === home ? ';--w:8.4' : ''}">${shot ? `<img class="shot" src="img/stage/${shot}.webp" alt="" loading="lazy">` : ''}<span class="in"><small>${inside ? `Next in ${a.name}` : later === home ? 'That was all of them' : 'Next app'}</small><strong>${later.name}</strong><span>${later.line || 'Back to the collider, and everything else'}</span><i class="disc"></i></span></a></nav>` : '',
+    next: a ? `<nav class="onward" aria-label="Keep going"><a class="next" data-grow data-to="${later.id}" href="${file(later.id)}" style="--c:${later.color || a.color}${later.ink ? `;--t:${later.ink}` : ''}${later === home ? ';--w:8.4' : ''}">${shot ? `<img class="shot" src="img/stage/${shot}${staged.includes(`${shot}-w.webp`) ? '-w' : ''}.webp" alt="" loading="lazy">` : ''}<span class="in"><small>${inside ? `Next in ${a.name}` : later === home ? 'That was all of them' : 'Next app'}</small><strong>${later.name}</strong><span>${later.line || 'Back to the collider, and everything else'}</span><i class="disc"></i></span></a></nav>` : '',
     foot: n === 'index' ? parts0.foot : `<nav class="go" aria-label="Links"><a href="index.html">All the apps</a><a href="https://github.com/${cfg.owner}">Everything on GitHub</a></nav>`,
     credits: (p.credits === 'all' ? Object.keys(cfg.credits) : ['app', ...(p.credits || []), 'type']).map(c => cfg.credits[c]).join(' '),
     scripts: ['data', 'grains', ...(p.scripts || []).filter(x => !late.includes(x)), 'ctl', 'site', ...(p.scripts || []).filter(x => late.includes(x))].map(s => `<script src="${s}.js"></script>`).join('\n') };
@@ -72,7 +73,7 @@ const data = fill('/* Made by scripts/build.mjs from content/. Edit content/proj
 const dist = new URL('dist/', root), inner = [new URL('src/pages', root).pathname, new URL('src/parts', root).pathname];
 await rm(dist, { recursive: true, force: true }); await cp(new URL('src', root), dist, { recursive: true, filter: f => !inner.includes(f) });
 for (const [n, p] of Object.entries(pages)) await writeFile(new URL(file(n), dist), page(n, p));
-await writeFile(new URL('data.js', dist), data); await writeFile(new URL('.nojekyll', dist), '');
+await writeFile(new URL('data.js', dist), data); await writeFile(new URL('drums.json', dist), JSON.stringify(drums)); await writeFile(new URL('.nojekyll', dist), '');
 console.log(`dist/: ${Object.keys(pages).length} pages, ${E.length} projects, ${games} games, ${facts.commits} commits, as of ${facts.asOf}`);
 if (fresh.length) console.log('New repos, added with a stand-in line. Write them up in content/projects.json: ' + fresh.join(', '));
 if (missing.length) console.log('Listed but not public (or renamed), left out: ' + missing.join(', '));

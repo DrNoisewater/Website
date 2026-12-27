@@ -23,7 +23,7 @@
   "Stagehand-Experimental": "Stagehand"
  },
  "apps": [
-  { "id": "stagehand", "name": "Stagehand", "symbol": "Sh", "color": "#ff7a45", "line": "Learn to play and sing" },
+  { "id": "stagehand", "name": "Stagehand", "symbol": "Sh", "color": "#ff7a45", "line": "Learn to play, drum and sing" },
   { "id": "deepfield", "name": "Deepfield", "symbol": "Df", "color": "#8fb4ff", "line": "Fly through the known universe" },
   { "id": "gamenight", "name": "Game Night", "symbol": "Gn", "color": "#4fc08d", "line": "{{games}} party games on the TV" },
   { "id": "pizzasim", "name": "Pizza SIM", "symbol": "Pz", "color": "#ff6a55", "line": "Run a pizza shop" },
@@ -40,6 +40,7 @@
   "stagehand": [
    { "id": "stagehand", "name": "Overview", "line": "What it does, and one song to hear" },
    { "id": "stagehand-piano", "name": "Piano", "line": "Any song, on your own piano", "color": "#22123f", "ink": "#fdf3e2" },
+   { "id": "stagehand-drums", "name": "Drums", "line": "Any song, and you're the drummer", "color": "#b5122e", "ink": "#fff1de" },
    { "id": "stagehand-songs", "name": "Songs", "line": "Find any song, then take it apart", "color": "#ffb52e" },
    { "id": "stagehand-practice", "name": "Practice", "line": "Play, get scored, get better", "color": "#0d4650", "ink": "#fff4e2" },
    { "id": "stagehand-sound", "name": "Sound", "line": "Real amps, and very strange pedals", "color": "#17100d", "ink": "#ff8a4f" }
@@ -47,7 +48,11 @@
  },
  "credits": {
   "app": "Screenshots and films are the real apps, running with sample data.",
-  "song": "The song is \"Drunken Sailor\", traditional, arranged for this page. Guitar, bass and drums are real recorded notes from Karoryfer Samples (CC0), and the guitar and bass go through Stagehand's own amps. The singers are computer voices made with Kokoro (Apache 2.0). The piano is the Salamander Grand by Alexander Holm (CC BY 3.0).",
+  "discipline": "\"Discipline\" by Nine Inch Nails, from The Slip, is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/3.0/us/\">CC BY-NC-SA 3.0 US</a>, and so are the film, the separate parts and everything else here made from it. It was shortened for this page. Drum chart by Nightmare Lyra, from Chorus Encore. Guitar and bass chart by Unleashed2k. The artist is not connected with Stagehand or this site.",
+  "monkey": "\"Code Monkey\" by <a href=\"https://www.jonathancoulton.com/\">Jonathan Coulton</a> is shared under <a href=\"https://creativecommons.org/licenses/by-nc/3.0/\">CC BY-NC 3.0</a>. It was shortened for this page. Guitar and vocal chart by Rhyffs. Drum chart by NoisyPuppet, from Chorus Encore. Piano arranged by Stagehand. The artist is not connected with Stagehand or this site.",
+  "kit": "The drums you can play on the page are real recorded ones: Big Rusty Drums by Karoryfer Samples (CC0).",
+  "pedals": "The guitar you hear through the pedals is a real recorded one from Karoryfer Samples (CC0), played through Stagehand's own pedals.",
+  "grand": "The piano sound is the Salamander Grand by Alexander Holm (CC BY 3.0).",
   "space": "Galaxy particles come from Hubble's view of M51: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA). Telescope pictures inside Deepfield are credited in the app.",
   "tv": "The rocket launch on the TV is a SpaceX photo (CC0).",
   "rocksmith": "Rocksmith is a trademark of Ubisoft; Stagehand is an independent project and not connected with it.",
@@ -67,7 +72,7 @@
   { "name": "Pizza SIM", "symbol": "Pz", "repo": "PizzaSim", "family": "game", "made": "TypeScript", "line": "A 3D pizzeria tycoon game on its own engine.", "section": "pizzasim" },
   { "name": "Thermals", "symbol": "Th", "repo": "Thermals", "family": "windows", "made": "C#", "line": "A light hardware monitor with a corner overlay.", "section": "thermals" },
   { "name": "Nook", "symbol": "Nk", "repo": "Nook", "family": "windows", "made": "C#", "line": "A glass launcher in the edge of the screen.", "section": "nook" },
-  { "name": "Stagehand", "symbol": "Sh", "repo": "Stagehand", "family": "music", "made": "Electron and C", "line": "Learn guitar, bass, piano and singing with songs from your favorite bands.", "section": "stagehand" },
+  { "name": "Stagehand", "symbol": "Sh", "repo": "Stagehand", "family": "music", "made": "Electron and C", "line": "Learn guitar, bass, piano, drums and singing with songs from your favorite bands.", "section": "stagehand" },
   { "name": "Undertone", "symbol": "Ut", "repo": "Undertone", "family": "windows", "made": "TypeScript", "line": "Voice typing that never leaves the PC.", "section": "undertone" },
   { "name": "Glimpse", "symbol": "Gl", "repo": "Glimpse", "family": "windows", "made": "C++20", "line": "Records any part of the screen.", "section": "glimpse" },
   { "name": "Courier", "symbol": "Co", "repo": "Courier", "family": "windows", "made": "Go", "line": "Encrypted file sending between friends.", "section": "courier" },
@@ -150,6 +155,12 @@
       ["sh-pianosounds", "Pick the sound of your piano", "A recorded concert grand, electric piano, church organ, strings, choir, synths: 33 sounds for your own keys, and one of them is a cat. Turn the lows and highs up or down, and choose a light or heavy touch.", 5],
       ["sh-pianolib", "601 free pieces to learn from", "From first steps to Liszt. Listen before you pick one, or drop in your own files.", 7]
     ],
+    "drums": [
+      ["sh-drumread", "It tells you what's coming", "Stagehand counts along, says when the groove stays the same or changes, and warns you of fills.", 7],
+      ["sh-drumlearn", "Four levels, then the hard part", "From kick and snare on the beat up to every hit as it's played. Hands only, kick only or slowed down. “Practise the hard part” goes round the two hardest bars, a little faster each time.", 5],
+      ["sh-drumkit", "Set up your own kit", "Hit each drum once, and you're ready to play freely.", 5],
+      ["sh-drumbeats", "Record your own beats", "You build them up layer by layer over a loop, and watch them roll down a little road.", 7]
+    ],
     "noise": [
       ["sh-createtone", "Build a tone you can see", "281 pieces of gear, each a picture with knobs that turn. Wire up pedals, an amp and a cabinet, and play through it live.", 7],
       ["sh-jam", "Just plug in and jam", "No song needed. Twenty sounds on your keys, drums in 17 styles, a looper that stays in time and a tuner.", 5]
@@ -177,14 +188,18 @@
   "shop": "The shop at full tilt, after a lot of upgrades."
  },
  "song": {
-  "guitar": "You play the notes on your own guitar as they reach you. Stagehand hears it through the cable and scores every one. The guitar in this demo is a real recorded one, played through Stagehand's amps.",
-  "sing": "You're the singer. The words and the tune scroll by, and your pitch is scored as you go. The voices in this demo are computer ones, holding your place.",
-  "piano": "You play this on your own piano. This is the Expert part: 380 notes in about half a minute. Nobody wrote it by hand: Stagehand arranged it from the song.",
-  "vr": "This is what you see in the headset, playing the Expert part: your own room for the verse, then the stage for the chorus. We filmed it in a made-up room, so the only thing missing is your hands.",
-  "easy": "Easy: the tune with one hand, and a low note now and then with the other. 88 notes in the whole song.",
-  "medium": "Medium: chords start to fill in under the tune, over a steady bass. 182 notes.",
-  "hard": "Hard: fuller chords in the right hand, octaves in the left. 265 notes.",
-  "expert": "Expert: both hands busy the whole way through. 380 notes."
+  "guitar": "You play the notes on your own guitar as they reach you. Stagehand hears it through the cable and scores every one.",
+  "drums": "You play this on your own kit, or on your computer's keys. A player called NoisyPuppet wrote the drum chart, and Stagehand found it and lined it up with the song.",
+  "sing": "You take over from Jonathan Coulton. The words and the tune scroll by, and your pitch is scored as you sing.",
+  "piano": "You play this on your own piano. Nobody wrote it by hand: Stagehand arranged it from the song.",
+  "vr": "This is what you see in the headset, playing the Expert part: your own room first, then the stage. We filmed it in a made-up room, so the only thing missing is your hands.",
+  "easy": "Easy: the tune with one hand, and a low note now and then with the other. 72 notes in the chorus.",
+  "medium": "Medium: chords start to fill in under the tune, over a steady bass. 105 notes in the chorus.",
+  "hard": "Hard: fuller chords in the right hand, octaves in the left. 234 notes in the chorus.",
+  "expert": "Expert: both hands busy the whole way through. 337 notes in the chorus.",
+  "riffguitar": "You play the guitar part of \"Discipline\" by Nine Inch Nails. The notes reach you in time with the song, and every one you hit counts.",
+  "riffbass": "The same stretch on bass. Switch while it plays, and the song keeps going.",
+  "discipline": "You're the drummer in \"Discipline\" by Nine Inch Nails. A player called Nightmare Lyra wrote this drum chart, and here it's laid right onto the song. It's the Expert level, with every hit as it's played."
  },
  "ladder": [
   ["The observable universe", 27, "Everything we can see, ever. Light from the edge has been flying toward us for almost 14 billion years."],

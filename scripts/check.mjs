@@ -15,6 +15,7 @@ for (const [f, html] of Object.entries(pages)) {
 }
 for (const l of Object.values(w.REELS)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.FEATURES)) for (const p of l) files.add(`img/s/${p[0]}.webp`); for (const l of Object.values(w.SWITCH)) for (const p of l) for (const f of [p.picture, p.phone]) if (f) files.add(`img/s/${f}.webp`);
 for (const k of Object.keys(w.STEMS.peaks)) files.add(`audio/stem-${k}.mp3`);
+for (const h of ['crash', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'ride', 'kick']) for (const v of ['soft', 'hard']) files.add(`audio/kit/${h}-${v}.mp3`); files.add('drums.json'); /* the kit on the Drums page */
 for (const d of ['lab', 'gear']) for (const f of await readdir(new URL(`img/${d}/`, dist))) if (f !== 'nothing.webp') files.add(`audio/pedals/${f.replace('.webp', '')}.mp3`); /* every pedal but Nothing has a sound */
 for (const f of files) if (!await there(f)) bad.push('missing file: ' + f);
 

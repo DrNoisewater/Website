@@ -1,6 +1,8 @@
-// the made-up music studio, with a stage piano whose keys are the real size
+// The made-up music studio (@iwer/sem's own), with a stage piano whose keys are the real size. Writes studio.glts here.
+//   SEM_ROOM=/path/node_modules/@iwer/sem/rooms/music_studio.js node room.mjs
 import fs from 'node:fs';
-let s=fs.readFileSync('../iwer/studio.ts','utf8');
+import path from 'node:path';
+let s=(await import(path.resolve(process.env.SEM_ROOM||'node_modules/@iwer/sem/rooms/music_studio.js'))).default;
 const a=s.indexOf('// Upright piano facing +Z with 52'), b=s.indexOf('// Padded piano bench.');
 s=s.slice(0,a)+`
 function studioPiano(g: THREE.Object3D) {
